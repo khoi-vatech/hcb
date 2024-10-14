@@ -22,9 +22,11 @@ class LoginController extends GetxController {
   final LocalStorageServices localStorage;
   final AppState appState;
 
-  String cashierId = '005';
-  String password = '555';
+  String cashierId = '';
+  String password = '';
   ConfigEntity? config;
+
+  RxBool isShowPassword = false.obs;
 
   LoginController({
     required this.testConnectionRepo,
@@ -41,6 +43,8 @@ class LoginController extends GetxController {
   void onPasswordChanged(String value) {
     password = value;
   }
+
+  void onShowPassword() => isShowPassword.toggle();
 
   void showConfig() {
     Get.dialog(

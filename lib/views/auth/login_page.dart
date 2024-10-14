@@ -99,13 +99,24 @@ class LoginView extends GetView<LoginController> {
                   textInputAction: TextInputAction.next,
                 ),
                 const Gap(16),
-                TextField(
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                    border: OutlineInputBorder(),
+                Obx(
+                  () => TextField(
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      border: const OutlineInputBorder(),
+                      suffixIcon: IconButton(
+                        onPressed: controller.onShowPassword,
+                        icon: Icon(
+                          controller.isShowPassword.value
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                      ),
+                    ),
+                    onChanged: controller.onPasswordChanged,
+                    onSubmitted: (_) => controller.login(),
+                    obscureText: !controller.isShowPassword.value,
                   ),
-                  onChanged: controller.onPasswordChanged,
-                  onSubmitted: (_) => controller.login(),
                 ),
                 const Gap(16),
                 FilledButton(
