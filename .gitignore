@@ -25,6 +25,8 @@
 .vscode/settings.json
 .fvm
 .dart_tool
+.flutter-plugins
+.flutter-plugins-dependencies
 settings.json
 build
 bundles

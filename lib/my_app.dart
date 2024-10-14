@@ -25,7 +25,7 @@ Future<void> runMyApp() async {
   await AppRepos.init();
   runApp(
     GetMaterialApp(
-      title: 'Flutter Demo',
+      title: 'Hachiban',
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
