@@ -1,0 +1,76 @@
+import 'package:hcb/entities/combo_entity.dart';
+import 'package:hcb/entities/sub_menu_entity.dart';
+import 'package:hcb/utils/app_extensions.dart';
+
+import '../../entities/order_entity.dart';
+import '../../entities/dto/responses/order_dto.dart';
+
+class OrderDtoToEntity {
+  OrderDtoToEntity._();
+
+  static OrderEntity mapFromDto(OrderDto dto) {
+    return OrderEntity(
+      quantity: dto.qty,
+      status: dto.status != null ? dto.status.toString() : '',
+      isLocal: false,
+      subMenuEntity: SubMenuEntity(
+        id: dto.itemCode?.trim(),
+        name: dto.description,
+        price: dto.orgPrice,
+        canDiscount: dto.discountable.fromYN,
+        isPromotion: dto.promoCode.fromYN,
+        tax: double.tryParse('${dto.tax ?? 0}'),
+        promotion: double.tryParse('${dto.promoQty ?? 0}'),
+        seqNo: dto.seqNo,
+        type: dto.itemType,
+        weight: dto.weightItem.fromYN,
+        remark: dto.instruction,
+      ),
+    );
+  }
+
+  static List<ComboEntity> combineCombos(List<OrderDto> dtos) {
+    return dtos.map((dto) {
+      return ComboEntity(
+        id: dto.itemCode?.trim(),
+        canEditQuantity: false,
+        modifierId: ((dto.comboClass?.trim())?.isEmpty ?? true)
+            ? null
+            : dto.comboClass?.trim(),
+        name: dto.description,
+        quantity: dto.qty,
+        hidden: dto.hidden.fromYN,
+        seqNo: dto.seqNo,
+      );
+    }).toList();
+  }
+
+  static List<OrderEntity> mapFromDtoList(List<OrderDto> dtos) {
+    List<OrderEntity> orders = [];
+    int index = 0;
+    int comboIndex = -1;
+    while (index < dtos.length) {
+      final dto = dtos[index];
+      if (dto.itemType?.toUpperCase() == 'N' ||
+          dto.itemType?.toUpperCase() == 'C') {
+        ++index;
+        orders.add(mapFromDto(dto));
+        comboIndex = -1;
+        continue;
+      }
+      if (dto.itemType == 'M') {
+        while (index < dtos.length && dtos[index].itemType == 'M') {
+          if (comboIndex == -1) comboIndex = index;
+          ++index;
+        }
+        List<ComboEntity> combos =
+            combineCombos(dtos.sublist(comboIndex, index));
+        orders.last = orders.last.copyWith(
+          subMenuEntity: orders.last.subMenuEntity?.copyWith(combos: combos),
+        );
+        continue;
+      }
+    }
+    return orders;
+  }
+}
