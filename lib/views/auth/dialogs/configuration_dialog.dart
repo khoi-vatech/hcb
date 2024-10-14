@@ -1,0 +1,144 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:hcb/entities/config_entity.dart';
+
+import 'package:hcb/language/language.dart';
+
+class ConfigurationDialog extends StatelessWidget {
+  ConfigurationDialog({
+    super.key,
+    required this.config,
+    this.onTestConnection,
+    this.onSaved,
+  }) {
+    serverIPController.text = config.serverIp ?? '';
+    storeNoController.text = config.storeNo ?? '';
+    posGroupController.text = config.posGroup ?? '';
+    posIdController.text = config.posId ?? '';
+    vatController.text = config.vat ?? '';
+    typeController.text = config.type ?? '';
+  }
+  final ConfigEntity config;
+  final Function(String?)? onTestConnection;
+  final Function(ConfigEntity)? onSaved;
+
+  final TextEditingController serverIPController = TextEditingController();
+  final TextEditingController storeNoController = TextEditingController();
+  final TextEditingController posGroupController = TextEditingController();
+  final TextEditingController posIdController = TextEditingController();
+  final TextEditingController vatController = TextEditingController();
+  final TextEditingController typeController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: FocusScope.of(context).unfocus,
+      child: AlertDialog(
+        title: Text(LanguageKey.configuration.tr),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Gap(16),
+              TextField(
+                controller: serverIPController,
+                decoration: const InputDecoration(
+                  labelText: 'ServerIP',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: storeNoController,
+                decoration: const InputDecoration(
+                  labelText: 'StoreNo',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: posGroupController,
+                decoration: const InputDecoration(
+                  labelText: 'POSGroup',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: posIdController,
+                decoration: const InputDecoration(
+                  labelText: 'POSId',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: vatController,
+                decoration: const InputDecoration(
+                  labelText: 'VAT',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: typeController,
+                decoration: const InputDecoration(
+                  labelText: 'Type',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+            ],
+          ),
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => onTestConnection?.call(
+              (config.serverIp?.isNotEmpty ?? false)
+                  ? serverIPController.text == config.serverIp
+                      ? null
+                      : serverIPController.text
+                  : serverIPController.text,
+            ),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: Text(LanguageKey.testConnection.tr),
+          ),
+          FilledButton(
+            onPressed: () => onSaved?.call(
+              ConfigEntity(
+                serverIp: serverIPController.text,
+                storeNo: storeNoController.text,
+                posGroup: posGroupController.text,
+                posId: posIdController.text,
+                vat: vatController.text,
+                type: typeController.text,
+              ),
+            ),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: Text(LanguageKey.save.tr),
+          ),
+          TextButton(
+            onPressed: Get.back,
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: BorderSide(
+                  color: Theme.of(context).primaryColor,
+                  width: 2,
+                ),
+              ),
+            ),
+            child: Text(LanguageKey.close.tr),
+          ),
+        ],
+      ),
+    );
+  }
+}
