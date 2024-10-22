@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hcb/language/language.dart';
 
 class NumberPickerDialog extends StatefulWidget {
   const NumberPickerDialog({
@@ -42,9 +43,9 @@ class _NumberPickerDialogState extends State<NumberPickerDialog> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () => Get.back(result: numbers[selectedIndex]),
-                  child: const Text(
-                    'Select',
-                    style: TextStyle(fontSize: 16),
+                  child: Text(
+                    LanguageKey.select.tr,
+                    style: const TextStyle(fontSize: 16),
                   ),
                 ),
               ).paddingOnly(right: 16),

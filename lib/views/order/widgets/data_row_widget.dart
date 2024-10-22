@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 
 import 'package:hcb/entities/modifier_item_entity.dart';
 
-import '../../../common_widgets/number_picker_dialog.dart';
+import '../../../common_widgets/dialogs/number_picker_dialog.dart';
 
 class DataRowWidget extends StatefulWidget {
   const DataRowWidget({

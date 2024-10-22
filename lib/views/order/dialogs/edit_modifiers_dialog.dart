@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-
-import 'package:hcb/entities/combo_entity.dart';
-import 'package:hcb/views/order/widgets/data_row_widget.dart';
-import 'package:hcb/views/order/widgets/page_view_nav_widget.dart';
-
+import '../../../entities/combo_entity.dart';
 import '../../../language/language.dart';
+import '../widgets/data_row_widget.dart';
+import '../widgets/page_view_nav_widget.dart';
 
 class EditModifiersDialog extends StatefulWidget {
   const EditModifiersDialog({
@@ -93,57 +91,59 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Dialog(
       clipBehavior: Clip.antiAliasWithSaveLayer,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            color: Theme.of(context).colorScheme.primaryContainer,
-            child: Center(
-              child: Text(
-                widget.orderName,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  fontSize: 24,
+      child: SizedBox(
+        height: size.height * .5,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: Center(
+                child: Text(
+                  widget.orderName,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                    fontSize: 24,
+                  ),
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: PageView.builder(
-                    controller: _pageController,
-                    onPageChanged: (index) => setState(() {
-                      _index = index;
-                    }),
-                    itemCount: widget.combos.length,
-                    itemBuilder: (context, index) {
-                      final combo = widget.combos[index];
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Gap(16),
-                          if (combo.modifiers?.isEmpty ?? true)
-                            Text(
-                              combo.name ?? '',
-                              style: const TextStyle(
-                                fontSize: 16,
+            Expanded(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: PageView.builder(
+                      controller: _pageController,
+                      onPageChanged: (index) => setState(() {
+                        _index = index;
+                      }),
+                      itemCount: widget.combos.length,
+                      itemBuilder: (context, index) {
+                        final combo = widget.combos[index];
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Gap(16),
+                            if (combo.modifiers?.isEmpty ?? true)
+                              Text(
+                                combo.name ?? '',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                ),
                               ),
-                            ),
-                          if (combo.modifiers?.isNotEmpty ?? false) ...[
-                            ...[
+                            if (combo.modifiers?.isNotEmpty ?? false)
                               Row(
                                 children: [
-                                  const Text(
-                                    'Max Quantity: ',
-                                    style: TextStyle(fontSize: 20),
+                                  Text(
+                                    LanguageKey.maxTotalQuantity.tr,
+                                    style: const TextStyle(fontSize: 20),
                                   ),
                                   const Gap(16),
                                   Text(
@@ -154,120 +154,134 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                                   ),
                                 ],
                               ),
-                              if (!modifierQuantityValidation[index]) ...[
-                                const Gap(16),
-                                const Text(
-                                  'Please select in allowed quantity',
-                                  style: TextStyle(
-                                    color: Colors.red,
-                                    fontSize: 16,
-                                  ),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    if (combo.modifiers?.isNotEmpty ??
+                                        false) ...[
+                                      if (!modifierQuantityValidation[
+                                          index]) ...[
+                                        const Gap(16),
+                                        Text(
+                                          LanguageKey
+                                              .maxTotalQuantityExceeded.tr,
+                                          style: const TextStyle(
+                                            color: Colors.red,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                      ],
+                                      const Gap(16),
+                                      Builder(builder: (context) {
+                                        final modifiers = combo.modifiers!;
+                                        return DataRowWidget(
+                                          maxQuantity: combo.quantity!,
+                                          modifiers: modifiers,
+                                          modifiersQuantity:
+                                              modifiersQuantity[combo]!,
+                                          onChanged: (modsQuantity) {
+                                            modifiersQuantity[combo] =
+                                                modsQuantity;
+                                            onChangedTotal(
+                                              combo,
+                                              modifiersQuantity[combo]!,
+                                            );
+                                          },
+                                        );
+                                      }),
+                                    ],
+                                  ],
                                 ),
-                              ],
-                              const Gap(16),
-                              Builder(builder: (context) {
-                                final modifiers = combo.modifiers!;
-                                return DataRowWidget(
-                                  maxQuantity: combo.quantity!,
-                                  modifiers: modifiers,
-                                  modifiersQuantity: modifiersQuantity[combo]!,
-                                  onChanged: (modsQuantity) {
-                                    modifiersQuantity[combo] = modsQuantity;
-                                    onChangedTotal(
-                                      combo,
-                                      modifiersQuantity[combo]!,
-                                    );
-                                  },
-                                );
-                              }),
-                            ],
+                              ),
+                            ),
                           ],
-                        ],
-                      ).paddingSymmetric(horizontal: 36);
-                    },
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.center,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: PageViewNavWidget(
-                      pageController: _pageController,
+                        ).paddingSymmetric(horizontal: 36);
+                      },
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          const Gap(16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              widget.combos.length,
-              (index) => GestureDetector(
-                onTap: () {
-                  _pageController.animateToPage(
-                    index,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
-                  );
-                },
-                child: Container(
-                  height: 15,
-                  width: 15,
-                  decoration: BoxDecoration(
-                    color: _index == index
-                        ? Theme.of(context).primaryColor
-                        : Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    border: _index != index
-                        ? Border.all(
-                            color: Theme.of(context).primaryColor,
-                            width: 1,
-                          )
-                        : null,
+                  Align(
+                    alignment: Alignment.center,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: PageViewNavWidget(
+                        pageController: _pageController,
+                      ),
+                    ),
                   ),
-                  margin: EdgeInsets.only(
-                    right: index < widget.combos.length - 1 ? 12 : 0,
+                ],
+              ),
+            ),
+            const Gap(16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                widget.combos.length,
+                (index) => GestureDetector(
+                  onTap: () {
+                    _pageController.animateToPage(
+                      index,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                  child: Container(
+                    height: 15,
+                    width: 15,
+                    decoration: BoxDecoration(
+                      color: _index == index
+                          ? Theme.of(context).primaryColor
+                          : Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: _index != index
+                          ? Border.all(
+                              color: Theme.of(context).primaryColor,
+                              width: 1,
+                            )
+                          : null,
+                    ),
+                    margin: EdgeInsets.only(
+                      right: index < widget.combos.length - 1 ? 12 : 0,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                FilledButton(
-                  onPressed: modifierQuantityValidation.any(
-                    (element) => !element,
-                  )
-                      ? null
-                      : () {
-                          onEditModifiers();
-                          Get.back(result: true);
-                        },
-                  child: const Text('OK'),
-                ),
-                const Gap(16),
-                TextButton(
-                  onPressed: () => Get.back(result: false),
-                  style: TextButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      side: BorderSide(
-                        color: Theme.of(context).primaryColor,
-                        width: 2,
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () => Get.back(result: false),
+                    style: TextButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        side: BorderSide(
+                          color: Theme.of(context).primaryColor,
+                          width: 2,
+                        ),
                       ),
                     ),
+                    child: Text(LanguageKey.close.tr),
                   ),
-                  child: Text(LanguageKey.close.tr),
-                ),
-              ],
+                  const Gap(16),
+                  FilledButton(
+                    onPressed: modifierQuantityValidation.any(
+                      (element) => !element,
+                    )
+                        ? null
+                        : () {
+                            onEditModifiers();
+                            Get.back(result: true);
+                          },
+                    child: const Text('OK'),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

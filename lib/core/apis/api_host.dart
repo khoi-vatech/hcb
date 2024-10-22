@@ -1,10 +1,14 @@
 class ApiHost {
-  ApiHost({this.domain = '171.244.203.203'});
+  ApiHost({
+    this.domain = '171.244.203.203',
+    this.path = 'V6BOService',
+  });
   String domain;
+  String path;
   String get getProtocol => 'http://';
   String get getHost => 'http://$domain/';
-  String get path => 'V6BOService/V6BOService.asmx?';
-  String get fullPath => 'http://$domain/$path/';
+  String get subPath => 'V6BOService.asmx?';
+  String get fullPath => 'http://$domain/$path/$subPath';
   String get testConnection => 'op=IsSQLConnected';
   String get checkValidDate => 'op=IsValidBizDate';
   String get login => 'op=GetUser';
@@ -20,4 +24,7 @@ class ApiHost {
   String get getNewOrderId => 'op=GetNewOrderNumberByPOS';
   String get sendOrders => 'op=SendOrder';
   String get openTable => 'op=UpdateTableStatus';
+  String get getRemarks => 'op=GetRemarkByItem';
+  String get moveTable => 'MoveTable';
+
 }

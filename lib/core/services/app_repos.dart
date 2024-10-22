@@ -11,10 +11,12 @@ import 'package:hcb/core/repositories/local_storage_repo_impl.dart';
 import 'package:hcb/core/repositories/section_repo_impl.dart';
 import '../repos/menu_repo.dart';
 import '../repos/order_repo.dart';
+import '../repos/remark_repo.dart';
 import '../repos/table_repo.dart';
 import '../repos/test_connection_repo.dart';
 import '../repositories/menu_repo_impl.dart';
 import '../repositories/order_repo_impl.dart';
+import '../repositories/remark_repo_impl.dart';
 import '../repositories/table_repo_impl.dart';
 import '../repositories/test_connection_repo_impl.dart';
 
@@ -61,6 +63,12 @@ class AppRepos {
     );
     Get.lazyPut<OrderRepo>(
       () => OrderRepoImpl(
+        api: Get.find<ApiHost>(),
+      ),
+      fenix: true,
+    );
+    Get.lazyPut<RemarkRepo>(
+      () => RemarkRepoImpl(
         api: Get.find<ApiHost>(),
       ),
       fenix: true,

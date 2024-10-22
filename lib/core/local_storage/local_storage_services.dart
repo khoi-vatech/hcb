@@ -27,6 +27,7 @@ class LocalStorageServicesImpl implements LocalStorageServices {
     if (config == null) {
       return ConfigEntity(
         serverIp: ApiHost().domain,
+        path:  ApiHost().path,
         storeNo: configApi.storeNo,
         posGroup: configApi.posGroup,
         posId: configApi.posId,

@@ -47,18 +47,20 @@ class OrderRepoImpl implements OrderRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getOrderId),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
         XmlDocument document = XmlDocument.parse(response.body);
         logger.f(document.toXmlString(pretty: true, indent: '  '));
-        final OrderIdDto orderId =
-            OrderIdDto.fromXmlElement(document.findAllElements('Table').first);
-        return right(TableDtoToEntity.mapFromOrderIdDto(orderId, table));
+        final List<OrderIdDto> orderIds = document
+            .findAllElements('Table')
+            .map((e) => OrderIdDto.fromXmlElement(e))
+            .toList();
+        return right(TableDtoToEntity.mapFromOrderIdDtos(orderIds, table));
       }
     } catch (e) {
       return left(DataError(false, 500));
@@ -74,7 +76,7 @@ class OrderRepoImpl implements OrderRepo {
       Map<String, String?> elements = {
         SoapParameter.orderNo: table.orderId,
         SoapParameter.posNo: table.posOrder,
-        SoapParameter.extNo: table.extension,
+        SoapParameter.extNo: table.extensions?[table.billIndex ?? 0],
       };
       final body = await XmlBuilderRequest.buildXMLRequestBody(
         SoapAction.getOrders,
@@ -89,10 +91,10 @@ class OrderRepoImpl implements OrderRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getOrders),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -148,10 +150,10 @@ class OrderRepoImpl implements OrderRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.sendOrders),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -185,10 +187,10 @@ class OrderRepoImpl implements OrderRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getNewOrderId),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {

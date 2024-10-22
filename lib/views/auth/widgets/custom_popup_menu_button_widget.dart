@@ -9,14 +9,21 @@ class CustomPopupMenuButtonWidget<T> extends StatelessWidget {
     this.position,
     this.child,
     this.onSelected,
+    this.onOpened,
+    this.onClosed,
     this.padding,
+    this.enabled = true,
   });
+
   final List<CustomPopupMenuItemWidget<T>> Function(BuildContext) items;
   final Widget? icon;
   final PopupMenuPosition? position;
   final Widget? child;
   final Function(T)? onSelected;
+  final Function()? onOpened;
+  final Function()? onClosed;
   final EdgeInsetsGeometry? padding;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +33,16 @@ class CustomPopupMenuButtonWidget<T> extends StatelessWidget {
       position: position,
       padding: padding ?? const EdgeInsets.all(8),
       onSelected: (value) => onSelected?.call(value),
+      onCanceled: () {
+        FocusScope.of(context).requestFocus(FocusNode());
+        onClosed?.call();
+      },
+      enabled: enabled,
+      constraints: const BoxConstraints(
+        maxHeight: 200,
+      ),
+      onOpened: onOpened,
       child: child,
-      onCanceled: () => FocusScope.of(context).requestFocus(FocusNode()),
     );
   }
 }

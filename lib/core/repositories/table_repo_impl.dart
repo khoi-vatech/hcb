@@ -4,6 +4,7 @@ import 'package:hcb/core/apis/api_host.dart';
 import 'package:hcb/core/apis/soap_parameter.dart';
 import 'package:hcb/core/mapper/table_dto_to_entity.dart';
 import 'package:hcb/entities/data_error.dart';
+import 'package:hcb/entities/dto/requests/moved_table_request_dto.dart';
 import 'package:hcb/entities/dto/responses/table_dto.dart';
 import 'package:xml/xml.dart';
 import 'package:http/http.dart' as http;
@@ -45,10 +46,10 @@ class TableRepoImpl implements TableRepo {
                 SoapHeader.getHeaderWithAction(SoapAction.getTableBySection),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -93,10 +94,10 @@ class TableRepoImpl implements TableRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.openTable),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -104,6 +105,54 @@ class TableRepoImpl implements TableRepo {
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         return right(true);
+      }
+    } catch (e) {
+      return left(DataError(false, 500));
+    }
+    return left(DataError(false, 500));
+  }
+
+  @override
+  Future<Either<DataError, bool>> moveTable({
+    required MovedTableRequestDto request,
+  }) async {
+    try {
+      Map<String, String?> elements = {
+        SoapParameter.currTable: request.currTable,
+        SoapParameter.moveTable: request.moveTable,
+        SoapParameter.currTableGroup: request.currTableGroup,
+        SoapParameter.posNo: request.posNo,
+        SoapParameter.orderNo: request.orderNo,
+        SoapParameter.extNo: request.extNo,
+        SoapParameter.splited: request.splited,
+        SoapParameter.cashierID: request.cashierId,
+      };
+      final body = await XmlBuilderRequest.buildXMLRequestBody(
+        SoapAction.moveTable,
+        elementsMap: elements,
+      );
+      final response = await http
+          .post(
+            Uri.parse(
+              '${api.fullPath}${api.moveTable}',
+            ),
+            body: body,
+            headers: SoapHeader.getHeaderWithAction(SoapAction.moveTable),
+          )
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw TimeoutException(
+              'The connection has timed out, please try again!',
+              const Duration(seconds: 30),
+            ),
+          );
+      if (response.statusCode == 200) {
+        XmlDocument document = XmlDocument.parse(response.body);
+        logger.f(document.toXmlString(pretty: true, indent: '  '));
+        if (document.childElements.first.innerText.toLowerCase() == 'ok') {
+          return right(true);
+        }
+        return right(false);
       }
     } catch (e) {
       return left(DataError(false, 500));

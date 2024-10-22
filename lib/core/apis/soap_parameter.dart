@@ -25,4 +25,6 @@ class SoapParameter {
   static const String noOfPerson = 'noOfPerson';
   static const String salesCode = 'salesCode';
   static const String pOSId = 'POSId';
+  static const String itemcode = 'itemcode';
+  static const String moveTable = 'moveTable';
 }

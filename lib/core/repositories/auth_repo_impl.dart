@@ -33,7 +33,7 @@ class AuthRepoImpl implements AuthRepo {
       };
 
       final body = await XmlBuilderRequest.buildXMLRequestBody(
-    SoapAction.getUser,
+        SoapAction.getUser,
         elementsMap: elements,
       );
       final response = await http
@@ -45,10 +45,10 @@ class AuthRepoImpl implements AuthRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getUser),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
 
@@ -65,5 +65,4 @@ class AuthRepoImpl implements AuthRepo {
     }
     return left(DataError(false, 500));
   }
-
 }

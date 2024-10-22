@@ -31,10 +31,10 @@ class SectionRepoImpl implements SectionRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getSections),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {

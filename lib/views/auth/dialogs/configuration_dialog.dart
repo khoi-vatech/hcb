@@ -8,22 +8,24 @@ import 'package:hcb/language/language.dart';
 class ConfigurationDialog extends StatelessWidget {
   ConfigurationDialog({
     super.key,
-    required this.config,
+    this.config,
     this.onTestConnection,
     this.onSaved,
   }) {
-    serverIPController.text = config.serverIp ?? '';
-    storeNoController.text = config.storeNo ?? '';
-    posGroupController.text = config.posGroup ?? '';
-    posIdController.text = config.posId ?? '';
-    vatController.text = config.vat ?? '';
-    typeController.text = config.type ?? '';
+    serverIPController.text = config?.serverIp ?? '';
+    pathController.text = config?.path ?? '';
+    storeNoController.text = config?.storeNo ?? '';
+    posGroupController.text = config?.posGroup ?? '';
+    posIdController.text = config?.posId ?? '';
+    vatController.text = config?.vat ?? '';
+    typeController.text = config?.type ?? '';
   }
-  final ConfigEntity config;
-  final Function(String?)? onTestConnection;
+  final ConfigEntity? config;
+  final Function(String?, String?)? onTestConnection;
   final Function(ConfigEntity)? onSaved;
 
   final TextEditingController serverIPController = TextEditingController();
+  final TextEditingController pathController = TextEditingController();
   final TextEditingController storeNoController = TextEditingController();
   final TextEditingController posGroupController = TextEditingController();
   final TextEditingController posIdController = TextEditingController();
@@ -46,6 +48,14 @@ class ConfigurationDialog extends StatelessWidget {
                 controller: serverIPController,
                 decoration: const InputDecoration(
                   labelText: 'ServerIP',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: pathController,
+                decoration: const InputDecoration(
+                  labelText: 'Path',
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -94,35 +104,6 @@ class ConfigurationDialog extends StatelessWidget {
           ),
         ),
         actions: [
-          FilledButton(
-            onPressed: () => onTestConnection?.call(
-              (config.serverIp?.isNotEmpty ?? false)
-                  ? serverIPController.text == config.serverIp
-                      ? null
-                      : serverIPController.text
-                  : serverIPController.text,
-            ),
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-            ),
-            child: Text(LanguageKey.testConnection.tr),
-          ),
-          FilledButton(
-            onPressed: () => onSaved?.call(
-              ConfigEntity(
-                serverIp: serverIPController.text,
-                storeNo: storeNoController.text,
-                posGroup: posGroupController.text,
-                posId: posIdController.text,
-                vat: vatController.text,
-                type: typeController.text,
-              ),
-            ),
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-            ),
-            child: Text(LanguageKey.save.tr),
-          ),
           TextButton(
             onPressed: Get.back,
             style: TextButton.styleFrom(
@@ -136,6 +117,41 @@ class ConfigurationDialog extends StatelessWidget {
               ),
             ),
             child: Text(LanguageKey.close.tr),
+          ),
+          FilledButton(
+            onPressed: () => onTestConnection?.call(
+              (config?.serverIp?.isNotEmpty ?? false)
+                  ? serverIPController.text == config?.serverIp
+                      ? null
+                      : serverIPController.text
+                  : serverIPController.text,
+              (config?.path?.isNotEmpty ?? false)
+                  ? pathController.text == config?.path
+                      ? null
+                      : pathController.text
+                  : pathController.text,
+            ),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: Text(LanguageKey.testConnection.tr),
+          ),
+          FilledButton(
+            onPressed: () => onSaved?.call(
+              ConfigEntity(
+                serverIp: serverIPController.text,
+                path: pathController.text,
+                storeNo: storeNoController.text,
+                posGroup: posGroupController.text,
+                posId: posIdController.text,
+                vat: vatController.text,
+                type: typeController.text,
+              ),
+            ),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            child: Text(LanguageKey.save.tr),
           ),
         ],
       ),
