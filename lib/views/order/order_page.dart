@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:hcb/utils/app_constants.dart';
-import 'package:hcb/utils/app_extensions.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hcb/entities/remark_entity.dart';
+import 'package:hcb/utils/app_assets.dart';
 import '../../common_widgets/item_button_widget.dart';
 import '../../common_widgets/item_gridview_widget.dart';
 import '../../common_widgets/row_data_model_widget.dart';
-
+import '../../language/language.dart';
+import '../../utils/app_constants.dart';
+import '../../utils/app_extensions.dart';
+import '../auth/widgets/custom_popup_menu_button_widget.dart';
+import '../auth/widgets/custom_popup_menu_item_widget.dart';
 import 'order_controller.dart';
 import 'widgets/action_button_widget.dart';
 
@@ -15,11 +20,20 @@ class OrderView extends GetView<OrderController> {
 
   @override
   Widget build(BuildContext context) {
-    const gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
+    final size = MediaQuery.of(context).size;
+    final ordersHeight =
+        size.height < 800 ? size.height / 4.5 : size.height / 3.5;
+    const gridDelegateMenu = SliverGridDelegateWithMaxCrossAxisExtent(
       maxCrossAxisExtent: 100,
       childAspectRatio: 1.5,
-      crossAxisSpacing: 8,
-      mainAxisSpacing: 8,
+      crossAxisSpacing: 4,
+      mainAxisSpacing: 4,
+    );
+    const gridDelegateSubMenu = SliverGridDelegateWithMaxCrossAxisExtent(
+      maxCrossAxisExtent: 150,
+      childAspectRatio: 1.8,
+      crossAxisSpacing: 4,
+      mainAxisSpacing: 4,
     );
     final double width = HeaderOrderTable.fullWidth;
     return Scaffold(
@@ -32,13 +46,51 @@ class OrderView extends GetView<OrderController> {
         ),
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         title: Obx(
-          () => Text(controller.selectedTable.value?.fullGroupedName ?? ''),
+          () {
+            final totalOrderItems = controller.maxSeqNo.value - 1;
+            final cashierName = controller.appState.currentUser?.name ?? '';
+            final tableId =
+                controller.selectedTable.value?.fullGroupedName ?? '';
+            return Text('$tableId ($totalOrderItems)-$cashierName');
+          },
         ),
+        titleSpacing: 0,
+        actions: [
+          Obx(
+            () => TextButton.icon(
+              onPressed: controller.orderItems.value.isEmpty &&
+                      controller.oldOrderItems.value.isEmpty
+                  ? null
+                  : controller.sendOrder,
+              label: Text(
+                controller.oldOrderItems.value.isNotEmpty
+                    ? controller.orderItems.value.isEmpty
+                        ? LanguageKey.resend.tr
+                        : LanguageKey.send.tr
+                    : LanguageKey.send.tr,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              icon: const Icon(Icons.send_rounded),
+              iconAlignment: IconAlignment.end,
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              ),
+            ).paddingOnly(right: 8),
+          ),
+        ],
       ),
       body: SafeArea(
         child: PopScope(
           canPop: false,
-          onPopInvokedWithResult: (_, __) => controller.onPop(),
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) {
+              return;
+            }
+            controller.onPop();
+          },
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: controller.focusNode.unfocus,
@@ -48,7 +100,7 @@ class OrderView extends GetView<OrderController> {
                   behavior: HitTestBehavior.translucent,
                   onTap: controller.selectOrder,
                   child: SizedBox(
-                    height: 300,
+                    height: ordersHeight,
                     child: SingleChildScrollView(
                       controller: controller.horizontalScrollController,
                       scrollDirection: Axis.horizontal,
@@ -82,12 +134,24 @@ class OrderView extends GetView<OrderController> {
                                   Obx(() {
                                     return Column(
                                       children: [
-                                        ...controller.oldOrderItems.value.map(
-                                          (e) => RowDataModelWidget(
-                                            dataModelWidgets: e.toRowDataWidget,
-                                            isDiveder: false,
-                                          ),
-                                        ),
+                                        ...controller.oldOrderItems.value
+                                            .asMap()
+                                            .map(
+                                              (index, value) => MapEntry(
+                                                index,
+                                                RowDataModelWidget(
+                                                  dataModelWidgets: value
+                                                      .toRowDataWidget(true),
+                                                  isDiveder: false,
+                                                  color: index % 2 != 0
+                                                      ? Theme.of(context)
+                                                          .splashColor
+                                                          .withOpacity(.3)
+                                                      : null,
+                                                ),
+                                              ),
+                                            )
+                                            .values,
                                         if (controller
                                             .oldOrderItems.value.isNotEmpty)
                                           SizedBox(
@@ -130,11 +194,14 @@ class OrderView extends GetView<OrderController> {
                                                       ? Theme.of(context)
                                                           .colorScheme
                                                           .primaryContainer
-                                                      : null,
+                                                      : index % 2 != 0
+                                                          ? Theme.of(context)
+                                                              .splashColor
+                                                              .withOpacity(.3)
+                                                          : null,
                                               dataModelWidgets: controller
-                                                  .orderItems
-                                                  .value[index]
-                                                  .toRowDataWidget,
+                                                  .orderItems.value[index]
+                                                  .toRowDataWidget(false),
                                               isDiveder: false,
                                             ),
                                           );
@@ -155,13 +222,12 @@ class OrderView extends GetView<OrderController> {
                 ),
                 const Divider(height: 1, thickness: 1),
                 Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Row(
                     children: [
-                      const Text('Persons: '),
                       Obx(
                         () => GestureDetector(
-                          onTap: controller.onSelectPersons,
+                          onTap: controller.onSelectedPersons,
                           child: Container(
                             width: 36,
                             height: 36,
@@ -187,28 +253,78 @@ class OrderView extends GetView<OrderController> {
                           ),
                         ),
                       ),
+                      Obx(
+                        () => ActionButtonWidget(
+                          disabled: controller.selectedOrderIndex.value == -1
+                              ? List.filled(3, true, growable: false)
+                              : controller
+                                          .orderItems
+                                          .value[controller
+                                              .selectedOrderIndex.value]
+                                          .subMenuEntity
+                                          ?.type
+                                          ?.toUpperCase() ==
+                                      'C'
+                                  ? [false, true, true]
+                                  : List.filled(3, false, growable: false),
+                          onAdd: () => controller.increaseOrderQuantity(
+                            isHighlightAndScroll: false,
+                          ),
+                          onDelete: controller.deleteOrder,
+                          onRemove: () => controller.decreaseOrderQuantity(
+                            isHighlightAndScroll: false,
+                          ),
+                        ),
+                      ),
+                      Obx(
+                        () => IconButton.filledTonal(
+                          style: FilledButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                          ),
+                          onPressed: controller.oldOrderItems.value.isNotEmpty
+                              ? controller.moveTable
+                              : null,
+                          icon: SvgPicture.asset(
+                            AppAssests.moveTable,
+                            height: 24,
+                            width: 24,
+                            colorFilter: ColorFilter.mode(
+                              controller.oldOrderItems.value.isNotEmpty
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(context).disabledColor,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
+                      ),
                       const Spacer(),
-                      const Text('Total: '),
                       Obx(
-                        () => Container(
-                          height: 36,
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          alignment: Alignment.centerLeft,
-                          decoration: BoxDecoration(
-                            color:
-                                Theme.of(context).colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(
-                              color: Theme.of(context).colorScheme.primary,
-                              width: 1,
+                        () => GestureDetector(
+                          onTap: controller.showOrderPriceDialog,
+                          child: Container(
+                            height: 36,
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .primaryContainer,
+                              borderRadius: BorderRadius.circular(4),
+                              border: Border.all(
+                                color: Theme.of(context).colorScheme.primary,
+                                width: 1,
+                              ),
                             ),
-                          ),
-                          child: Text(
-                            '${controller.acturalTotalPrice}',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                              color: Theme.of(context).colorScheme.primary,
+                            child: Text(
+                              controller.acturalTotalPrice.toCurrency,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                             ),
                           ),
                         ),
@@ -216,82 +332,105 @@ class OrderView extends GetView<OrderController> {
                     ],
                   ),
                 ),
-                Obx(
-                  () => ActionButtonWidget(
-                    disabled: controller.selectedOrderIndex.value == -1,
-                    onAdd: () => controller.increaseOrderQuantity(
-                      isHighlightAndScroll: false,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Obx(
+                        () => TextField(
+                          controller: controller.remarkController,
+                          focusNode: controller.focusNode,
+                          decoration: InputDecoration(
+                            isDense: true,
+                            contentPadding:
+                                const EdgeInsetsDirectional.symmetric(
+                              vertical: 10,
+                            ).copyWith(start: 12, end: 10),
+                            labelText: LanguageKey.remark.tr,
+                            border: const OutlineInputBorder(),
+                          ),
+                          style: const TextStyle(fontSize: 14),
+                          enabled: controller.selectedOrderIndex.value != -1,
+                          onChanged: (value) =>
+                              controller.onChangedRemark(value),
+                        ),
+                      ),
                     ),
-                    onDelete: controller.deleteOrder,
-                    onRemove: () => controller.decreaseOrderQuantity(
-                      isHighlightAndScroll: false,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Obx(
-                          () => TextField(
-                            controller: controller.remarkController,
-                            focusNode: controller.focusNode,
-                            decoration: const InputDecoration(
-                              labelText: 'Remark',
-                              border: OutlineInputBorder(),
+                    const Gap(8),
+                    Expanded(
+                      child: Obx(
+                        () => CustomPopupMenuButtonWidget<RemarkEntity>(
+                          enabled: controller.selectedOrderIndex.value != -1 &&
+                              controller.remarks.value.isNotEmpty,
+                          position: PopupMenuPosition.under,
+                          items: (context) {
+                            return controller.remarks.value.map((e) {
+                              return CustomPopupMenuItemWidget<RemarkEntity>(
+                                value: e,
+                                onTap: () => controller.onSelectedRemark(e),
+                                child: Text(e.name ?? ''),
+                              );
+                            }).toList();
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                  color:
+                                      controller.selectedOrderIndex.value != -1
+                                          ? Theme.of(context).dividerColor
+                                          : Theme.of(context).splashColor,
+                                  width: 1,
+                                ),
+                                borderRadius: BorderRadius.circular(4)),
+                            height: 41,
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'Sample Remark',
+                                style: TextStyle(
+                                  color:
+                                      controller.selectedOrderIndex.value != -1
+                                          ? null
+                                          : Theme.of(context).disabledColor,
+                                ),
+                              ).paddingOnly(left: 12),
                             ),
-                            enabled: controller.selectedOrderIndex.value != -1,
-                            onChanged: (value) =>
-                                controller.onChangedRemark(value),
                           ),
                         ),
                       ),
-                      const Gap(16),
-                      Obx(
-                        () => ElevatedButton(
-                          onPressed: controller.orderItems.value.isEmpty &&
-                                  controller.oldOrderItems.value.isEmpty
-                              ? null
-                              : controller.sendOrder,
-                          child: Text(
-                            controller.oldOrderItems.value.isNotEmpty
-                                ? controller.orderItems.value.isEmpty
-                                    ? 'Re-send'
-                                    : 'Send'
-                                : 'Send',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                    ),
+                  ],
+                ).paddingSymmetric(horizontal: 8),
                 Expanded(
                   child: Obx(
                     () => Column(
                       children: [
-                        ItemGridviewWidget(
-                          gridDelegate: gridDelegate,
-                          itemCount: controller.menus.value.length,
-                          itemBuilder: (context, index) {
-                            final item = controller.menus.value[index];
-                            return ItemButtonWidget(
-                              bgColor: item.bgColor,
-                              fgColor: item.fgColor,
-                              border: controller.selectedMenu.value == item
-                                  ? const BorderSide(
-                                      color: Colors.black,
-                                      width: 2,
-                                      strokeAlign:
-                                          BorderSide.strokeAlignOutside,
-                                    )
-                                  : null,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              text: '${item.name?.trim()}',
-                              onPressed: () => controller.selectMenu(item),
-                            );
-                          },
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: size.height / 4,
+                          ),
+                          child: ItemGridviewWidget(
+                            gridDelegate: gridDelegateMenu,
+                            itemCount: controller.menus.value.length,
+                            itemBuilder: (context, index) {
+                              final item = controller.menus.value[index];
+                              return ItemButtonWidget(
+                                bgColor: item.bgColor,
+                                fgColor: item.fgColor,
+                                border: controller.selectedMenu.value == item
+                                    ? const BorderSide(
+                                        color: Colors.black,
+                                        width: 2,
+                                        strokeAlign:
+                                            BorderSide.strokeAlignOutside,
+                                      )
+                                    : null,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                text: '${item.name?.trim()}',
+                                onPressed: () => controller.selectMenu(item),
+                              );
+                            },
+                          ),
                         ),
                         if (controller.subMenus.value.isNotEmpty) ...[
                           Divider(
@@ -299,7 +438,7 @@ class OrderView extends GetView<OrderController> {
                             thickness: 1,
                             color: Theme.of(context).dividerColor,
                           ),
-                          const Gap(8),
+                          const Gap(4),
                         ],
                         Expanded(
                           child: ListView(
@@ -335,7 +474,7 @@ class OrderView extends GetView<OrderController> {
                                           .copyWith(bottom: 16, top: 0),
                                       physics:
                                           const NeverScrollableScrollPhysics(),
-                                      gridDelegate: gridDelegate,
+                                      gridDelegate: gridDelegateSubMenu,
                                       itemCount:
                                           controller.subMenus.value.length,
                                       itemBuilder: (context, index) {

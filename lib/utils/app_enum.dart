@@ -1,27 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:hcb/language/language.dart';
 import 'package:hcb/utils/app_constants.dart';
-
-enum TableStatus {
-  available,
-  reserved,
-  temporaryCalculated;
-
-  String get getName {
-    switch (this) {
-      case TableStatus.available:
-        return LanguageKey.available.tr;
-      case TableStatus.reserved:
-        return LanguageKey.reserved.tr;
-      case TableStatus.temporaryCalculated:
-        return LanguageKey.temporaryCalculated.tr;
-      default:
-        return 'Unknown';
-    }
-  }
-}
-
 enum SettingMenu {
   configuration,
   changeLanguage;

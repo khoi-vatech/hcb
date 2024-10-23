@@ -14,10 +14,41 @@ class OrderEntity extends Equatable {
     this.isLocal = true,
   });
 
+  bool get isCanceled => status != null && status != '1';
   double get total => (subMenuEntity?.price ?? 0) * (quantity ?? 1);
-  double get taxAmount => total * 8 / 100;
-  double get acturalTotal =>
-      status != null && status != '1' ? 0 : total + taxAmount * (quantity ?? 1);
+  double get taxAmount => total * (subMenuEntity?.tax ?? 0) / 100;
+  double get acturalTotal => total + taxAmount;
+  int get totalTaxAmount {
+    double totalTaxAmount = taxAmount;
+    subMenuEntity?.combos?.forEach((combo) {
+      if (combo.modifiers?.isEmpty ?? true) {
+        totalTaxAmount +=
+            ((combo.quantity ?? 1) * 0 * (subMenuEntity?.tax ?? 0) / 100);
+      } else {
+        combo.modifiers?.forEach((modifier) {
+          totalTaxAmount += ((modifier.quantity ?? 1) *
+              (modifier.price ?? 0) *
+              (subMenuEntity?.tax ?? 0) /
+              100);
+        });
+      }
+    });
+    return totalTaxAmount.ceil();
+  }
+
+  int get totalPrice {
+    double totalPrice = total;
+    subMenuEntity?.combos?.forEach((combo) {
+      if (combo.modifiers?.isEmpty ?? true) {
+        totalPrice += (combo.quantity ?? 1) * 0;
+      } else {
+        combo.modifiers?.forEach((modifier) {
+          totalPrice += (modifier.quantity ?? 1) * (modifier.price ?? 0);
+        });
+      }
+    });
+    return totalPrice.ceil();
+  }
 
   OrderEntity copyWith({
     SubMenuEntity? subMenuEntity,

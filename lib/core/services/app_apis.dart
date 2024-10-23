@@ -10,8 +10,9 @@ class AppApis {
     log('Starting AppApis...', name: 'AppApis');
     LocalStorageServices localStorage = Get.find<LocalStorageServices>();
     final serverIp = (await localStorage.getConfig())?.serverIp ?? '';
-    Get.lazyPut<ApiHost>(() => ApiHost(domain: serverIp), fenix: true);
-    Get.lazyPut<ConfigApi>(() => ConfigApi(), fenix: true);
+    final path = (await localStorage.getConfig())?.path ?? '';
+    Get.put<ApiHost>(ApiHost(domain: serverIp, path: path), permanent: true);
+    Get.put<ConfigApi>(ConfigApi(), permanent: true);
     log('All app api started! ✅', name: 'AppApis');
   }
 }

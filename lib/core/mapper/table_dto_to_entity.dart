@@ -16,9 +16,23 @@ class TableDtoToEntity {
     );
   }
 
-  static TableEntity mapFromOrderIdDto(OrderIdDto dto, TableEntity table) {
-    final idExt = dto.idExt?.split('_');
-    final posPerSaleCode = dto.posPerScode?.split('_');
+  static TableEntity mapFromOrderIdDtos(
+      List<OrderIdDto> dtos, TableEntity table) {
+    if (dtos.isEmpty) {
+      return table;
+    }
+    List<int>? seatQuantityList = [];
+    List<String>? extensionList = [];
+    String? orderId;
+    String? posOrder;
+    for (var element in dtos) {
+      final idExt = element.idExt?.split('_');
+      final posPerSaleCode = element.posPerScode?.split('_');
+      orderId = idExt?[0];
+      posOrder = posPerSaleCode?[0];
+      seatQuantityList.add(int.tryParse(posPerSaleCode?[1] ?? '') ?? 0);
+      extensionList.add(idExt?[1] ?? '');
+    }
     return TableEntity(
       id: table.id,
       description: table.description,
@@ -26,10 +40,10 @@ class TableDtoToEntity {
           (table.openBy?.trim() ?? '').isEmpty ? null : table.openBy?.trim(),
       status: table.status,
       salesCode: table.salesCode,
-      extension: idExt?[1],
-      orderId: idExt?[0],
-      seatQuantity: int.tryParse(posPerSaleCode?[1] ?? ''),
-      posOrder: posPerSaleCode?[0],
+      extensions: extensionList,
+      orderId: orderId,
+      seatQuantities: seatQuantityList,
+      posOrder: posOrder,
     );
   }
 }

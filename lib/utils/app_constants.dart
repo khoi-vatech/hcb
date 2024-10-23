@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../entities/view_model/data_model.dart';
+import '../language/language.dart';
 
 class LocaleConstants {
   LocaleConstants._();
@@ -27,28 +29,28 @@ class IntConstant {
 class HeaderOrderTable {
   HeaderOrderTable._();
 
-  static const List<DataModel> dataModels = [
-    DataModel(width: 40, name: 'Q'),
-    DataModel(width: 30),
-    DataModel(width: 200, name: 'Name'),
-    DataModel(width: 100, name: 'Price'),
-    DataModel(width: 80, name: 'Disc'),
-    DataModel(width: 120, name: 'Total'),
-    DataModel(width: 50, name: 'Type'),
-    DataModel(width: 100, name: 'Item Code'),
-    DataModel(width: 250, name: 'Instruction'),
-    DataModel(width: 100, name: 'Modifier'),
-    DataModel(width: 120, name: 'Master Code'),
-    DataModel(width: 80, name: 'Combo'),
-    DataModel(width: 70, name: 'Hidden'),
-    DataModel(width: 70, name: 'SegNo'),
-    DataModel(width: 50, name: 'Tax'),
-    DataModel(width: 100, name: 'Tax Amount'),
+  static List<DataModel> dataModels = [
+    const DataModel(width: 40, name: 'Q'),
+    const DataModel(width: 30),
+    DataModel(width: 200, name: LanguageKey.name.tr),
+    DataModel(width: 100, name: LanguageKey.price.tr),
+    DataModel(width: 80, name: LanguageKey.disc.tr),
+    DataModel(width: 120, name: LanguageKey.total.tr),
+    DataModel(width: 50, name: LanguageKey.type.tr),
+    DataModel(width: 100, name: LanguageKey.itemCode.tr),
+    DataModel(width: 250, name: LanguageKey.instruction.tr),
+    DataModel(width: 100, name: LanguageKey.modifier.tr),
+    DataModel(width: 120, name: LanguageKey.masterCode.tr),
+    DataModel(width: 80, name: LanguageKey.combo.tr),
+    DataModel(width: 70, name: LanguageKey.hidden.tr),
+    DataModel(width: 70, name: LanguageKey.segNo.tr),
+    DataModel(width: 50, name: LanguageKey.tax.tr),
+    DataModel(width: 100, name: LanguageKey.taxAmount.tr),
   ];
   static double get instructionPosition {
     double position = 0;
     for (var i = 0; i < dataModels.length; i++) {
-      if (dataModels[i].name == 'Instruction') {
+      if (dataModels[i].name == LanguageKey.instruction.tr) {
         return position;
       }
       if (i != 0) position++;

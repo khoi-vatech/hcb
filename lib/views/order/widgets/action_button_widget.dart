@@ -10,7 +10,7 @@ class ActionButtonWidget extends StatelessWidget {
     required this.onDelete,
   });
 
-  final bool disabled;
+  final List<bool> disabled;
   final Function() onRemove;
   final Function() onAdd;
   final Function() onDelete;
@@ -21,28 +21,19 @@ class ActionButtonWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         children: [
-          Expanded(
-            child: ElevatedButton.icon(
-              onPressed: disabled ? null : onDelete,
-              label: const Text('Delete'),
-              icon: const Icon(Icons.delete),
-            ),
+          IconButton.filledTonal(
+            onPressed: disabled[0] ? null : onDelete,
+            icon: const Icon(Icons.delete),
           ),
-          const Gap(8),
-          Expanded(
-            child: ElevatedButton.icon(
-              onPressed: disabled ? null : onRemove,
-              label: const Text('Remove'),
-              icon: const Icon(Icons.remove),
-            ),
+          const Gap(4),
+          IconButton.filledTonal(
+            onPressed: disabled[1] ? null : onRemove,
+            icon: const Icon(Icons.remove),
           ),
-          const Gap(8),
-          Expanded(
-            child: ElevatedButton.icon(
-              onPressed: disabled ? null : onAdd,
-              label: const Text('Add'),
-              icon: const Icon(Icons.add),
-            ),
+          const Gap(4),
+          IconButton.filledTonal(
+            onPressed: disabled[2] ? null : onAdd,
+            icon: const Icon(Icons.add),
           ),
         ],
       ),

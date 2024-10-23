@@ -53,10 +53,10 @@ class MenuRepoImpl implements MenuRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getMenus),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -98,10 +98,10 @@ class MenuRepoImpl implements MenuRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getSubMenus),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -146,10 +146,10 @@ class MenuRepoImpl implements MenuRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getSubMenu),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -193,10 +193,10 @@ class MenuRepoImpl implements MenuRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getCombos),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {
@@ -240,10 +240,10 @@ class MenuRepoImpl implements MenuRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.getModifiers),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
       if (response.statusCode == 200) {

@@ -11,11 +11,13 @@ class TableEntity {
 
   final String? orderId;
 
-  final int? seatQuantity;
+  final List<int>? seatQuantities;
 
-  final String? extension;
+  final List<String>? extensions;
 
   final String? posOrder;
+
+  final int? billIndex;
 
   String get fullGroupedName {
     final groupedName = '${description != null ? '/' : ''}${description ?? ''}';
@@ -29,9 +31,10 @@ class TableEntity {
     this.status,
     this.salesCode,
     this.orderId,
-    this.seatQuantity,
-    this.extension,
+    this.seatQuantities,
+    this.extensions,
     this.posOrder,
+    this.billIndex,
   });
 
   TableEntity copyWith({
@@ -41,9 +44,10 @@ class TableEntity {
     String? status,
     String? salesCode,
     String? orderId,
-    int? seatQuantity,
-    String? extension,
+    List<int>? seatQuantities,
+    List<String>? extensions,
     String? posOrder,
+    int? billIndex,
   }) {
     return TableEntity(
       id: id ?? this.id,
@@ -52,14 +56,15 @@ class TableEntity {
       status: status ?? this.status,
       salesCode: salesCode ?? this.salesCode,
       orderId: orderId ?? this.orderId,
-      seatQuantity: seatQuantity ?? this.seatQuantity,
-      extension: extension ?? this.extension,
+      seatQuantities: seatQuantities ?? this.seatQuantities,
+      extensions: extensions ?? this.extensions,
       posOrder: posOrder ?? this.posOrder,
+      billIndex: billIndex,
     );
   }
 
   @override
   String toString() {
-    return 'TableEntity(id: $id, description: $description, openBy: $openBy, status: $status, salesCode: $salesCode, orderId: $orderId, seatQuantity: $seatQuantity, extension: $extension, posOrder: $posOrder)';
+    return 'TableEntity(id: $id, description: $description, openBy: $openBy, status: $status, salesCode: $salesCode, orderId: $orderId, seatQuantity: $seatQuantities, extension: $extensions, posOrder: $posOrder, billIndex: $billIndex)';
   }
 }

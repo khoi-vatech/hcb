@@ -16,4 +16,6 @@ class SoapAction {
   static const getNewOrderId = 'GetNewOrderNumberByPOS';
   static const sendOrders = 'SendOrder';
   static const openTable = 'UpdateTableStatus';
+  static const getRemarks  = 'GetRemarkByItem';
+  static const moveTable  = 'MoveTable';
 }

@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-
-import 'package:hcb/core/apis/api_host.dart';
-import 'package:hcb/core/local_storage/local_storage_services.dart';
-import 'package:hcb/core/repos/auth_repo.dart';
-import 'package:hcb/entities/config_entity.dart';
-import 'package:hcb/utils/app_state.dart';
-
+import '../../core/apis/api_host.dart';
+import '../../core/local_storage/local_storage_services.dart';
+import '../../core/repos/auth_repo.dart';
 import '../../core/repos/test_connection_repo.dart';
+import '../../entities/config_entity.dart';
 import '../../language/language.dart';
 import '../../utils/app_constants.dart';
 import '../../utils/app_enum.dart';
+import '../../utils/app_helpers.dart';
 import '../../utils/app_route.dart';
+import '../../utils/app_state.dart';
 import 'dialogs/configuration_dialog.dart';
 
 class LoginController extends GetxController {
@@ -27,6 +26,7 @@ class LoginController extends GetxController {
   ConfigEntity? config;
 
   RxBool isShowPassword = false.obs;
+  RxInt settingCountPressed = 2.obs;
 
   LoginController({
     required this.testConnectionRepo,
@@ -46,7 +46,9 @@ class LoginController extends GetxController {
 
   void onShowPassword() => isShowPassword.toggle();
 
-  void showConfig() {
+  void showConfig(BuildContext context) {
+    FocusScope.of(context).requestFocus(FocusNode());
+    settingCountPressed.value = 2;
     Get.dialog(
       ConfigurationDialog(
         onTestConnection: onTestConnection,
@@ -54,7 +56,9 @@ class LoginController extends GetxController {
         onSaved: (newConfig) {
           config = newConfig;
           api.domain = newConfig.serverIp ?? ApiHost().domain;
+          api.path = newConfig.path ?? ApiHost().path;
           localStorage.saveConfig(newConfig);
+          print('~~~~~~~~~ ${api.domain} ~~~~~~~~~~');
           Get.back();
         },
       ),
@@ -62,50 +66,30 @@ class LoginController extends GetxController {
     );
   }
 
-  Future<void> onTestConnection(String? newServerIp) async {
+  Future<void> onTestConnection(String? newServerIp, String? newPath) async {
     EasyLoading.show();
     final response = await testConnectionRepo.testConnection(
       newHost: newServerIp,
+      newPath: newPath,
     );
     EasyLoading.dismiss();
     response.fold((l) {
-      Get.snackbar(
-        LanguageKey.testConnection.tr,
-        !l.message
+      AppHelpers.showErrorSnackBar(
+        title: LanguageKey.testConnection.tr,
+        message: !l.message
             ? LanguageKey.messageTestConnectionFail.tr
             : l.message.toString(),
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-        margin: const EdgeInsets.all(16),
-        boxShadows: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.3),
-            blurRadius: 2,
-            offset: const Offset(0, 2),
-            spreadRadius: 2,
-          ),
-        ],
       );
     }, (r) {
-      Get.snackbar(
-        LanguageKey.testConnection.tr,
-        r
-            ? LanguageKey.messageTestConnectionSussess.tr
-            : LanguageKey.messageTestConnectionFail.tr,
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: r ? Colors.green : Colors.red,
-        colorText: Colors.white,
-        margin: const EdgeInsets.all(16),
-        boxShadows: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.3),
-            blurRadius: 2,
-            offset: const Offset(0, 2),
-            spreadRadius: 2,
-          ),
-        ],
-      );
+      r
+          ? AppHelpers.showSuccessSnackBar(
+              title: LanguageKey.testConnection.tr,
+              message: LanguageKey.messageTestConnectionSussess.tr,
+            )
+          : AppHelpers.showErrorSnackBar(
+              title: LanguageKey.testConnection.tr,
+              message: LanguageKey.messageTestConnectionFail.tr,
+            );
     });
   }
 
@@ -121,22 +105,17 @@ class LoginController extends GetxController {
     );
     EasyLoading.dismiss();
     response.fold(
-        (l) => Get.snackbar(
-              'Login Failed',
-              'Username or password is incorrect',
-              snackPosition: SnackPosition.BOTTOM,
-              backgroundColor: Colors.red,
-              colorText: Colors.white,
-              margin: const EdgeInsets.all(16),
-              boxShadows: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
-                  blurRadius: 2,
-                  offset: const Offset(0, 2),
-                  spreadRadius: 2,
-                ),
-              ],
+        (l) => AppHelpers.showErrorSnackBar(
+              title: LanguageKey.error.tr,
+              message: LanguageKey.messageLoginFail.tr,
             ), (r) {
+      if (r == null) {
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: LanguageKey.messageLoginFail.tr,
+        );
+        return;
+      }
       appState.currentUser = r;
       Get.offNamed(RoutesName.home);
     });
@@ -148,41 +127,17 @@ class LoginController extends GetxController {
     EasyLoading.dismiss();
     return response.fold(
       (l) {
-        Get.snackbar(
-          'Error',
-          'Cannot check valid date',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-          margin: const EdgeInsets.all(16),
-          boxShadows: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              blurRadius: 2,
-              offset: const Offset(0, 2),
-              spreadRadius: 2,
-            ),
-          ],
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: LanguageKey.messageCantCheckValidDate.tr,
         );
         return false;
       },
       (r) {
         if (!r) {
-          Get.snackbar(
-            'Error',
-            'Please end the day before login',
-            snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: Colors.red,
-            colorText: Colors.white,
-            margin: const EdgeInsets.all(16),
-            boxShadows: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.3),
-                blurRadius: 2,
-                offset: const Offset(0, 2),
-                spreadRadius: 2,
-              ),
-            ],
+          AppHelpers.showErrorSnackBar(
+            title: LanguageKey.error.tr,
+            message: LanguageKey.messageCheckValidDateFail.tr,
           );
         }
         return r;

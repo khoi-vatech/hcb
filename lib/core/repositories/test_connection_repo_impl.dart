@@ -17,7 +17,10 @@ class TestConnectionRepoImpl implements TestConnectionRepo {
   TestConnectionRepoImpl({required this.api});
 
   @override
-  Future<Either<DataError, bool>> testConnection({String? newHost}) async {
+  Future<Either<DataError, bool>> testConnection({
+    String? newHost,
+    String? newPath,
+  }) async {
     try {
       final body = await XmlBuilderRequest.buildXMLRequestBody(
         SoapAction.isSQLConnected,
@@ -25,16 +28,16 @@ class TestConnectionRepoImpl implements TestConnectionRepo {
       final response = await http
           .post(
             Uri.parse(
-              '${(newHost?.isEmpty ?? true) ? api.getHost : '${api.getProtocol}$newHost/'}${api.path}${api.testConnection}',
+              '${(newHost == null) ? api.getHost : '${api.getProtocol}$newHost/'}${(newPath == null) ? api.path : newPath}/${api.subPath}${api.testConnection}',
             ),
             body: body,
             headers: SoapHeader.getHeaderWithAction(SoapAction.isSQLConnected),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
 
@@ -73,10 +76,10 @@ class TestConnectionRepoImpl implements TestConnectionRepo {
             headers: SoapHeader.getHeaderWithAction(SoapAction.isValidBizDate),
           )
           .timeout(
-            const Duration(seconds: 120),
+            const Duration(seconds: 30),
             onTimeout: () => throw TimeoutException(
               'The connection has timed out, please try again!',
-              const Duration(seconds: 120),
+              const Duration(seconds: 30),
             ),
           );
 

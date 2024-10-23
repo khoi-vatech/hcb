@@ -13,7 +13,7 @@ class DataModelWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Container(
         width: dataModel.width,
         alignment: dataModel.alignment == null
@@ -21,23 +21,34 @@ class DataModelWidget extends StatelessWidget {
                 ? Alignment.centerLeft
                 : Alignment.center
             : dataModel.alignment!,
-        child: Text(
-          dataModel.name ?? '',
-          style: dataModel.textStyle,
-        ).paddingOnly(
-          left: [Alignment.centerLeft, Alignment.center, Alignment.centerRight]
-                  .any((alignment) => alignment == dataModel.alignment)
-              ? 8
-              : (dataModel.name?.length ?? 0) > 2
-                  ? 8
-                  : 0,
-          right: [Alignment.centerLeft, Alignment.center, Alignment.centerRight]
-                  .any((alignment) => alignment == dataModel.alignment)
-              ? 8
-              : (dataModel.name?.length ?? 0) > 2
-                  ? 8
-                  : 0,
-        ),
+        child: dataModel.child == null
+            ? Text(
+                dataModel.name ?? '',
+                style: dataModel.textStyle,
+              ).paddingOnly(
+                left: [
+                  Alignment.centerLeft,
+                  Alignment.center,
+                  Alignment.centerRight
+                ].any((alignment) => alignment == dataModel.alignment)
+                    ? 8
+                    : (dataModel.name?.length ?? 0) > 2
+                        ? 8
+                        : 0,
+                right: [
+                  Alignment.centerLeft,
+                  Alignment.center,
+                  Alignment.centerRight
+                ].any((alignment) => alignment == dataModel.alignment)
+                    ? 8
+                    : (dataModel.name?.length ?? 0) > 2
+                        ? 8
+                        : 0,
+              )
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                child: dataModel.child,
+              ),
       ),
     );
   }

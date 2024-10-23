@@ -20,31 +20,18 @@ extension OrderEntityX on OrderEntity {
   }
 
   double get heightWidget {
-    if (subMenuEntity?.combos?.isEmpty ?? true) {
-      return max(20, remarkHeight);
-    }
-    int lines = 1;
-    subMenuEntity?.combos?.forEach((combo) {
-      // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
-          (combo.modifierId?.isEmpty ?? true)) {
-        ++lines;
-      }
-      // If combo has modifiers empty
-      else if (combo.isModifiersEmpty) {
-      }
-      // If combo has modifiers
-      else {
-        combo.modifiers?.forEach(
-          (modifier) {
-            if (modifier.quantity != 0 && modifier.quantity != null) {
-              ++lines;
-            }
-          },
-        );
-      }
-    });
-    return max(lines * 20, remarkHeight);
+    final textSpan = TextSpan(
+      text: getOrderWithCombosAndModifiersName,
+      style: _style,
+    );
+    final textPainter = TextPainter(
+      text: textSpan,
+      textScaler: TextScaler.noScaling,
+      textDirection: TextDirection.ltr,
+    )..layout(
+        maxWidth: 180,
+      );
+    return max(textPainter.height, remarkHeight);
   }
 
   String get getOrderWithCombosAndModifiersId {
@@ -55,7 +42,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListIdString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         if (combo.id != null) comboListIdString.add(combo.id!);
       }
@@ -86,7 +73,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListNameString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         if (combo.name != null) comboListNameString.add(combo.name!);
       }
@@ -118,7 +105,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListNameString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         if (combo.quantity != null) {
           comboListNameString.add(combo.quantity!.round().toString());
@@ -143,13 +130,13 @@ extension OrderEntityX on OrderEntity {
 
   String get getOrderWithCombosPrice {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
-      return (subMenuEntity?.price ?? 0).round().toString();
+      return (subMenuEntity?.price ?? 0).ceil().toCurrency;
     }
-    final subMenuPrice = (subMenuEntity?.price ?? 0).round().toString();
+    final subMenuPrice = (subMenuEntity?.price ?? 0).ceil().toCurrency;
     List<String> comboListPriceString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListPriceString.add('0');
       }
@@ -161,7 +148,7 @@ extension OrderEntityX on OrderEntity {
         List<String> modifiersPriceString = [];
         combo.modifiers?.forEach((modifier) {
           if (modifier.quantity != 0 && modifier.quantity != null) {
-            modifiersPriceString.add('${(modifier.price ?? 0).round()}');
+            modifiersPriceString.add((modifier.price ?? 0).ceil().toCurrency);
           }
         });
         comboListPriceString.add(modifiersPriceString.join('\n'));
@@ -172,15 +159,17 @@ extension OrderEntityX on OrderEntity {
 
   String get getOrderWithCombosTotalPrice {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
-      return total.round().toString();
+      return total.ceil().toCurrency;
     }
-    final subMenuPrice = (subMenuEntity?.price ?? 0).ceil().toString();
+    final subMenuPrice = (subMenuEntity?.price ?? 0).ceil().toCurrency;
     List<String> comboListTotalPriceString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
-        comboListTotalPriceString.add('${((combo.quantity ?? 1) * 0).ceil()}');
+        comboListTotalPriceString.add(
+          ((combo.quantity ?? 1) * 0).ceil().toCurrency,
+        );
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
@@ -191,7 +180,10 @@ extension OrderEntityX on OrderEntity {
         combo.modifiers?.forEach((modifier) {
           if (modifier.quantity != 0 && modifier.quantity != null) {
             modifiersPriceString.add(
-                '${((modifier.price ?? 0) * (modifier.quantity ?? 1)).ceil()}');
+              ((modifier.price ?? 0) * (modifier.quantity ?? 1))
+                  .ceil()
+                  .toCurrency,
+            );
           }
         });
         comboListTotalPriceString.add(modifiersPriceString.join('\n'));
@@ -208,7 +200,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListTypeString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListTypeString.add('M');
       }
@@ -237,7 +229,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListTypeString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListTypeString.add('');
       }
@@ -266,7 +258,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListTypeString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListTypeString.add('0');
       }
@@ -295,7 +287,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListDiscString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListDiscString.add('0');
       }
@@ -324,7 +316,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListMasterCodeString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListMasterCodeString.add(subMenuEntity?.id ?? '');
       }
@@ -353,7 +345,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListTaxString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListTaxString.add('${(subMenuEntity?.tax ?? 0).ceil()}');
       }
@@ -376,16 +368,18 @@ extension OrderEntityX on OrderEntity {
 
   String get getOrderWithCombosAndModifiersTaxAmount {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
-      return '${taxAmount.ceil()}';
+      return taxAmount.ceil().toCurrency;
     }
-    final subMenuTaxAmount = '${taxAmount.ceil()}';
+    final subMenuTaxAmount = taxAmount.ceil().toCurrency;
     List<String> comboListTaxAmountString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListTaxAmountString.add(
-            '${((subMenuEntity?.tax ?? 0) * ((combo.quantity ?? 1) * 0) / 100).ceil()}');
+            ((subMenuEntity?.tax ?? 0) * ((combo.quantity ?? 1) * 0) / 100)
+                .ceil()
+                .toCurrency);
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
@@ -396,7 +390,12 @@ extension OrderEntityX on OrderEntity {
         combo.modifiers?.forEach((modifier) {
           if (modifier.quantity != 0 && modifier.quantity != null) {
             modifiersTaxAmountString.add(
-                '${((subMenuEntity?.tax ?? 0) * ((modifier.quantity ?? 1) * (modifier.price ?? 0)) / 100).ceil()}');
+              ((subMenuEntity?.tax ?? 0) *
+                      ((modifier.quantity ?? 1) * (modifier.price ?? 0)) /
+                      100)
+                  .ceil()
+                  .toCurrency,
+            );
           }
         });
         comboListTaxAmountString.add(modifiersTaxAmountString.join('\n'));
@@ -413,7 +412,7 @@ extension OrderEntityX on OrderEntity {
     List<String> comboListSeqNoString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListSeqNoString.add((combo.seqNo ?? 0).toString());
       }
@@ -440,18 +439,18 @@ extension OrderEntityX on OrderEntity {
         height: 1.4,
         fontSize: 14,
         fontWeight: FontWeight.w400,
-        decoration: status != null && status != '1'
+        decoration: isCanceled
             ? TextDecoration.lineThrough
             : TextDecoration.none,
       );
 
-  List<DataModelWidget> get toRowDataWidget => [
-        ...toRowData.map(
+  List<DataModelWidget> toRowDataWidget(bool isOldOrder) => [
+        ...toRowData(isOldOrder).map(
           (dataModel) => DataModelWidget(dataModel: dataModel),
         ),
       ];
 
-  List<DataModel> get toRowData => [
+  List<DataModel> toRowData(bool isOldOrder) => [
         // Order quantity
         DataModel(
           width: 40,
@@ -463,18 +462,28 @@ extension OrderEntityX on OrderEntity {
         DataModel(
           width: 30,
           textStyle: _style,
+          alignment: Alignment.topCenter,
+          child: isOldOrder
+              ? const Icon(
+                  Icons.local_fire_department_rounded,
+                  size: 24,
+                  color: Colors.red,
+                )
+              : null,
         ),
         // Order name with combo list
         DataModel(
           width: 200,
           name: getOrderWithCombosAndModifiersName,
           textStyle: _style,
+          alignment: Alignment.centerLeft,
         ),
         // Order price
         DataModel(
           width: 100,
           name: getOrderWithCombosPrice,
           textStyle: _style,
+          alignment: Alignment.centerLeft,
         ),
         DataModel(
           width: 80,
@@ -486,6 +495,7 @@ extension OrderEntityX on OrderEntity {
           width: 120,
           name: getOrderWithCombosTotalPrice,
           textStyle: _style,
+          alignment: Alignment.centerLeft,
         ),
         DataModel(
           width: 50,
@@ -496,7 +506,7 @@ extension OrderEntityX on OrderEntity {
         DataModel(
           width: 100,
           name: getOrderWithCombosAndModifiersId,
-          alignment: Alignment.center,
+          alignment: Alignment.centerLeft,
           textStyle: _style,
         ),
         DataModel(
@@ -530,18 +540,20 @@ extension OrderEntityX on OrderEntity {
         DataModel(
           width: 70,
           name: getOrderWithCombosAndModifiersSeqNo,
-          alignment: Alignment.center,
+          alignment: Alignment.centerLeft,
           textStyle: _style,
         ),
         DataModel(
           width: 50,
           name: getOrderWithCombosAndModifiersTax,
           textStyle: _style,
+          alignment: Alignment.center,
         ),
         DataModel(
           width: 100,
           name: getOrderWithCombosAndModifiersTaxAmount,
           textStyle: _style,
+          alignment: Alignment.centerLeft,
         ),
       ];
 
@@ -601,7 +613,7 @@ extension OrderEntityX on OrderEntity {
     List<Map<String, String>> comboListTypeString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
-      if ((combo.modifiers?.isEmpty ?? true) ||
+      if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         int comboTaxAmount =
             (combo.quantity ?? 1) * 0 * (subMenuEntity?.tax?.toInt() ?? 0);
