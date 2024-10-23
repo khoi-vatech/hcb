@@ -47,6 +47,10 @@ class LanguageKey {
   static const String segNo = 'seg_no';
   static const String tax = 'tax';
   static const String taxAmount = 'tax_amount';
+  static const String selectOrder = 'select_order';
+  static const String selectGroupedTable = 'select_grouped_table';
+  static const String moveTable = 'move_table';
+  static const String sampleRemark = 'sample_remark';
 
   // Error
   static const String error = 'error';
@@ -75,6 +79,8 @@ class LanguageKey {
   static const String messageCantSendOrders = 'message_cant_send_orders';
   static const String messageCantGetNewOrderId =
       'message_cant_get_new_order_id';
+  static const String messageCantMoveTable =
+      'message_cant_move_table';
 }
 
 class Language extends Translations {

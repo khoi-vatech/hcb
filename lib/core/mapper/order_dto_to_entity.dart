@@ -16,6 +16,7 @@ class OrderDtoToEntity {
       subMenuEntity: SubMenuEntity(
         id: dto.itemCode?.trim(),
         name: dto.description,
+        descName: dto.description,
         price: dto.orgPrice,
         canDiscount: dto.discountable.fromYN,
         isPromotion: dto.promoCode.fromYN,
@@ -38,6 +39,7 @@ class OrderDtoToEntity {
             ? null
             : dto.comboClass?.trim(),
         name: dto.description,
+        descName: dto.description,
         quantity: dto.qty,
         hidden: dto.hidden.fromYN,
         seqNo: dto.seqNo,

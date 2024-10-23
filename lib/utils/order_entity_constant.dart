@@ -67,15 +67,15 @@ extension OrderEntityX on OrderEntity {
 
   String get getOrderWithCombosAndModifiersName {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
-      return subMenuEntity?.name ?? '';
+      return subMenuEntity?.descName ?? '';
     }
-    final subMenuName = subMenuEntity?.name;
+    final subMenuName = subMenuEntity?.descName;
     List<String> comboListNameString = [];
     subMenuEntity?.combos?.forEach((combo) {
       // If combo has no modifiers
       if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
-        if (combo.name != null) comboListNameString.add(combo.name!);
+        if (combo.descName != null) comboListNameString.add(combo.descName!);
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
@@ -86,7 +86,7 @@ extension OrderEntityX on OrderEntity {
         combo.modifiers?.forEach(
           (modifier) {
             if (modifier.quantity != 0 && modifier.quantity != null) {
-              modifiersNameString.add(modifier.name ?? '');
+              modifiersNameString.add(modifier.descName ?? '');
             }
           },
         );
@@ -439,9 +439,8 @@ extension OrderEntityX on OrderEntity {
         height: 1.4,
         fontSize: 14,
         fontWeight: FontWeight.w400,
-        decoration: isCanceled
-            ? TextDecoration.lineThrough
-            : TextDecoration.none,
+        decoration:
+            isCanceled ? TextDecoration.lineThrough : TextDecoration.none,
       );
 
   List<DataModelWidget> toRowDataWidget(bool isOldOrder) => [
@@ -563,7 +562,7 @@ extension OrderEntityX on OrderEntity {
         toMapProps(
           quantity: (quantity ?? 1).toString(),
           print: '',
-          name: subMenuEntity?.name ?? '',
+          name: subMenuEntity?.descName ?? '',
           price: subMenuEntity?.price?.toInt().toString() ?? '0',
           discountAm: '0',
           total: total.toInt().toString(),
@@ -589,7 +588,7 @@ extension OrderEntityX on OrderEntity {
     final subMenu = toMapProps(
       quantity: (quantity ?? 1).toString(),
       print: '',
-      name: subMenuEntity?.name ?? '',
+      name: subMenuEntity?.descName ?? '',
       price: subMenuEntity?.price?.toInt().toString() ?? '0',
       discountAm: '0',
       total: total.toInt().toString(),
@@ -621,7 +620,7 @@ extension OrderEntityX on OrderEntity {
           quantity: (combo.quantity ?? 1).toString(),
           print: '',
           name:
-              '${(combo.name ?? '').startsWith('*') ? '' : '*'}${combo.name ?? ''}',
+              '${(combo.descName ?? '').startsWith('*') ? '' : '*'}${combo.descName ?? ''}',
           price: '0',
           discountAm: '0',
           total: '0',
@@ -659,7 +658,7 @@ extension OrderEntityX on OrderEntity {
               quantity: ((modifier.quantity ?? 1).toInt()).toString(),
               print: '',
               name:
-                  '${(modifier.name ?? '').startsWith('*') ? '' : '*'}${modifier.name ?? ''}',
+                  '${(modifier.descName ?? '').startsWith('*') ? '' : '*'}${modifier.descName ?? ''}',
               price: '0',
               discountAm: '0',
               total: '0',

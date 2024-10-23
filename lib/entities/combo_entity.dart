@@ -5,6 +5,7 @@ import 'package:hcb/entities/modifier_item_entity.dart';
 class ComboEntity extends Equatable {
   final String? id;
   final String? name;
+  final String? descName;
   final int? quantity;
   final String? modifierId;
   final bool? hidden;
@@ -14,6 +15,7 @@ class ComboEntity extends Equatable {
   const ComboEntity({
     this.id,
     this.name,
+    this.descName,
     this.quantity,
     this.modifierId,
     this.hidden,
@@ -24,16 +26,17 @@ class ComboEntity extends Equatable {
 
   @override
   List<Object?> get props =>
-      [id, name, quantity, modifierId, hidden, canEditQuantity, modifiers];
+      [id, name, descName, quantity, modifierId, hidden, canEditQuantity, modifiers];
 
   @override
   String toString() {
-    return 'ComboEntity(id: $id, name: $name, seqNo: $seqNo, quantity: $quantity, modifierId: $modifierId, hidden: $hidden, canEditQuantity: $canEditQuantity, modifiers: $modifiers)';
+    return 'ComboEntity(id: $id, name: $name, descName: $descName, seqNo: $seqNo, quantity: $quantity, modifierId: $modifierId, hidden: $hidden, canEditQuantity: $canEditQuantity, modifiers: $modifiers)';
   }
 
   ComboEntity copyWith({
     String? id,
     String? name,
+    String? descName,
     int? quantity,
     String? modifierId,
     bool? hidden,
@@ -44,6 +47,7 @@ class ComboEntity extends Equatable {
     return ComboEntity(
       id: id ?? this.id,
       name: name ?? this.name,
+      descName: descName ?? this.descName,
       quantity: quantity ?? this.quantity,
       modifierId: modifierId ?? this.modifierId,
       hidden: hidden ?? this.hidden,

@@ -124,7 +124,7 @@ class MenuRepoImpl implements MenuRepo {
   }
 
   @override
-  Future<Either<DataError, SubMenuEntity?>> getSubMenu({
+  Future<Either<DataError, SubMenuEntity?>> getSubMenuForSubMenu({
     required SubMenuEntity subMenu,
   }) async {
     try {
@@ -166,6 +166,104 @@ class MenuRepoImpl implements MenuRepo {
           entity: subMenu,
         );
         return right(newSubMenu);
+      }
+      return left(DataError(false, 500));
+    } catch (e) {
+      return left(DataError(false, 500));
+    }
+  }
+
+  @override
+  Future<Either<DataError, ComboEntity?>> getSubMenuForCombo(
+      {required ComboEntity combo}) async {
+    try {
+      final comboId = combo.id;
+      Map<String, String?> elements = {
+        SoapParameter.currSubItem: comboId,
+        SoapParameter.priceLevel: '1',
+        SoapParameter.qty: '1',
+      };
+      final body = await XmlBuilderRequest.buildXMLRequestBody(
+          SoapAction.getSubMenu,
+          elementsMap: elements);
+      final response = await http
+          .post(
+            Uri.parse(
+              '${api.fullPath}${api.getSubMenu}',
+            ),
+            body: body,
+            headers: SoapHeader.getHeaderWithAction(SoapAction.getSubMenu),
+          )
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw TimeoutException(
+              'The connection has timed out, please try again!',
+              const Duration(seconds: 30),
+            ),
+          );
+      if (response.statusCode == 200) {
+        XmlDocument document = XmlDocument.parse(response.body);
+        logger.f(document.toXmlString(pretty: true, indent: '  '));
+
+        final SubMenuFromDetailDto subMenuDto =
+            SubMenuFromDetailDto.fromXmlElement(
+          document.findAllElements('Table1').first,
+        );
+        final ComboEntity newCombo =
+            ComboDtoToEntity.mapFromDetailDtoAndComboEntity(
+          dto: subMenuDto,
+          entity: combo,
+        );
+        return right(newCombo);
+      }
+      return left(DataError(false, 500));
+    } catch (e) {
+      return left(DataError(false, 500));
+    }
+  }
+
+  @override
+  Future<Either<DataError, ModifierItemEntity?>> getSubMenuForModifier(
+      {required ModifierItemEntity modifier}) async {
+    try {
+      final modifierId = modifier.id;
+      Map<String, String?> elements = {
+        SoapParameter.currSubItem: modifierId,
+        SoapParameter.priceLevel: '1',
+        SoapParameter.qty: '1',
+      };
+      final body = await XmlBuilderRequest.buildXMLRequestBody(
+          SoapAction.getSubMenu,
+          elementsMap: elements);
+      final response = await http
+          .post(
+            Uri.parse(
+              '${api.fullPath}${api.getSubMenu}',
+            ),
+            body: body,
+            headers: SoapHeader.getHeaderWithAction(SoapAction.getSubMenu),
+          )
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw TimeoutException(
+              'The connection has timed out, please try again!',
+              const Duration(seconds: 30),
+            ),
+          );
+      if (response.statusCode == 200) {
+        XmlDocument document = XmlDocument.parse(response.body);
+        logger.f(document.toXmlString(pretty: true, indent: '  '));
+
+        final SubMenuFromDetailDto subMenuDto =
+            SubMenuFromDetailDto.fromXmlElement(
+          document.findAllElements('Table1').first,
+        );
+        final ModifierItemEntity newModifier =
+            ModifierDtoToEntity.mapFromDetailDtoAndComboEntity(
+          dto: subMenuDto,
+          entity: modifier,
+        );
+        return right(newModifier);
       }
       return left(DataError(false, 500));
     } catch (e) {

@@ -3,6 +3,7 @@ import 'package:hcb/entities/combo_entity.dart';
 class SubMenuEntity {
   final String? id;
   final String? name;
+  final String? descName;
   final int? seqNo;
   final double? price;
   final String? type;
@@ -19,6 +20,7 @@ class SubMenuEntity {
   SubMenuEntity({
     this.id,
     this.name,
+    this.descName,
     this.seqNo,
     this.price,
     this.type,
@@ -31,10 +33,10 @@ class SubMenuEntity {
     this.remark,
   });
 
-
   SubMenuEntity copyWith({
     String? id,
     String? name,
+    String? descName,
     int? seqNo,
     double? price,
     String? type,
@@ -49,6 +51,7 @@ class SubMenuEntity {
     return SubMenuEntity(
       id: id ?? this.id,
       name: name ?? this.name,
+      descName: descName ?? this.descName,
       seqNo: seqNo ?? this.seqNo,
       price: price ?? this.price,
       type: type ?? this.type,
@@ -64,6 +67,6 @@ class SubMenuEntity {
 
   @override
   String toString() {
-    return 'SubMenuEntity(id: $id, name: $name, seqNo: $seqNo, price: $price, type: $type, weight: $weight, isPromotion: $isPromotion, promotion: $promotion, canDiscount: $canDiscount, tax: $tax, combos: $combos, remark: $remark)';
+    return 'SubMenuEntity(id: $id, name: $name, descName: $descName, seqNo: $seqNo, price: $price, type: $type, weight: $weight, isPromotion: $isPromotion, promotion: $promotion, canDiscount: $canDiscount, tax: $tax, combos: $combos, remark: $remark)';
   }
 }
