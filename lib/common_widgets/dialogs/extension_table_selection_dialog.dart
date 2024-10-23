@@ -8,16 +8,20 @@ class ExtensionTableSelectionDialog extends StatefulWidget {
   const ExtensionTableSelectionDialog({
     super.key,
     this.title,
+    this.orderId,
     required this.selectedTable,
   });
   final String? title;
+  final String? orderId;
   final TableEntity selectedTable;
 
   @override
-  State<ExtensionTableSelectionDialog> createState() => _ExtensionTableSelectionDialogState();
+  State<ExtensionTableSelectionDialog> createState() =>
+      _ExtensionTableSelectionDialogState();
 }
 
-class _ExtensionTableSelectionDialogState extends State<ExtensionTableSelectionDialog> {
+class _ExtensionTableSelectionDialogState
+    extends State<ExtensionTableSelectionDialog> {
   String? selectedExtenstion;
   @override
   Widget build(BuildContext context) {
@@ -47,7 +51,7 @@ class _ExtensionTableSelectionDialogState extends State<ExtensionTableSelectionD
           DropdownMenu<String>(
             expandedInsets: EdgeInsets.zero,
             menuHeight: 200,
-            onSelected: (value) => selectedExtenstion = value,
+            onSelected: (value) => setState(() => selectedExtenstion = value),
             dropdownMenuEntries:
                 widget.selectedTable.extensions?.isEmpty ?? true
                     ? []
@@ -56,7 +60,8 @@ class _ExtensionTableSelectionDialogState extends State<ExtensionTableSelectionD
                           (extension) {
                             return DropdownMenuEntry<String>(
                               value: extension,
-                              label: extension,
+                              label:
+                                  '${(widget.orderId?.isEmpty ?? true) ? '' : '${widget.orderId}_'}${extension}_${widget.selectedTable.extensions!.length}',
                             );
                           },
                         )
@@ -70,7 +75,9 @@ class _ExtensionTableSelectionDialogState extends State<ExtensionTableSelectionD
           child: Text(LanguageKey.cancel.tr),
         ),
         FilledButton(
-          onPressed: () => Get.back(result: selectedExtenstion),
+          onPressed: selectedExtenstion == null
+              ? null
+              : () => Get.back(result: selectedExtenstion),
           child: const Text('OK'),
         ),
       ],

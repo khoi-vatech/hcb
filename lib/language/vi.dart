@@ -25,9 +25,9 @@ class ViLanguage {
       LanguageKey.maxTotalQuantityExceeded:
           'Vui lòng chọn trong số lượng cho phép',
       LanguageKey.messageNewOrderNotSave:
-          'Đơn chưa gửi, bạn có muốn thoát không?',
+          'Đơn chưa gửi, bạn có muốn thoát?',
       LanguageKey.titleResendOrder: 'Gửi lại đơn hàng',
-      LanguageKey.messageResendOrder: 'Bạn có muốn gửi lại đơn hàng không?',
+      LanguageKey.messageResendOrder: 'Bạn có muốn gửi lại đơn hàng?',
       LanguageKey.persons: 'Số Khách',
       LanguageKey.total: 'Tổng tiền',
       LanguageKey.remark: 'Ghi chú',
@@ -49,6 +49,10 @@ class ViLanguage {
       LanguageKey.segNo: 'STT',
       LanguageKey.tax: 'Thuế',
       LanguageKey.taxAmount: 'Tiền thuế',
+      LanguageKey.selectOrder: 'Chọn đơn',
+      LanguageKey.selectGroupedTable: 'Chọn bàn nhóm',
+      LanguageKey.moveTable: 'Chuyển bàn',
+      LanguageKey.sampleRemark: 'Ghi chú mẫu',
 
       // Error
       LanguageKey.error: 'Lỗi',
@@ -74,6 +78,7 @@ class ViLanguage {
       LanguageKey.messageCantGetOrders: 'Không thể tải các đơn hàng',
       LanguageKey.messageCantSendOrders: 'Không thể gửi các đơn hàng',
       LanguageKey.messageCantGetNewOrderId: 'Không thể tải ID đơn hàng mới',
+      LanguageKey.messageCantMoveTable: 'Bàn muốn chuyển không trống',
     };
   }
 }

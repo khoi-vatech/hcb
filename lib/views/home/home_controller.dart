@@ -35,19 +35,22 @@ class HomeController extends GetxController {
   Timer? timer;
 
   Timer get autoRefresh => Timer.periodic(
-        const Duration(minutes: 3),
+        const Duration(seconds: 3),
         (timer) => getTables(isAutoRefresh: true),
       );
 
   void onRefresh() {
     timer?.cancel();
     fetchData();
-    timer = autoRefresh;
   }
 
-  void selectSession(SectionEntity? value) {
+  Future<void> selectSession(SectionEntity? value) async {
     selectedSection.value = value!;
-    getTables();
+    timer?.cancel();
+    tables.value = [];
+    tables.refresh();
+    await getTables();
+    timer = autoRefresh;
   }
 
   List<TableEntity> getAvailableTables(TableEntity table) => tables.value
@@ -70,13 +73,14 @@ class HomeController extends GetxController {
       );
       return;
     }
+    timer?.cancel();
     if (table.orderId == null) {
       tableGrouped = await Get.dialog(
         barrierDismissible: false,
         PopScope(
           canPop: false,
           child: TableSelectionDialog(
-            title: 'Group Table',
+            title: LanguageKey.selectGroupedTable.tr,
             tables: getAvailableTables(table),
           ),
         ),
@@ -88,13 +92,17 @@ class HomeController extends GetxController {
         PopScope(
           canPop: false,
           child: ExtensionTableSelectionDialog(
-            title: 'Select Extension',
+            title: LanguageKey.selectOrder.tr,
+            orderId: table.orderId,
             selectedTable: table,
           ),
         ),
       );
     }
-    if (tableGrouped == null && table.orderId == null) return;
+    if (tableGrouped == null && table.orderId == null) {
+      timer = autoRefresh;
+      return;
+    }
     if (table.description != null || (tableGrouped?.id?.isNotEmpty ?? false)) {
       table = tableGrouped != null
           ? table.copyWith(description: tableGrouped.id)
@@ -103,6 +111,7 @@ class HomeController extends GetxController {
     if (tableExtension == null &&
         hasExtensionOverOne &&
         table.orderId != null) {
+      timer = autoRefresh;
       return;
     }
     final extensionIndex = table.extensions?.indexOf(tableExtension ?? '0');
@@ -110,7 +119,6 @@ class HomeController extends GetxController {
       billIndex: extensionIndex != -1 ? extensionIndex : 0,
     );
     final res = await openTable(table: table);
-    timer?.cancel();
     if (res) {
       final isOrdered = await Get.toNamed(
         RoutesName.order,
@@ -199,6 +207,7 @@ class HomeController extends GetxController {
         return;
       }
       for (int i = 0; i < tables.value.length; i++) {
+        if (tables.value.length < i) break;
         await getOrderByTable(index: i, table: tables.value[i]);
       }
       if (!isAutoRefresh) EasyLoading.dismiss();
@@ -213,6 +222,7 @@ class HomeController extends GetxController {
     response.fold(
       (l) {},
       (r) {
+        if (index >= tables.value.length) return;
         tables.value[index] = r ?? table;
         tables.refresh();
       },

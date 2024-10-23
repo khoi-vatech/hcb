@@ -4,6 +4,7 @@ import 'package:hcb/language/language.dart';
 import '../../common_widgets/item_button_widget.dart';
 import '../../common_widgets/item_gridview_widget.dart';
 import 'home_controller.dart';
+import 'dart:math' as math;
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -20,8 +21,19 @@ class HomeView extends GetView<HomeController> {
         title: Obx(() => Text(controller.userName.value)),
         actions: [
           IconButton(
-            onPressed: controller.onResetUser,
-            icon: const Icon(Icons.restore_outlined),
+            onPressed: controller.onRefresh,
+            icon: Transform.flip(
+              flipX: true,
+              child: Transform.rotate(
+                angle: -math.pi * 1.3,
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.replay_circle_filled_rounded,
+                  color: Theme.of(context).primaryColor,
+                  size: 32,
+                ),
+              ),
+            ),
           ),
         ],
       ),

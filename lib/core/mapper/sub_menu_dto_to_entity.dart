@@ -21,6 +21,8 @@ class SubMenuDtoToEntity {
     return SubMenuEntity(
       id: entity.id?.trim(),
       name: entity.name,
+      descName:
+          (dto.name?.trim().isEmpty ?? true) ? null : (dto.name ?? '').trim(),
       seqNo: entity.seqNo,
       price: dto.price,
       type: dto.isComboPack,

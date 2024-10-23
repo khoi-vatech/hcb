@@ -42,7 +42,7 @@ class _DataRowWidgetState extends State<DataRowWidget> {
                   children: [
                     Expanded(
                       child: Text(
-                        '${modifier.name}',
+                        '${modifier.descName}',
                         style: const TextStyle(
                           fontSize: 16,
                         ),

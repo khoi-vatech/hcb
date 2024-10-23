@@ -10,8 +10,14 @@ abstract class MenuRepo {
   Future<Either<DataError, List<SubMenuEntity>?>> getSubMenus({
     required String menuId,
   });
-  Future<Either<DataError, SubMenuEntity?>> getSubMenu({
+  Future<Either<DataError, SubMenuEntity?>> getSubMenuForSubMenu({
     required SubMenuEntity subMenu,
+  });
+  Future<Either<DataError, ComboEntity?>> getSubMenuForCombo({
+    required ComboEntity combo,
+  });
+  Future<Either<DataError, ModifierItemEntity?>> getSubMenuForModifier({
+    required ModifierItemEntity modifier,
   });
   Future<Either<DataError, List<ComboEntity>?>> getCombo({
     required SubMenuEntity subMenu,

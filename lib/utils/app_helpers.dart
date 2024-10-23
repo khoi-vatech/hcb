@@ -101,12 +101,12 @@ class AppHelpers {
           content: content,
           actions: [
             FilledButton(
-              onPressed: () => Get.back(result: true),
-              child: Text(LanguageKey.yes.tr),
-            ),
-            FilledButton(
               onPressed: () => Get.back(result: false),
               child: Text(LanguageKey.no.tr),
+            ),
+            FilledButton(
+              onPressed: () => Get.back(result: true),
+              child: Text(LanguageKey.yes.tr),
             ),
           ],
         ),

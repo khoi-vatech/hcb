@@ -133,7 +133,7 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                             const Gap(16),
                             if (combo.modifiers?.isEmpty ?? true)
                               Text(
-                                combo.name ?? '',
+                                combo.descName ?? '',
                                 style: const TextStyle(
                                   fontSize: 16,
                                 ),

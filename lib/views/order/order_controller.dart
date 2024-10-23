@@ -485,7 +485,7 @@ class OrderController extends GetxController {
       PopScope(
         canPop: false,
         child: SectionTableSelectionDialog(
-          title: 'Move Table',
+          title: LanguageKey.moveTable.tr,
           sectionRepo: sectionRepo,
           tableRepo: tableRepo,
           orderRepo: orderRepo,
@@ -520,14 +520,14 @@ class OrderController extends GetxController {
       (l) {
         AppHelpers.showErrorSnackBar(
           title: LanguageKey.error.tr,
-          message: 'Table for moving is not available!',
+          message: LanguageKey.messageCantMoveTable.tr,
         );
       },
       (r) {
         if (r == false) {
           AppHelpers.showErrorSnackBar(
             title: LanguageKey.error.tr,
-            message: 'Table for moving is not available!',
+            message: LanguageKey.messageCantMoveTable.tr,
           );
           return;
         }
@@ -653,7 +653,7 @@ class OrderController extends GetxController {
   Future<SubMenuEntity?> getSubMenuDetail(SubMenuEntity item) async {
     if (appState.subMenus[item.id] != null) return appState.subMenus[item.id];
     EasyLoading.show();
-    final response = await menuRepo.getSubMenu(subMenu: item);
+    final response = await menuRepo.getSubMenuForSubMenu(subMenu: item);
     EasyLoading.dismiss();
     return response.fold(
       (l) {
@@ -675,9 +675,9 @@ class OrderController extends GetxController {
     if (!item.isCombo) return null;
     EasyLoading.show();
     final response = await menuRepo.getCombo(subMenu: item);
-    EasyLoading.dismiss();
     return response.fold(
       (l) {
+        EasyLoading.dismiss();
         AppHelpers.showErrorSnackBar(
           title: LanguageKey.error.tr,
           message: LanguageKey.messageCantGetCombos.tr,
@@ -685,8 +685,13 @@ class OrderController extends GetxController {
         return null;
       },
       (r) async {
-        final newList = r
-            ?.map(
+        List<ComboEntity> newComboList = [];
+        for (ComboEntity combo in r ?? []) {
+          final newCombo = await getComboDetail(combo);
+          if (newCombo != null) newComboList.add(newCombo);
+        }
+        final newList = newComboList
+            .map(
               (e) async => e.copyWith(
                 modifiers: (e.modifierId?.isNotEmpty ?? false)
                     ? (await getModifiers(e))
@@ -694,25 +699,73 @@ class OrderController extends GetxController {
               ),
             )
             .toList();
-        return await Future.wait(newList ?? []);
+
+        final comboList = await Future.wait(newList);
+        EasyLoading.dismiss();
+        return comboList;
+      },
+    );
+  }
+
+  Future<ComboEntity?> getComboDetail(ComboEntity item) async {
+    if (!EasyLoading.isShow) EasyLoading.show();
+    final response = await menuRepo.getSubMenuForCombo(combo: item);
+    return response.fold(
+      (l) {
+        EasyLoading.dismiss();
+        return null;
+      },
+      (r) {
+        if (r?.id?.isEmpty ?? true) {
+          EasyLoading.dismiss();
+          return null;
+        }
+        return r;
       },
     );
   }
 
   Future<List<ModifierItemEntity>?> getModifiers(ComboEntity item) async {
-    if (item.id?.isEmpty ?? true) return null;
-    EasyLoading.show();
+    if (item.id?.isEmpty ?? true) {
+      EasyLoading.dismiss();
+      return null;
+    }
+    if (!EasyLoading.isShow) EasyLoading.show();
     final response = await menuRepo.getModifiers(combo: item);
-    EasyLoading.dismiss();
     return response.fold(
       (l) {
+        EasyLoading.dismiss();
         AppHelpers.showErrorSnackBar(
           title: LanguageKey.error.tr,
           message: LanguageKey.messageCantGetModifiers.tr,
         );
         return null;
       },
+      (r) async {
+        List<ModifierItemEntity> newModifierList = [];
+        if (r?.isNotEmpty ?? false) {
+          for (ModifierItemEntity modifier in r!) {
+            final newModifier = await getModifierDetail(modifier);
+            if (newModifier != null) newModifierList.add(newModifier);
+          }
+        }
+        return r != null ? newModifierList : null;
+      },
+    );
+  }
+
+  Future<ModifierItemEntity?> getModifierDetail(ModifierItemEntity item) async {
+    if (!EasyLoading.isShow) EasyLoading.show();
+    final response = await menuRepo.getSubMenuForModifier(modifier: item);
+    EasyLoading.dismiss();
+    return response.fold(
+      (l) {
+        EasyLoading.dismiss();
+        return null;
+      },
       (r) {
+        EasyLoading.dismiss();
+        if (r?.id?.isEmpty ?? true) return null;
         return r;
       },
     );

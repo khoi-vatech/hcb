@@ -48,6 +48,10 @@ class EnglishLanguage {
       LanguageKey.segNo: 'Seg No',
       LanguageKey.tax: 'Tax',
       LanguageKey.taxAmount: 'Tax Amount',
+      LanguageKey.selectOrder: 'Select Order',
+      LanguageKey.selectGroupedTable: 'Select Grouped Table',
+      LanguageKey.moveTable: 'Move Table',
+      LanguageKey.sampleRemark: 'Sample Remark',
 
       // Error
       LanguageKey.error: 'Error',
@@ -70,6 +74,7 @@ class EnglishLanguage {
       LanguageKey.messageCantGetOrders: 'Can\'t get orders',
       LanguageKey.messageCantSendOrders: 'Can\'t send orders',
       LanguageKey.messageCantGetNewOrderId: 'Can\'t get new order id',
+      LanguageKey.messageCantMoveTable: 'Table for moving is not available',
     };
   }
 }

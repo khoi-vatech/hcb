@@ -21,8 +21,8 @@ class LoginController extends GetxController {
   final LocalStorageServices localStorage;
   final AppState appState;
 
-  String cashierId = '';
-  String password = '';
+  Rx<String> cashierId = ''.obs;
+  Rx<String> password = ''.obs;
   ConfigEntity? config;
 
   RxBool isShowPassword = false.obs;
@@ -37,11 +37,11 @@ class LoginController extends GetxController {
   });
 
   void onCashierIdChanged(String value) {
-    cashierId = value;
+    cashierId.value = value;
   }
 
   void onPasswordChanged(String value) {
-    password = value;
+    password.value = value;
   }
 
   void onShowPassword() => isShowPassword.toggle();
@@ -58,7 +58,6 @@ class LoginController extends GetxController {
           api.domain = newConfig.serverIp ?? ApiHost().domain;
           api.path = newConfig.path ?? ApiHost().path;
           localStorage.saveConfig(newConfig);
-          print('~~~~~~~~~ ${api.domain} ~~~~~~~~~~');
           Get.back();
         },
       ),
@@ -100,8 +99,8 @@ class LoginController extends GetxController {
     }
     EasyLoading.show();
     final response = await authRepo.login(
-      username: cashierId,
-      password: password,
+      username: cashierId.value,
+      password: password.value,
     );
     EasyLoading.dismiss();
     response.fold(

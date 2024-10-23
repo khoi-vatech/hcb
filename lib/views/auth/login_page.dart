@@ -137,12 +137,17 @@ class LoginView extends GetView<LoginController> {
                       ),
                     ),
                     const Gap(16),
-                    FilledButton(
-                      onPressed: controller.login,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
+                    Obx(
+                      () => FilledButton(
+                        onPressed: controller.cashierId.value.isNotEmpty &&
+                                controller.password.value.isNotEmpty
+                            ? controller.login
+                            : null,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        child: Text(LanguageKey.login.tr),
                       ),
-                      child: Text(LanguageKey.login.tr),
                     ),
                     const Gap(16),
                     FilledButton(
