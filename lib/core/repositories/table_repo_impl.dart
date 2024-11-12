@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:Order/entities/data_error.dart';
 import 'package:dartz/dartz.dart';
 import 'package:xml/xml.dart';
 import 'package:http/http.dart' as http;
 
+import '../../entities/data_error.dart';
 import '../../entities/dto/requests/moved_table_request_dto.dart';
 import '../../entities/dto/responses/table_dto.dart';
 import '../../entities/table_entity.dart';

@@ -1,7 +1,7 @@
-import 'package:Order/utils/app_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:xml/xml.dart';
 import 'package:xml_annotation/xml_annotation.dart' as annotation;
+import '../utils/app_extensions.dart';
 
 part 'menu_entity.g.dart';
 
