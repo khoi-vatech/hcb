@@ -1,9 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-
-import 'package:hcb/entities/modifier_item_entity.dart';
-
+import '../../../entities/modifier_item_entity.dart';
 import '../../../common_widgets/dialogs/number_picker_dialog.dart';
 
 class DataRowWidget extends StatefulWidget {

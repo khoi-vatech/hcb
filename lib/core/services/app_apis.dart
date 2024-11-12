@@ -1,9 +1,8 @@
 import 'dart:developer';
-
 import 'package:get/get.dart';
-import 'package:hcb/core/apis/api_host.dart';
-import 'package:hcb/core/apis/config_api.dart';
-import 'package:hcb/core/local_storage/local_storage_services.dart';
+import '../apis/api_host.dart';
+import '../apis/config_api.dart';
+import '../local_storage/local_storage_services.dart';
 
 class AppApis {
   static Future<void> init() async {

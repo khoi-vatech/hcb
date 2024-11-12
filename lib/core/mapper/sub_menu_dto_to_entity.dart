@@ -1,8 +1,7 @@
-import 'package:hcb/entities/dto/responses/sub_menu_from_list_dto.dart';
-import 'package:hcb/entities/sub_menu_entity.dart';
-import 'package:hcb/utils/app_extensions.dart';
-
 import '../../entities/dto/responses/sub_menu_from_detail_dto.dart';
+import '../../entities/dto/responses/sub_menu_from_list_dto.dart';
+import '../../entities/sub_menu_entity.dart';
+import '../../utils/app_extensions.dart';
 
 class SubMenuDtoToEntity {
   SubMenuDtoToEntity._();

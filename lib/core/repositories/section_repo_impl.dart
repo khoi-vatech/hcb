@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'package:dartz/dartz.dart';
-import 'package:hcb/core/apis/api_host.dart';
-import 'package:hcb/core/log.dart';
-import 'package:hcb/entities/data_error.dart';
 import 'package:xml/xml.dart';
 import 'package:http/http.dart' as http;
 
+import '../../entities/data_error.dart';
 import '../../entities/section_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
+import '../log.dart';
 import '../repos/section_repo.dart';
 
 class SectionRepoImpl implements SectionRepo {

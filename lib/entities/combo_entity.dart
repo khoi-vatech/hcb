@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
-
-import 'package:hcb/entities/modifier_item_entity.dart';
+import 'modifier_item_entity.dart';
 
 class ComboEntity extends Equatable {
   final String? id;

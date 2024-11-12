@@ -1,19 +1,16 @@
 import 'dart:async';
-
 import 'package:dartz/dartz.dart';
-import 'package:hcb/core/apis/soap_parameter.dart';
-import 'package:hcb/entities/user_entity.dart';
 import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
-
-import 'package:hcb/core/repos/auth_repo.dart';
-import 'package:hcb/entities/data_error.dart';
-
+import '../../entities/data_error.dart';
+import '../../entities/user_entity.dart';
 import '../../entities/xml_builder_request.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
+import '../apis/soap_parameter.dart';
 import '../log.dart';
+import '../repos/auth_repo.dart';
 
 class AuthRepoImpl implements AuthRepo {
   final ApiHost api;

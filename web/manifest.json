@@ -1,6 +1,6 @@
 {
-    "name": "hcb",
-    "short_name": "hcb",
+    "name": "order",
+    "short_name": "order",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

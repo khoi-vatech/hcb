@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hcb/utils/app_constants.dart';
+
+import 'app_constants.dart';
 enum SettingMenu {
   configuration,
   changeLanguage;

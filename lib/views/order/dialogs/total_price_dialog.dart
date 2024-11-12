@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:hcb/utils/app_extensions.dart';
+import '../../../../../utils/app_extensions.dart';
 
 class TotalPriceDialog extends StatelessWidget {
   const TotalPriceDialog({

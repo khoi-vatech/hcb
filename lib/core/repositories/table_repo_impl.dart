@@ -1,19 +1,19 @@
 import 'dart:async';
+import 'package:Order/entities/data_error.dart';
 import 'package:dartz/dartz.dart';
-import 'package:hcb/core/apis/api_host.dart';
-import 'package:hcb/core/apis/soap_parameter.dart';
-import 'package:hcb/core/mapper/table_dto_to_entity.dart';
-import 'package:hcb/entities/data_error.dart';
-import 'package:hcb/entities/dto/requests/moved_table_request_dto.dart';
-import 'package:hcb/entities/dto/responses/table_dto.dart';
 import 'package:xml/xml.dart';
 import 'package:http/http.dart' as http;
 
+import '../../entities/dto/requests/moved_table_request_dto.dart';
+import '../../entities/dto/responses/table_dto.dart';
 import '../../entities/table_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
+import '../apis/soap_parameter.dart';
 import '../log.dart';
+import '../mapper/table_dto_to_entity.dart';
 import '../repos/table_repo.dart';
 
 class TableRepoImpl implements TableRepo {

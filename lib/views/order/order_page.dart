@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hcb/entities/remark_entity.dart';
-import 'package:hcb/utils/app_assets.dart';
+import '../../entities/remark_entity.dart';
+import '../../utils/app_assets.dart';
 import '../../common_widgets/item_button_widget.dart';
 import '../../common_widgets/item_gridview_widget.dart';
 import '../../common_widgets/row_data_model_widget.dart';
@@ -222,37 +222,9 @@ class OrderView extends GetView<OrderController> {
                 ),
                 const Divider(height: 1, thickness: 1),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.only(left: 4, right: 8),
                   child: Row(
                     children: [
-                      Obx(
-                        () => GestureDetector(
-                          onTap: controller.onSelectedPersons,
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .primaryContainer,
-                              borderRadius: BorderRadius.circular(4),
-                              border: Border.all(
-                                color: Theme.of(context).colorScheme.primary,
-                                width: 1,
-                              ),
-                            ),
-                            child: Text(
-                              '${controller.persons}',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
                       Obx(
                         () => ActionButtonWidget(
                           disabled: controller.selectedOrderIndex.value == -1
@@ -265,7 +237,7 @@ class OrderView extends GetView<OrderController> {
                                           ?.type
                                           ?.toUpperCase() ==
                                       'C'
-                                  ? [false, true, true]
+                                  ? [true, true, false]
                                   : List.filled(3, false, growable: false),
                           onAdd: () => controller.increaseOrderQuantity(
                             isHighlightAndScroll: false,
@@ -334,6 +306,34 @@ class OrderView extends GetView<OrderController> {
                 ),
                 Row(
                   children: [
+                    Obx(
+                      () => GestureDetector(
+                        onTap: controller.onSelectedPersons,
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color:
+                                Theme.of(context).colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(
+                              color: Theme.of(context).colorScheme.primary,
+                              width: 1,
+                            ),
+                          ),
+                          child: Text(
+                            '${controller.persons}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Gap(8),
                     Expanded(
                       child: Obx(
                         () => TextField(
@@ -385,7 +385,7 @@ class OrderView extends GetView<OrderController> {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                'Sample Remark',
+                                LanguageKey.sampleRemark.tr,
                                 style: TextStyle(
                                   color:
                                       controller.selectedOrderIndex.value != -1

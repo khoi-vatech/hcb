@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hcb/language/language.dart';
+
+import '../language/language.dart';
 
 class AppHelpers {
   AppHelpers._();

@@ -1,3 +1,4 @@
+import '../utils/app_extensions.dart';
 import 'package:xml/xml.dart';
 import 'package:xml_map_converter/xml_map_converter.dart';
 
@@ -33,17 +34,23 @@ class XmlBuilderRequest {
     // Transform the body into a map and replace the nested elements with the actual values
     final bodyMap =
         (await Xml2Map(bodyBuilder.buildDocument().toXmlString()).transform());
-    final bodyString = bodyMap?.toString();
+    final bodyString = bodyMap.toStringOrder;
     // Replace the nested elements with the actual values
     Xml2Map xml2map = Xml2Map(buildXMLRequest.buildDocument().toXmlString());
     var mapper = await xml2map.transform();
     mapper = mapper?.map((key, value) {
-      // Remove the outermost braces if they exist
-      String noBracesValue =
-          value.toString().substring(1, value.toString().length - 1);
-      final body = noBracesValue.toString().split(',').last;
+      String newValue;
+      if (value is Map<String, dynamic>?) {
+        newValue = value.toStringOrder ?? '';
+      } else {
+        newValue = value.toString();
+      }
+      if (newValue[newValue.length - 2] == ';') {
+        newValue = newValue.substring(0, newValue.length - 2);
+      }
+      final body = newValue.split(';').last;
       final newBody = body.replaceAll('{}', bodyString ?? '');
-      final mappedValue = value.toString().replaceAll(body, newBody);
+      final mappedValue = newValue.replaceAll(body, newBody);
       return MapEntry(key, mappedValue);
     });
     // Convert the map back to an XML string
@@ -78,7 +85,7 @@ class XmlBuilderRequest {
         braceCounter--;
       }
       // Add the current character to the current part
-      if (char == ',' && braceCounter == 0) {
+      if (char == ';' && braceCounter == 0) {
         // Split only if outside nested braces
         parts.add(currentPart.toString().trim());
         currentPart.clear();
@@ -88,6 +95,7 @@ class XmlBuilderRequest {
     }
     // Add the last part
     parts.add(currentPart.toString().trim());
+    parts.removeWhere((element) => element.isEmpty);
     // Parse key-value pairs into a map
     for (var part in parts) {
       final keyValue = part.split(RegExp(r': (?!//)'));

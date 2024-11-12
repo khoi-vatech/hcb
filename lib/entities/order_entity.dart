@@ -7,11 +7,13 @@ class OrderEntity extends Equatable {
   final int? quantity;
   final String? status;
   final bool isLocal;
+  final String? splited;
   const OrderEntity({
     required this.subMenuEntity,
     required this.quantity,
     this.status,
     this.isLocal = true,
+    this.splited,
   });
 
   bool get isCanceled => status != null && status != '1';
@@ -55,15 +57,17 @@ class OrderEntity extends Equatable {
     int? quantity,
     String? status,
     bool? isLocal,
+    String? splited,
   }) {
     return OrderEntity(
       subMenuEntity: subMenuEntity ?? this.subMenuEntity,
       quantity: quantity ?? this.quantity,
       isLocal: isLocal ?? this.isLocal,
       status: status,
+      splited: splited,
     );
   }
 
   @override
-  List<Object?> get props => [subMenuEntity, quantity, status, isLocal];
+  List<Object?> get props => [subMenuEntity, quantity, status, isLocal, splited];
 }

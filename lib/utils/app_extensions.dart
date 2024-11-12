@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
@@ -41,5 +40,29 @@ extension StringX on String? {
 extension DateTimeX on DateTime {
   String get toPosString {
     return '$year$month${day.toString().padLeft(2, '0')}';
+  }
+
+  String get toPassString {
+    return '${(hour > 12 ? hour - 12 : hour).toString().padLeft(2, '0')}${day.toString().padLeft(2, '0')}${month.toString().padLeft(2, '0')}${year.toString().substring(2)}';
+  }
+}
+
+extension Mapx on Map<String, dynamic>? {
+  String? get toStringOrder {
+    String? result;
+    if (this == null) return result;
+    result = '';
+    this!.forEach((key, value) {
+      if (value is Map<String, dynamic>) {
+        if (value.isEmpty) {
+          result = '${result ?? ''}$key: {}; ';
+        } else {
+          result = '${result ?? ''}$key: {${value.toStringOrder}}';
+        }
+      } else {
+        result = '${result ?? ''}$key: $value; ';
+      }
+    });
+    return result;
   }
 }

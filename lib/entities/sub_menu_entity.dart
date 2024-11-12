@@ -1,4 +1,4 @@
-import 'package:hcb/entities/combo_entity.dart';
+import 'combo_entity.dart';
 
 class SubMenuEntity {
   final String? id;

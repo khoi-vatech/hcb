@@ -3,11 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
-import 'package:hcb/core/services/app_apis.dart';
-import 'package:hcb/core/services/app_repos.dart';
-import 'package:hcb/core/services/app_services.dart';
-import 'package:hcb/language/language.dart';
-import 'package:hcb/utils/app_route.dart';
+
+import 'core/services/app_apis.dart';
+import 'core/services/app_repos.dart';
+import 'core/services/app_services.dart';
+import 'language/language.dart';
+import 'utils/app_route.dart';
+
 
 Future<void> runMyApp() async {
   EasyLoading.instance
@@ -25,7 +27,7 @@ Future<void> runMyApp() async {
   await AppRepos.init();
   runApp(
     GetMaterialApp(
-      title: 'Hachiban',
+      title: 'Order',
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

@@ -1,9 +1,8 @@
-import 'package:hcb/entities/combo_entity.dart';
-import 'package:hcb/entities/sub_menu_entity.dart';
-import 'package:hcb/utils/app_extensions.dart';
-
-import '../../entities/order_entity.dart';
+import '../../entities/combo_entity.dart';
 import '../../entities/dto/responses/order_dto.dart';
+import '../../entities/order_entity.dart';
+import '../../entities/sub_menu_entity.dart';
+import '../../utils/app_extensions.dart';
 
 class OrderDtoToEntity {
   OrderDtoToEntity._();
@@ -13,6 +12,7 @@ class OrderDtoToEntity {
       quantity: dto.qty,
       status: dto.status != null ? dto.status.toString() : '',
       isLocal: false,
+      splited: dto.splited != null ? '${dto.splited}' : null,
       subMenuEntity: SubMenuEntity(
         id: dto.itemCode?.trim(),
         name: dto.description,

@@ -1,6 +1,5 @@
-import 'package:hcb/core/local_storage/local_storage_services.dart';
-import 'package:hcb/entities/config_entity.dart';
-
+import '../../entities/config_entity.dart';
+import '../local_storage/local_storage_services.dart';
 import '../repos/local_storage_repo.dart';
 
 class LocalStorageRepoImpl implements LocalStorageRepo {

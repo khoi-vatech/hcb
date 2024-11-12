@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 class ConfigEntity extends Equatable {
   final String? serverIp;
   final String? path;
+  final String? imgUrl;
   final String? storeNo;
   final String? posGroup;
   final String? posId;
@@ -15,6 +16,7 @@ class ConfigEntity extends Equatable {
   const ConfigEntity({
     this.serverIp,
     this.path,
+    this.imgUrl,
     this.storeNo,
     this.posGroup,
     this.posId,
@@ -26,6 +28,7 @@ class ConfigEntity extends Equatable {
   ConfigEntity copyWith({
     String? serverIp,
     String? path,
+    String? imgUrl,
     String? storeNo,
     String? posGroup,
     String? posId,
@@ -36,6 +39,7 @@ class ConfigEntity extends Equatable {
     return ConfigEntity(
       serverIp: serverIp ?? this.serverIp,
       path: path ?? this.path,
+      imgUrl: imgUrl,
       storeNo: storeNo ?? this.storeNo,
       posGroup: posGroup ?? this.posGroup,
       posId: posId ?? this.posId,
@@ -52,6 +56,7 @@ class ConfigEntity extends Equatable {
     return other is ConfigEntity &&
         other.serverIp == serverIp &&
         other.path == path &&
+        other.imgUrl == imgUrl &&
         other.storeNo == storeNo &&
         other.posGroup == posGroup &&
         other.posId == posId &&
@@ -63,6 +68,7 @@ class ConfigEntity extends Equatable {
   int get hashCode {
     return serverIp.hashCode ^
         path.hashCode ^
+        imgUrl.hashCode ^
         storeNo.hashCode ^
         posGroup.hashCode ^
         posId.hashCode ^
@@ -74,6 +80,7 @@ class ConfigEntity extends Equatable {
   List<Object?> get props => [
         serverIp,
         path,
+        imgUrl,
         storeNo,
         posGroup,
         posId,
@@ -89,6 +96,9 @@ class ConfigEntity extends Equatable {
     }
     if (path != null) {
       result.addAll({'path': path});
+    }
+    if (imgUrl != null) {
+      result.addAll({'imgUrl': imgUrl});
     }
     if (storeNo != null) {
       result.addAll({'storeNo': storeNo});
@@ -113,6 +123,7 @@ class ConfigEntity extends Equatable {
     return ConfigEntity(
       serverIp: map['serverIp'],
       path: map['path'],
+      imgUrl: map['imgUrl'],
       storeNo: map['storeNo'],
       posGroup: map['posGroup'],
       posId: map['posId'],
