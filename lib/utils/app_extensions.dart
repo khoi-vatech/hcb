@@ -39,7 +39,7 @@ extension StringX on String? {
 
 extension DateTimeX on DateTime {
   String get toPosString {
-    return '$year$month${day.toString().padLeft(2, '0')}';
+    return '$year${month.toString().padLeft(2, '0')}${day.toString().padLeft(2, '0')}';
   }
 
   String get toPassString {
