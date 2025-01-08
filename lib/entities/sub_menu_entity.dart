@@ -1,4 +1,4 @@
-import 'package:hcb/entities/combo_entity.dart';
+import 'combo_entity.dart';
 
 class SubMenuEntity {
   final String? id;
@@ -14,6 +14,7 @@ class SubMenuEntity {
   final double? tax;
   final List<ComboEntity>? combos;
   final String? remark;
+  final int? runOut;
 
   bool get isCombo => type?.toUpperCase() == 'C';
 
@@ -31,6 +32,7 @@ class SubMenuEntity {
     this.tax,
     this.combos,
     this.remark,
+    this.runOut = 0,
   });
 
   SubMenuEntity copyWith({
@@ -47,6 +49,7 @@ class SubMenuEntity {
     double? tax,
     List<ComboEntity>? combos,
     String? remark,
+    int? runOut,
   }) {
     return SubMenuEntity(
       id: id ?? this.id,
@@ -62,11 +65,12 @@ class SubMenuEntity {
       tax: tax ?? this.tax,
       combos: combos ?? this.combos,
       remark: remark ?? this.remark,
+      runOut: runOut ?? this.runOut,
     );
   }
 
   @override
   String toString() {
-    return 'SubMenuEntity(id: $id, name: $name, descName: $descName, seqNo: $seqNo, price: $price, type: $type, weight: $weight, isPromotion: $isPromotion, promotion: $promotion, canDiscount: $canDiscount, tax: $tax, combos: $combos, remark: $remark)';
+    return 'SubMenuEntity(id: $id, name: $name, descName: $descName, seqNo: $seqNo, price: $price, type: $type, weight: $weight, isPromotion: $isPromotion, promotion: $promotion, canDiscount: $canDiscount, tax: $tax, combos: $combos, remark: $remark, runOut: $runOut)';
   }
 }

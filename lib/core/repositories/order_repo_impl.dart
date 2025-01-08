@@ -140,7 +140,6 @@ class OrderRepoImpl implements OrderRepo {
         SoapAction.sendOrders,
         elementsMap: elements,
       );
-
       final response = await http
           .post(
             Uri.parse(

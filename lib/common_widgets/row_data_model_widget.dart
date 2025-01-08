@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hcb/common_widgets/data_model_widget.dart';
+import 'data_model_widget.dart';
 
 class RowDataModelWidget extends StatelessWidget {
   const RowDataModelWidget({

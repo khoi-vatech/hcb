@@ -461,7 +461,7 @@ extension OrderEntityX on OrderEntity {
         DataModel(
           width: 30,
           textStyle: _style,
-          alignment: Alignment.topCenter,
+          alignment: Alignment.center,
           child: isOldOrder
               ? const Icon(
                   Icons.local_fire_department_rounded,

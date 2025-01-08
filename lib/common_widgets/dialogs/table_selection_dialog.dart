@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:hcb/entities/table_entity.dart';
-import 'package:hcb/language/language.dart';
+import '../../entities/table_entity.dart';
+import '../../language/language.dart';
 
 class TableSelectionDialog extends StatefulWidget {
   const TableSelectionDialog({

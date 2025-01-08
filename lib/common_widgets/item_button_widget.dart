@@ -51,6 +51,9 @@ class ItemButtonWidget extends StatelessWidget {
           color: fgColor,
           fontSize: fontSize,
           fontWeight: fontWeight,
+          decoration: onPressed == null
+              ? TextDecoration.lineThrough
+              : TextDecoration.none,
         ),
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:hcb/entities/view_model/data_model.dart';
+import '../entities/view_model/data_model.dart';
 
 class DataModelWidget extends StatelessWidget {
   const DataModelWidget({

@@ -1,7 +1,6 @@
-import 'package:hcb/entities/dto/responses/order_id_dto.dart';
-
-import '../../entities/table_entity.dart';
+import '../../entities/dto/responses/order_id_dto.dart';
 import '../../entities/dto/responses/table_dto.dart';
+import '../../entities/table_entity.dart';
 
 class TableDtoToEntity {
   TableDtoToEntity._();

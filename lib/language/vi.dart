@@ -1,4 +1,4 @@
-import 'package:hcb/language/language.dart';
+import 'language.dart';
 
 class ViLanguage {
   Map<String, String> generateLanguage() {
@@ -24,6 +24,7 @@ class ViLanguage {
       LanguageKey.maxTotalQuantity: 'Số lượng tối đa:',
       LanguageKey.maxTotalQuantityExceeded:
           'Vui lòng chọn trong số lượng cho phép',
+          LanguageKey.equalTotalQuantity: 'Vui lòng chọn số lượng phải bằng với @quantity',
       LanguageKey.messageNewOrderNotSave:
           'Đơn chưa gửi, bạn có muốn thoát?',
       LanguageKey.titleResendOrder: 'Gửi lại đơn hàng',
@@ -36,6 +37,7 @@ class ViLanguage {
       LanguageKey.delete: 'Xoá',
       LanguageKey.remove: 'Bớt',
       LanguageKey.add: 'Thêm',
+      LanguageKey.confirm: 'Xác nhận',
       LanguageKey.name: 'Tên',
       LanguageKey.price: 'Giá',
       LanguageKey.disc: 'Giảm giá',
@@ -53,6 +55,8 @@ class ViLanguage {
       LanguageKey.selectGroupedTable: 'Chọn bàn nhóm',
       LanguageKey.moveTable: 'Chuyển bàn',
       LanguageKey.sampleRemark: 'Ghi chú mẫu',
+      LanguageKey.passwordIncorrect: 'Mật khẩu không đúng',
+      LanguageKey.passwordConfirm: 'Xác nhận mật khẩu',
 
       // Error
       LanguageKey.error: 'Lỗi',

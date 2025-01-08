@@ -12,6 +12,7 @@ import '../../utils/app_enum.dart';
 import '../../utils/app_helpers.dart';
 import '../../utils/app_route.dart';
 import '../../utils/app_state.dart';
+import 'dialogs/config_password_dialog.dart';
 import 'dialogs/configuration_dialog.dart';
 
 class LoginController extends GetxController {
@@ -23,10 +24,9 @@ class LoginController extends GetxController {
 
   Rx<String> cashierId = ''.obs;
   Rx<String> password = ''.obs;
-  ConfigEntity? config;
+  Rxn<ConfigEntity> config = Rxn<ConfigEntity>();
 
   RxBool isShowPassword = false.obs;
-  RxInt settingCountPressed = 2.obs;
 
   LoginController({
     required this.testConnectionRepo,
@@ -46,23 +46,28 @@ class LoginController extends GetxController {
 
   void onShowPassword() => isShowPassword.toggle();
 
-  void showConfig(BuildContext context) {
+  Future<void> showConfig(BuildContext context) async {
     FocusScope.of(context).requestFocus(FocusNode());
-    settingCountPressed.value = 2;
-    Get.dialog(
-      ConfigurationDialog(
-        onTestConnection: onTestConnection,
-        config: config ?? const ConfigEntity(),
-        onSaved: (newConfig) {
-          config = newConfig;
-          api.domain = newConfig.serverIp ?? ApiHost().domain;
-          api.path = newConfig.path ?? ApiHost().path;
-          localStorage.saveConfig(newConfig);
-          Get.back();
-        },
-      ),
+    final isShowConfig = await Get.dialog(
+      ConfirmPasswordDialog(title: LanguageKey.passwordConfirm.tr),
       barrierDismissible: false,
     );
+    if (isShowConfig == true) {
+      Get.dialog(
+        ConfigurationDialog(
+          onTestConnection: onTestConnection,
+          config: config.value ?? const ConfigEntity(),
+          onSaved: (newConfig) {
+            config.value = newConfig;
+            api.domain = newConfig.serverIp ?? ApiHost().domain;
+            api.path = newConfig.path ?? ApiHost().path;
+            localStorage.saveConfig(newConfig);
+            Get.back();
+          },
+        ),
+        barrierDismissible: false,
+      );
+    }
   }
 
   Future<void> onTestConnection(String? newServerIp, String? newPath) async {
@@ -155,6 +160,6 @@ class LoginController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
-    config = await localStorage.getConfig();
+    config.value = await localStorage.getConfig();
   }
 }

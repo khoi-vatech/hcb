@@ -1,4 +1,4 @@
-import 'package:hcb/entities/config_entity.dart';
+import '../../entities/config_entity.dart';
 
 abstract class LocalStorageRepo {
   Future<void> saveConfig(ConfigEntity config);

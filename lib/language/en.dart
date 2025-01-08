@@ -1,4 +1,4 @@
-import 'package:hcb/language/language.dart';
+import 'language.dart';
 
 class EnglishLanguage {
   Map<String, String> generateLanguage() {
@@ -23,6 +23,7 @@ class EnglishLanguage {
       LanguageKey.section: 'Section',
       LanguageKey.maxTotalQuantity: 'Max Total Quantity:',
       LanguageKey.maxTotalQuantityExceeded: 'Please select in allowed quantity',
+      LanguageKey.equalTotalQuantity: 'Please select quantity equal to @quantity',
       LanguageKey.messageNewOrderNotSave:
           'New orders have not been sent.\nAre you sure to go back without sending?',
       LanguageKey.titleResendOrder: 'Resend Order',
@@ -35,6 +36,7 @@ class EnglishLanguage {
       LanguageKey.delete: 'Delete',
       LanguageKey.remove: 'Remove',
       LanguageKey.add: 'Add',
+      LanguageKey.confirm: 'Confirm',
       LanguageKey.name: 'Name',
       LanguageKey.price: 'Price',
       LanguageKey.disc: 'Disc',
@@ -52,6 +54,9 @@ class EnglishLanguage {
       LanguageKey.selectGroupedTable: 'Select Grouped Table',
       LanguageKey.moveTable: 'Move Table',
       LanguageKey.sampleRemark: 'Sample Remark',
+      LanguageKey.passwordIncorrect: 'Password is incorrect',
+      LanguageKey.passwordConfirm: 'Password Confirmation',
+      
 
       // Error
       LanguageKey.error: 'Error',

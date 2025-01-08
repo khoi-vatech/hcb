@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:hcb/entities/data_error.dart';
-import 'package:hcb/entities/dto/requests/moved_table_request_dto.dart';
+
+import '../../entities/data_error.dart';
+import '../../entities/dto/requests/moved_table_request_dto.dart';
 import '../../entities/table_entity.dart';
 
 abstract class TableRepo {

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
-import 'package:hcb/language/en.dart';
-import 'package:hcb/language/vi.dart';
+
+import 'en.dart';
+import 'vi.dart';
 
 class LanguageKey {
   static const String login = 'login';
@@ -23,6 +24,7 @@ class LanguageKey {
   static const String section = 'section';
   static const String maxTotalQuantity = 'max_total_quantity';
   static const String maxTotalQuantityExceeded = 'max_quantity_error';
+  static const String equalTotalQuantity = 'equal_quantity_error';
   static const String messageNewOrderNotSave = 'message_new_order_not_save';
   static const String titleResendOrder = 'title_resend_order';
   static const String messageResendOrder = 'message_resend_order';
@@ -34,6 +36,7 @@ class LanguageKey {
   static const String delete = 'delete';
   static const String remove = 'remove';
   static const String add = 'add';
+  static const String confirm = 'confirm';
   static const String name = 'name';
   static const String price = 'price';
   static const String disc = 'disc';
@@ -51,6 +54,8 @@ class LanguageKey {
   static const String selectGroupedTable = 'select_grouped_table';
   static const String moveTable = 'move_table';
   static const String sampleRemark = 'sample_remark';
+  static const String passwordIncorrect = 'password_incorrect';
+  static const String passwordConfirm = 'password_confirm';
 
   // Error
   static const String error = 'error';

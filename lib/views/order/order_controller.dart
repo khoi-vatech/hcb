@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:hcb/core/repos/table_repo.dart';
-import 'package:hcb/entities/remark_entity.dart';
-import 'package:hcb/views/order/dialogs/total_price_dialog.dart';
 import '../../common_widgets/data_model_widget.dart';
 import '../../common_widgets/dialogs/number_picker_dialog.dart';
 import '../../common_widgets/dialogs/section_table_selection_dialog.dart';
@@ -13,6 +10,7 @@ import '../../core/repos/menu_repo.dart';
 import '../../core/repos/order_repo.dart';
 import '../../core/repos/remark_repo.dart';
 import '../../core/repos/section_repo.dart';
+import '../../core/repos/table_repo.dart';
 import '../../entities/arguments/order_argument_entity.dart';
 import '../../entities/combo_entity.dart';
 import '../../entities/dto/requests/moved_table_request_dto.dart';
@@ -20,6 +18,7 @@ import '../../entities/dto/requests/order_send_request_dto.dart';
 import '../../entities/menu_entity.dart';
 import '../../entities/modifier_item_entity.dart';
 import '../../entities/order_entity.dart';
+import '../../entities/remark_entity.dart';
 import '../../entities/sub_menu_entity.dart';
 import '../../entities/table_entity.dart';
 import '../../language/language.dart';
@@ -29,6 +28,7 @@ import '../../utils/app_extensions.dart';
 import '../../utils/app_helpers.dart';
 import '../../utils/app_state.dart';
 import 'dialogs/edit_modifiers_dialog.dart';
+import 'dialogs/total_price_dialog.dart';
 
 class OrderController extends GetxController {
   ExpansionTileController expansionTileController = ExpansionTileController();
@@ -295,11 +295,13 @@ class OrderController extends GetxController {
     if (selectedOrderIndex.value == -1) return;
     final index = selectedOrderIndex.value;
     orderItems.value.removeAt(index);
-    if (orderItems.value.isEmpty ||
-        orderItems.value.length <= selectedOrderIndex.value) {
+    if (orderItems.value.isEmpty) {
       selectedOrderIndex.value = -1;
-      maxSeqNo.value = maxOldOrderSeqNo.value;
     }
+    if (orderItems.value.length <= selectedOrderIndex.value) {
+      selectedOrderIndex.value = orderItems.value.length - 1;
+    }
+    maxSeqNo.value = maxOldOrderSeqNo.value;
     remapOrdersSeqNo();
     orderItems.refresh();
     animatedListKey?.currentState
@@ -512,7 +514,9 @@ class OrderController extends GetxController {
         extNo: getExtNo,
         orderNo: selectedTable.value?.orderId,
         posNo: selectedTable.value?.posOrder,
-        splited: '${selectedTable.value?.extensions?.length ?? 0}',
+        splited: oldOrderItems.value.isNotEmpty
+            ? oldOrderItems.value.first.splited ?? '0'
+            : '0',
       ),
     );
     EasyLoading.dismiss();
@@ -541,8 +545,8 @@ class OrderController extends GetxController {
     orderItems.value.map((order) => order.toListStringOrder()).forEach((e) {
       orderItemsList.addAll(e);
     });
-    logger.d(orderItemsList.map((e) => e.values.join('|')).join('\r\n'));
-    return orderItemsList.map((e) => e.values.join('|')).join('\r\n');
+    logger.d(orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*'));
+    return orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*');
   }
 
   void remapOldOrdersSeqNo() {
@@ -821,7 +825,9 @@ class OrderController extends GetxController {
             '',
         orderNo: selectedTable.value?.orderId ?? '0',
         extNo: getExtNo,
-        splited: '${selectedTable.value?.extensions?.length ?? 0}',
+        splited: oldOrderItems.value.isNotEmpty
+            ? oldOrderItems.value.first.splited ?? '0'
+            : '0',
         currTable: selectedTable.value?.id ?? '',
         posBizDate: DateTime.now().toPosString,
         currTableGroup: selectedTable.value?.description,

@@ -3,18 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:hcb/utils/app_helpers.dart';
-import 'package:hcb/common_widgets/dialogs/table_selection_dialog.dart';
-import '../../common_widgets/dialogs/extension_table_selection_dialog.dart';
-import '../../core/repos/order_repo.dart';
-import '../../core/repos/section_repo.dart';
-import '../../core/repos/table_repo.dart';
-import '../../entities/arguments/order_argument_entity.dart';
-import '../../entities/section_entity.dart';
-import '../../entities/table_entity.dart';
-import '../../language/language.dart';
-import '../../utils/app_route.dart';
-import '../../utils/app_state.dart';
+import '../../../utils/app_helpers.dart';
+import '../../../common_widgets/dialogs/table_selection_dialog.dart';
+import '../../../common_widgets/dialogs/extension_table_selection_dialog.dart';
+import '../../../core/repos/order_repo.dart';
+import '../../../core/repos/section_repo.dart';
+import '../../../core/repos/table_repo.dart';
+import '../../../entities/arguments/order_argument_entity.dart';
+import '../../../entities/section_entity.dart';
+import '../../../entities/table_entity.dart';
+import '../../../language/language.dart';
+import '../../../utils/app_route.dart';
+import '../../../utils/app_state.dart';
 
 class HomeController extends GetxController {
   final SectionRepo sectionRepo;
@@ -35,13 +35,19 @@ class HomeController extends GetxController {
   Timer? timer;
 
   Timer get autoRefresh => Timer.periodic(
-        const Duration(seconds: 3),
+        const Duration(seconds: 10),
         (timer) => getTables(isAutoRefresh: true),
       );
 
-  void onRefresh() {
+  Future<void> onRefresh() async {
     timer?.cancel();
     fetchData();
+  }
+
+  Future<void> onRefreshTables() async {
+    timer?.cancel();
+    await getTables();
+    timer = autoRefresh;
   }
 
   Future<void> selectSession(SectionEntity? value) async {
@@ -58,6 +64,7 @@ class HomeController extends GetxController {
       .toList();
 
   Future<void> selectTable(int index) async {
+    await getTables();
     TableEntity table = tables.value[index];
     TableEntity? tableGrouped;
     String? tableExtension;
@@ -101,6 +108,7 @@ class HomeController extends GetxController {
     }
     if (tableGrouped == null && table.orderId == null) {
       timer = autoRefresh;
+      await openTable(table: table, isOpen: false);
       return;
     }
     if (table.description != null || (tableGrouped?.id?.isNotEmpty ?? false)) {
@@ -111,6 +119,7 @@ class HomeController extends GetxController {
     if (tableExtension == null &&
         hasExtensionOverOne &&
         table.orderId != null) {
+      await openTable(table: table, isOpen: false);
       timer = autoRefresh;
       return;
     }
@@ -120,14 +129,14 @@ class HomeController extends GetxController {
     );
     final res = await openTable(table: table);
     if (res) {
-      final isOrdered = await Get.toNamed(
+      await Get.toNamed(
         RoutesName.order,
         arguments: OrderArgumentEntity(
           selectedTable: table,
         ),
       );
+      await getTables();
       await openTable(table: table, isOpen: false);
-      if (isOrdered == true) await getTables();
       timer = autoRefresh;
     }
   }
@@ -193,12 +202,12 @@ class HomeController extends GetxController {
   Future<void> getTables({bool isAutoRefresh = false}) async {
     if (!isAutoRefresh) EasyLoading.show();
     final response = await tableRepo.getTables(id: selectedSection.value?.id);
-    response.fold((l) {
+    await response.fold((l) {
+      if (!isAutoRefresh) EasyLoading.dismiss();
       AppHelpers.showErrorSnackBar(
         title: LanguageKey.error.tr,
         message: LanguageKey.messageCantGetTables.tr,
       );
-      if (!isAutoRefresh) EasyLoading.dismiss();
     }, (r) async {
       tables.value = r ?? [];
       tables.refresh();
@@ -230,6 +239,7 @@ class HomeController extends GetxController {
   }
 
   void logout() {
+    timer?.cancel();
     Get.offNamed(RoutesName.login);
   }
 

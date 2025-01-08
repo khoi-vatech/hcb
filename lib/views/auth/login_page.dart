@@ -1,6 +1,9 @@
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_exit_app/flutter_exit_app.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import '../../language/language.dart';
@@ -15,6 +18,7 @@ class LoginView extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
@@ -24,72 +28,55 @@ class LoginView extends GetView<LoginController> {
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         actions: [
-          Obx(
-            () => controller.settingCountPressed.value == 0
-                ? CustomPopupMenuButtonWidget<String>(
-                    icon: const Icon(Icons.settings, color: Colors.transparent),
-                    position: PopupMenuPosition.under,
-                    onClosed: () => controller.settingCountPressed.value = 2,
-                    items: (context) {
-                      return [
+          CustomPopupMenuButtonWidget<String>(
+            icon: const Icon(Icons.settings),
+            position: PopupMenuPosition.under,
+            items: (context) {
+              return [
+                CustomPopupMenuItemWidget(
+                  value: LanguageKey.configuration,
+                  onTap: () => controller.showConfig(context),
+                  child: Text(LanguageKey.configuration.tr),
+                ),
+                CustomPopupMenuItemWidget(
+                  padding: EdgeInsets.zero,
+                  value: LanguageKey.changeLanguage,
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: context.size?.height ?? 100,
+                    child: CustomPopupMenuButtonWidget<LocaleType>(
+                      position: PopupMenuPosition.under,
+                      onSelected: (value) {
+                        controller.onChangeLocaleType(value);
+                        Get.back();
+                        FocusScope.of(context).requestFocus(FocusNode());
+                      },
+                      padding: EdgeInsets.zero,
+                      items: (context) => [
                         CustomPopupMenuItemWidget(
-                          value: LanguageKey.configuration,
-                          onTap: () => controller.showConfig(context),
-                          child: Text(LanguageKey.configuration.tr),
-                        ),
-                        CustomPopupMenuItemWidget(
-                          padding: EdgeInsets.zero,
-                          value: LanguageKey.changeLanguage,
-                          child: SizedBox(
-                            width: double.infinity,
-                            height: context.size?.height ?? 100,
-                            child: CustomPopupMenuButtonWidget<LocaleType>(
-                              position: PopupMenuPosition.under,
-                              onSelected: (value) {
-                                controller.onChangeLocaleType(value);
-                                Get.back();
-                                FocusScope.of(context)
-                                    .requestFocus(FocusNode());
-                              },
-                              padding: EdgeInsets.zero,
-                              items: (context) => [
-                                CustomPopupMenuItemWidget(
-                                  value: LocaleType.english,
-                                  child: Text(
-                                    LocaleType.english.getName,
-                                  ),
-                                ),
-                                CustomPopupMenuItemWidget(
-                                  value: LocaleType.vietnamese,
-                                  child: Text(
-                                    LocaleType.vietnamese.getName,
-                                  ),
-                                ),
-                              ],
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  LanguageKey.changeLanguage.tr,
-                                ).paddingOnly(left: 12),
-                              ),
-                            ),
+                          value: LocaleType.english,
+                          child: Text(
+                            LocaleType.english.getName,
                           ),
                         ),
-                      ];
-                    },
-                  )
-                : GestureDetector(
-                    onTap: () {
-                      if (controller.settingCountPressed > 0) {
-                        controller.settingCountPressed.value--;
-                      }
-                    },
-                    child: const Icon(
-                      Icons.settings,
-                      size: 48,
-                      color: Colors.transparent,
+                        CustomPopupMenuItemWidget(
+                          value: LocaleType.vietnamese,
+                          child: Text(
+                            LocaleType.vietnamese.getName,
+                          ),
+                        ),
+                      ],
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          LanguageKey.changeLanguage.tr,
+                        ).paddingOnly(left: 12),
+                      ),
                     ),
                   ),
+                ),
+              ];
+            },
           ),
         ],
       ),
@@ -105,10 +92,30 @@ class LoginView extends GetView<LoginController> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Gap(16),
-                    Image.asset(AppAssests.logoMesa),
+                    Obx(
+                      () =>
+                          (controller.config.value?.imgUrl?.isNotEmpty ?? false)
+                              ? CachedNetworkImage(
+                                  fit: BoxFit.fitWidth,
+                                  imageUrl: controller.config.value!.imgUrl!,
+                                  progressIndicatorBuilder:
+                                      (context, url, progress) => Center(
+                                    child: CircularProgressIndicator(
+                                      value: progress.progress,
+                                    ),
+                                  ),
+                                )
+                              : SvgPicture.asset(
+                                  AppAssests.logo,
+                                  fit: BoxFit.fitWidth,
+                                  width: size.width,
+                                ),
+                    ),
                     const Gap(16),
                     TextField(
                       autofocus: false,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: const InputDecoration(
                         labelText: 'Cashier ID',
                         border: OutlineInputBorder(),
@@ -119,6 +126,10 @@ class LoginView extends GetView<LoginController> {
                     const Gap(16),
                     Obx(
                       () => TextField(
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
                         decoration: InputDecoration(
                           labelText: LanguageKey.password.tr,
                           border: const OutlineInputBorder(),
@@ -144,7 +155,8 @@ class LoginView extends GetView<LoginController> {
                             ? controller.login
                             : null,
                         style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(48),
+                          minimumSize:
+                              Size.fromHeight(size.height > 690 ? 48 : 56),
                         ),
                         child: Text(LanguageKey.login.tr),
                       ),
@@ -154,7 +166,8 @@ class LoginView extends GetView<LoginController> {
                       onPressed: () =>
                           FlutterExitApp.exitApp(iosForceExit: Platform.isIOS),
                       style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
+                        minimumSize:
+                            Size.fromHeight(size.height > 690 ? 48 : 56),
                       ),
                       child: Text(LanguageKey.exit.tr),
                     ),

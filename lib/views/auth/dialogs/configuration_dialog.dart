@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:hcb/entities/config_entity.dart';
 
-import 'package:hcb/language/language.dart';
+import '../../../entities/config_entity.dart';
+import '../../../language/language.dart';
 
 class ConfigurationDialog extends StatelessWidget {
   ConfigurationDialog({
@@ -14,6 +14,7 @@ class ConfigurationDialog extends StatelessWidget {
   }) {
     serverIPController.text = config?.serverIp ?? '';
     pathController.text = config?.path ?? '';
+    imgUrlController.text = config?.imgUrl ?? '';
     storeNoController.text = config?.storeNo ?? '';
     posGroupController.text = config?.posGroup ?? '';
     posIdController.text = config?.posId ?? '';
@@ -26,6 +27,7 @@ class ConfigurationDialog extends StatelessWidget {
 
   final TextEditingController serverIPController = TextEditingController();
   final TextEditingController pathController = TextEditingController();
+  final TextEditingController imgUrlController = TextEditingController();
   final TextEditingController storeNoController = TextEditingController();
   final TextEditingController posGroupController = TextEditingController();
   final TextEditingController posIdController = TextEditingController();
@@ -56,6 +58,14 @@ class ConfigurationDialog extends StatelessWidget {
                 controller: pathController,
                 decoration: const InputDecoration(
                   labelText: 'Path',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const Gap(16),
+              TextField(
+                controller: imgUrlController,
+                decoration: const InputDecoration(
+                  labelText: 'Image URL',
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -141,6 +151,7 @@ class ConfigurationDialog extends StatelessWidget {
               ConfigEntity(
                 serverIp: serverIPController.text,
                 path: pathController.text,
+                imgUrl: imgUrlController.text,
                 storeNo: storeNoController.text,
                 posGroup: posGroupController.text,
                 posId: posIdController.text,

@@ -1,9 +1,10 @@
 import 'dart:developer';
 
 import 'package:get/get.dart';
-import 'package:hcb/core/local_storage/local_storage_services.dart';
-import 'package:hcb/utils/app_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../utils/app_state.dart';
+import '../local_storage/local_storage_services.dart';
 
 class AppServices {
   static Future<void> init() async {

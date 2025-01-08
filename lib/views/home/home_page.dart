@@ -1,10 +1,10 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hcb/language/language.dart';
+import '../../language/language.dart';
 import '../../common_widgets/item_button_widget.dart';
 import '../../common_widgets/item_gridview_widget.dart';
 import 'home_controller.dart';
-import 'dart:math' as math;
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});

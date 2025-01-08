@@ -1,8 +1,8 @@
-import 'package:hcb/core/apis/api_host.dart';
-import 'package:hcb/core/apis/config_api.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../entities/config_entity.dart';
+import '../apis/api_host.dart';
+import '../apis/config_api.dart';
 
 abstract class LocalStorageServices {
   Future<bool> saveConfig(ConfigEntity config);

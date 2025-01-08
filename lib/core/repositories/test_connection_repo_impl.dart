@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:developer';
 import 'package:dartz/dartz.dart';
-import 'package:hcb/core/apis/api_host.dart';
-import 'package:hcb/core/apis/soap_header.dart';
-import 'package:hcb/core/log.dart';
 import 'package:xml/xml.dart';
 import '../../entities/data_error.dart';
 import '../../entities/xml_builder_request.dart';
+import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
+import '../apis/soap_header.dart';
+import '../log.dart';
 import '../repos/test_connection_repo.dart';
 import 'package:http/http.dart' as http;
 

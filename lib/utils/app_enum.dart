@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hcb/utils/app_constants.dart';
+
+import 'app_constants.dart';
+
 enum SettingMenu {
   configuration,
   changeLanguage;
@@ -10,8 +12,6 @@ enum SettingMenu {
         return 'Configuration';
       case SettingMenu.changeLanguage:
         return 'Change Language';
-      default:
-        return 'Unknown';
     }
   }
 }
@@ -26,8 +26,6 @@ enum LocaleType {
         return 'English';
       case LocaleType.vietnamese:
         return 'Tiếng Việt';
-      default:
-        return 'Unknown';
     }
   }
 
@@ -37,8 +35,6 @@ enum LocaleType {
         return LocaleConstants.usLocale;
       case LocaleType.vietnamese:
         return LocaleConstants.vnLocale;
-      default:
-        return LocaleConstants.usLocale;
     }
   }
 }
@@ -53,8 +49,6 @@ enum OrderLoadType {
         return 'NewOrder';
       case OrderLoadType.editOrder:
         return 'EditOrder';
-      default:
-        return 'Unknown';
     }
   }
 }

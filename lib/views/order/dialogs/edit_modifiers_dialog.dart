@@ -39,7 +39,13 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
     );
     modifierQuantityValidation = List.generate(
       widget.combos.length,
-      (index) => true,
+      (index) {
+        if (widget.combos[index].canEditQuantity == true) {
+          if (widget.combos[index].quantity == 0) return true;
+          return false;
+        }
+        return true;
+      },
     );
     for (ComboEntity combo in widget.combos) {
       modifiersQuantity[combo] = combo.modifiers
@@ -61,6 +67,10 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
 
   void onCheckModifierQuantity(ComboEntity combo) {
     setState(() {
+      if (combo.canEditQuantity == true) {
+        modifierQuantityValidation[widget.combos.indexOf(combo)] =
+            totalQuantity.reduce((a, b) => a + b) == combo.quantity!;
+      }
       modifierQuantityValidation[widget.combos.indexOf(combo)] =
           totalQuantity.reduce((a, b) => a + b) <= combo.quantity!;
     });
@@ -154,25 +164,26 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                                   ),
                                 ],
                               ),
+                            if (!modifierQuantityValidation[index]) ...[
+                              Text(
+                                combo.canEditQuantity == true
+                                    ? LanguageKey.equalTotalQuantity.trParams({
+                                        'quantity': '${combo.quantity}',
+                                      })
+                                    : LanguageKey.maxTotalQuantityExceeded.tr,
+                                style: const TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ],
+                            const Gap(16),
                             Expanded(
                               child: SingleChildScrollView(
                                 child: Column(
                                   children: [
                                     if (combo.modifiers?.isNotEmpty ??
                                         false) ...[
-                                      if (!modifierQuantityValidation[
-                                          index]) ...[
-                                        const Gap(16),
-                                        Text(
-                                          LanguageKey
-                                              .maxTotalQuantityExceeded.tr,
-                                          style: const TextStyle(
-                                            color: Colors.red,
-                                            fontSize: 16,
-                                          ),
-                                        ),
-                                      ],
-                                      const Gap(16),
                                       Builder(builder: (context) {
                                         final modifiers = combo.modifiers!;
                                         return DataRowWidget(

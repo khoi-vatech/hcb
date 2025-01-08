@@ -17,26 +17,23 @@ class ActionButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Row(
-        children: [
-          IconButton.filledTonal(
-            onPressed: disabled[0] ? null : onDelete,
-            icon: const Icon(Icons.delete),
-          ),
-          const Gap(4),
-          IconButton.filledTonal(
-            onPressed: disabled[1] ? null : onRemove,
-            icon: const Icon(Icons.remove),
-          ),
-          const Gap(4),
-          IconButton.filledTonal(
-            onPressed: disabled[2] ? null : onAdd,
-            icon: const Icon(Icons.add),
-          ),
-        ],
-      ),
+    return Row(
+      children: [
+        IconButton.filledTonal(
+          onPressed: disabled[0] ? null : onAdd,
+          icon: const Icon(Icons.add),
+        ),
+        const Gap(4),
+        IconButton.filledTonal(
+          onPressed: disabled[1] ? null : onRemove,
+          icon: const Icon(Icons.remove),
+        ),
+        const Gap(4),
+        IconButton.filledTonal(
+          onPressed: disabled[2] ? null : onDelete,
+          icon: const Icon(Icons.delete),
+        ),
+      ],
     );
   }
 }

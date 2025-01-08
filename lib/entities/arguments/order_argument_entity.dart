@@ -1,4 +1,4 @@
-import 'package:hcb/entities/table_entity.dart';
+import '../table_entity.dart';
 
 class OrderArgumentEntity {
   final TableEntity? selectedTable;

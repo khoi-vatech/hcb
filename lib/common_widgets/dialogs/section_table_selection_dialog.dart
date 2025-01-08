@@ -3,13 +3,12 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
-import 'package:hcb/core/repos/section_repo.dart';
-import 'package:hcb/entities/section_entity.dart';
-import 'package:hcb/entities/table_entity.dart';
-import 'package:hcb/language/language.dart';
-
 import '../../core/repos/order_repo.dart';
+import '../../core/repos/section_repo.dart';
 import '../../core/repos/table_repo.dart';
+import '../../entities/section_entity.dart';
+import '../../entities/table_entity.dart';
+import '../../language/language.dart';
 
 class SectionTableSelectionDialog extends StatefulWidget {
   const SectionTableSelectionDialog({
