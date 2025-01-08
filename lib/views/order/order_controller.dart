@@ -545,8 +545,8 @@ class OrderController extends GetxController {
     orderItems.value.map((order) => order.toListStringOrder()).forEach((e) {
       orderItemsList.addAll(e);
     });
-    logger.d(orderItemsList.map((e) => e.values.join('|')).join('\r\n'));
-    return orderItemsList.map((e) => e.values.join('|')).join('\r\n');
+    logger.d(orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*'));
+    return orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*');
   }
 
   void remapOldOrdersSeqNo() {

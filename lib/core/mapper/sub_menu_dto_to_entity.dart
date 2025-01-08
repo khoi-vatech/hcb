@@ -10,6 +10,7 @@ class SubMenuDtoToEntity {
     return SubMenuEntity(
       id: dto.id?.trim(),
       name: dto.name,
+      runOut: dto.runOut ?? 0,
     );
   }
 
@@ -30,6 +31,8 @@ class SubMenuDtoToEntity {
       promotion: dto.promote,
       canDiscount: dto.canDiscount?.fromYN,
       tax: dto.tax,
+      runOut: entity.runOut,
+      remark: entity.remark,
     );
   }
 }

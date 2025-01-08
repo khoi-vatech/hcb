@@ -486,8 +486,10 @@ class OrderView extends GetView<OrderController> {
                                           fgColor: controller
                                               .selectedMenu.value?.fgColor,
                                           text: '${item.name?.trim()}',
-                                          onPressed: () =>
-                                              controller.selectSubMenu(item),
+                                          onPressed: item.runOut == 0
+                                              ? () =>
+                                                  controller.selectSubMenu(item)
+                                              : null,
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
                                         );

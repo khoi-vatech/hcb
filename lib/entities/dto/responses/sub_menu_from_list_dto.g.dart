@@ -30,6 +30,13 @@ void _$SubMenuFromListDtoBuildXmlChildren(
       builder.text(seqNumSerialized);
     }
   });
+  final runOut = instance.runOut;
+  final runOutSerialized = runOut?.toString();
+  builder.element('RunOut', nest: () {
+    if (runOutSerialized != null) {
+      builder.text(runOutSerialized);
+    }
+  });
 }
 
 void _$SubMenuFromListDtoBuildXmlElement(
@@ -44,8 +51,12 @@ SubMenuFromListDto _$SubMenuFromListDtoFromXmlElement(XmlElement element) {
   final id = element.getElement('DefaultValue')?.getText();
   final name = element.getElement('Description')?.getText();
   final seqNum = element.getElement('SeqNum')?.getText();
+  final runOut = element.getElement('RunOut')?.getText();
   return SubMenuFromListDto(
-      id: id, name: name, seqNum: seqNum != null ? int.parse(seqNum) : null);
+      id: id,
+      name: name,
+      seqNum: seqNum != null ? int.parse(seqNum) : null,
+      runOut: runOut != null ? int.parse(runOut) : null);
 }
 
 List<XmlAttribute> _$SubMenuFromListDtoToXmlAttributes(
@@ -73,6 +84,11 @@ List<XmlNode> _$SubMenuFromListDtoToXmlChildren(SubMenuFromListDto instance,
   final seqNumConstructed = XmlElement(XmlName('SeqNum'), [],
       seqNumSerialized != null ? [XmlText(seqNumSerialized)] : []);
   children.add(seqNumConstructed);
+  final runOut = instance.runOut;
+  final runOutSerialized = runOut?.toString();
+  final runOutConstructed = XmlElement(XmlName('RunOut'), [],
+      runOutSerialized != null ? [XmlText(runOutSerialized)] : []);
+  children.add(runOutConstructed);
   return children;
 }
 

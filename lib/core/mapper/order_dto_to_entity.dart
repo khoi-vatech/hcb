@@ -16,7 +16,7 @@ class OrderDtoToEntity {
       subMenuEntity: SubMenuEntity(
         id: dto.itemCode?.trim(),
         name: dto.description,
-        descName: dto.description,
+        descName: dto.recptDesc,
         price: dto.orgPrice,
         canDiscount: dto.discountable.fromYN,
         isPromotion: dto.promoCode.fromYN,
@@ -54,13 +54,13 @@ class OrderDtoToEntity {
     while (index < dtos.length) {
       final dto = dtos[index];
       if (dto.itemType?.toUpperCase() == 'N' ||
-          dto.itemType?.toUpperCase() == 'C') {
+          dto.itemType?.toUpperCase() == 'C' ||
+          dto.itemType?.toUpperCase() == 'P') {
         ++index;
         orders.add(mapFromDto(dto));
         comboIndex = -1;
         continue;
-      }
-      if (dto.itemType == 'M') {
+      } else if (dto.itemType == 'M') {
         while (index < dtos.length && dtos[index].itemType == 'M') {
           if (comboIndex == -1) comboIndex = index;
           ++index;
@@ -71,6 +71,8 @@ class OrderDtoToEntity {
           subMenuEntity: orders.last.subMenuEntity?.copyWith(combos: combos),
         );
         continue;
+      } else {
+        break;
       }
     }
     return orders;

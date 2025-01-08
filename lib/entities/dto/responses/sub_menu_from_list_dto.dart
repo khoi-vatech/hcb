@@ -14,11 +14,15 @@ class SubMenuFromListDto {
 
   @annotation.XmlElement(name: 'SeqNum')
   final int? seqNum;
+ 
+  @annotation.XmlElement(name: 'RunOut')
+  final int? runOut;
 
   SubMenuFromListDto({
     this.id,
     this.name,
     this.seqNum,
+    this.runOut,
   });
 
   void buildXmlChildren(
