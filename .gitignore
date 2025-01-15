@@ -23,7 +23,6 @@
 .vault-token
 .vendor
 .vscode/settings.json
-.fvm
 .dart_tool
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -87,3 +86,6 @@ terraform.rc
 .vscode
 !packages/app_user/environments/development/.env
 !packages/app_user/environments/.common/.env
+
+# FVM Version Cache
+.fvm/
