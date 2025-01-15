@@ -1,4 +1,4 @@
-package com.example.order
+package com.vietatech.order
 
 import io.flutter.embedding.android.FlutterActivity
 
