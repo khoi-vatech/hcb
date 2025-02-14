@@ -485,7 +485,7 @@ extension OrderEntityX on OrderEntity {
           alignment: Alignment.centerLeft,
         ),
         DataModel(
-          width: 80,
+          width: 100,
           name: getOrderWithCombosAndModifiersDisc,
           textStyle: _style,
           alignment: Alignment.centerLeft,
@@ -503,7 +503,7 @@ extension OrderEntityX on OrderEntity {
           textStyle: _style,
         ),
         DataModel(
-          width: 100,
+          width: 150,
           name: getOrderWithCombosAndModifiersId,
           alignment: Alignment.centerLeft,
           textStyle: _style,
@@ -543,7 +543,7 @@ extension OrderEntityX on OrderEntity {
           textStyle: _style,
         ),
         DataModel(
-          width: 50,
+          width: 70,
           name: getOrderWithCombosAndModifiersTax,
           textStyle: _style,
           alignment: Alignment.center,

@@ -106,7 +106,7 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
       clipBehavior: Clip.antiAliasWithSaveLayer,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
       child: SizedBox(
-        height: size.height * .5,
+        height: size.height > 1000 ? size.height * .5 : size.height * .6,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -45,10 +45,10 @@ class XmlBuilderRequest {
       } else {
         newValue = value.toString();
       }
-      if (newValue[newValue.length - 2] == ';') {
+      if (newValue[newValue.length - 2] == '~') {
         newValue = newValue.substring(0, newValue.length - 2);
       }
-      final body = newValue.split(';').last;
+      final body = newValue.split('~').last;
       final newBody = body.replaceAll('{}', bodyString ?? '');
       final mappedValue = newValue.replaceAll(body, newBody);
       return MapEntry(key, mappedValue);
@@ -85,7 +85,7 @@ class XmlBuilderRequest {
         braceCounter--;
       }
       // Add the current character to the current part
-      if (char == ';' && braceCounter == 0) {
+      if (char == '~' && braceCounter == 0) {
         // Split only if outside nested braces
         parts.add(currentPart.toString().trim());
         currentPart.clear();

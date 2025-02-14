@@ -17,6 +17,7 @@ class SubMenuEntity {
   final int? runOut;
 
   bool get isCombo => type?.toUpperCase() == 'C';
+  bool get isOpen => type?.toUpperCase() == 'O';
 
   SubMenuEntity({
     this.id,

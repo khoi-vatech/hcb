@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:order/views/order/dialogs/quantity_price_selection_dialog.dart';
+import 'package:order/views/order/dialogs/summary_order_dialog.dart';
 import '../../common_widgets/data_model_widget.dart';
 import '../../common_widgets/dialogs/number_picker_dialog.dart';
 import '../../common_widgets/dialogs/section_table_selection_dialog.dart';
@@ -59,6 +61,7 @@ class OrderController extends GetxController {
       (dataModel) => DataModelWidget(dataModel: dataModel),
     ),
   ];
+  SearchController searchController = SearchController();
 
   ScrollController? verticalScrollController;
   ScrollController? horizontalScrollController;
@@ -129,6 +132,16 @@ class OrderController extends GetxController {
         totalPriceWithoutTax: totalPrice,
         taxAmount: totalTaxAmount,
         totalPriceWithTax: acturalTotalPrice,
+      ),
+    );
+  }
+
+  void showSummaryOrdersDialog() {
+    acturalTotalPrice;
+    Get.dialog(
+      SummaryOrderDialog(
+        totalPriceWithTax: acturalTotalPriceOldOrder,
+        orders: oldOrderItems.value,
       ),
     );
   }
@@ -242,12 +255,12 @@ class OrderController extends GetxController {
     return offset;
   }
 
-  void selectMenu(MenuEntity? value) {
+  Future<void> selectMenu(MenuEntity? value) async {
     focusNode.unfocus();
     if (selectedMenu.value != value) {
       selectedMenu.value = value;
       expansionTileController.expand();
-      getSubMenus();
+      await getSubMenus();
     } else {
       selectedMenu.value = null;
       expansionTileController.collapse();
@@ -388,6 +401,15 @@ class OrderController extends GetxController {
     orderItems.refresh();
   }
 
+  int get acturalTotalPriceOldOrder {
+    double totalPrice = 0;
+    for (OrderEntity order in oldOrderItems.value) {
+      if (order.isCanceled) continue;
+      totalPrice += order.acturalTotal;
+    }
+    return totalPrice.ceil();
+  }
+
   int get acturalTotalPrice {
     double totalPrice = 0;
     for (OrderEntity order in oldOrderItems.value) {
@@ -426,19 +448,21 @@ class OrderController extends GetxController {
 
   void addOrder({
     required SubMenuEntity newItem,
+    int quantity = 1,
     required List<int> indexes,
   }) {
     if (indexes.isNotEmpty) {
       for (int index in indexes) {
         final subItemInOrder = orderItems.value[index].subMenuEntity;
-        if (!(subItemInOrder?.isCombo ?? false)) {
+        if (!(subItemInOrder?.isCombo ?? false) ||
+            !(subItemInOrder?.isOpen ?? false)) {
           increaseOrderQuantity(i: index);
           return;
         }
       }
     }
     final res = remapOrderSeqNo(
-      OrderEntity(subMenuEntity: newItem, quantity: 1),
+      OrderEntity(subMenuEntity: newItem, quantity: quantity),
       maxSeqNo.value,
     );
     final result = (order: res.$1, seqNo: res.$2);
@@ -625,6 +649,7 @@ class OrderController extends GetxController {
   }
 
   Future<void> getSubMenus() async {
+    if (selectedMenu.value?.id?.isEmpty ?? true) return;
     final response = await menuRepo.getSubMenus(
       menuId: selectedMenu.value?.id ?? '',
     );
@@ -636,6 +661,10 @@ class OrderController extends GetxController {
       (r) {
         subMenus.value = r ?? [];
         subMenus.refresh();
+        Scrollable.ensureVisible(
+          GlobalObjectKey(selectedMenu.value!.id!).currentContext!,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        );
       },
     );
   }
@@ -651,7 +680,22 @@ class OrderController extends GetxController {
     if (item != null) {
       newItem = item;
     }
-    addOrder(newItem: newItem, indexes: findOrderIndex(newItem));
+    ({int quantity, int price})? quantityPrice;
+    if (newItem.isOpen) {
+      quantityPrice = await Get.dialog(
+        QuantityPriceSelectionDialog(),
+        barrierDismissible: false,
+      );
+      if (quantityPrice == null) return;
+      newItem = newItem.copyWith(
+        price: quantityPrice.price.toDouble(),
+      );
+    }
+    addOrder(
+      newItem: newItem,
+      indexes: findOrderIndex(newItem),
+      quantity: quantityPrice?.quantity ?? 1,
+    );
   }
 
   Future<SubMenuEntity?> getSubMenuDetail(SubMenuEntity item) async {

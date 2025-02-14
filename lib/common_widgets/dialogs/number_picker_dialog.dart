@@ -35,7 +35,12 @@ class _NumberPickerDialogState extends State<NumberPickerDialog> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        color: Colors.white,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(12),
+          ),
+        ),
         height: 300,
         child: Center(
           child: Column(

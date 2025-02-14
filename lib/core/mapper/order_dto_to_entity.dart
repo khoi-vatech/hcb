@@ -39,7 +39,7 @@ class OrderDtoToEntity {
             ? null
             : dto.comboClass?.trim(),
         name: dto.description,
-        descName: dto.description,
+        descName: dto.recptDesc,
         quantity: dto.qty,
         hidden: dto.hidden.fromYN,
         seqNo: dto.seqNo,
@@ -55,7 +55,8 @@ class OrderDtoToEntity {
       final dto = dtos[index];
       if (dto.itemType?.toUpperCase() == 'N' ||
           dto.itemType?.toUpperCase() == 'C' ||
-          dto.itemType?.toUpperCase() == 'P') {
+          dto.itemType?.toUpperCase() == 'P' ||
+          dto.itemType?.toUpperCase() == 'O') {
         ++index;
         orders.add(mapFromDto(dto));
         comboIndex = -1;

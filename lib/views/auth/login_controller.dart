@@ -98,10 +98,10 @@ class LoginController extends GetxController {
   }
 
   Future<void> login() async {
-    final res = await checkValidDate();
-    if (!res) {
-      return;
-    }
+    // final res = await checkValidDate();
+    // if (!res) {
+    //   return;
+    // }
     EasyLoading.show();
     final response = await authRepo.login(
       username: cashierId.value,

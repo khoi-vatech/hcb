@@ -22,6 +22,7 @@ class MenuEntity {
 
   Color get bgColor => (bgColorInt ?? 0).toColorWithOpaque;
   Color get fgColor => (fgColorInt ?? 0).toColorWithOpaque;
+  final GlobalKey key = GlobalKey();
 
   MenuEntity({
     this.id,

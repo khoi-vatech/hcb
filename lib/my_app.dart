@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -10,17 +12,26 @@ import 'core/services/app_services.dart';
 import 'language/language.dart';
 import 'utils/app_route.dart';
 
-
 Future<void> runMyApp() async {
   EasyLoading.instance
     ..maskType = EasyLoadingMaskType.custom
     ..maskColor = Colors.black.withOpacity(0.5)
     ..backgroundColor = Colors.black.withOpacity(0.5)
     ..indicatorColor = Colors.white;
-// Set landscape orientation
+  final size = PlatformDispatcher.instance.views.first.physicalSize;
+  final ratio = PlatformDispatcher.instance.views.first.devicePixelRatio;
+  final isPhoneSize =
+      (size.width < size.height ? size.width / ratio : size.height / ratio) <
+          500;
+
+  // Set landscape orientation
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitDown,
     DeviceOrientation.portraitUp,
+    if (!isPhoneSize) ...[
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]
   ]);
   await AppServices.init();
   await AppApis.init();

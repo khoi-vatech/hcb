@@ -55,12 +55,12 @@ extension Mapx on Map<String, dynamic>? {
     this!.forEach((key, value) {
       if (value is Map<String, dynamic>) {
         if (value.isEmpty) {
-          result = '${result ?? ''}$key: {}; ';
+          result = '${result ?? ''}$key: {}~ ';
         } else {
           result = '${result ?? ''}$key: {${value.toStringOrder}}';
         }
       } else {
-        result = '${result ?? ''}$key: $value; ';
+        result = '${result ?? ''}$key: $value~ ';
       }
     });
     return result;

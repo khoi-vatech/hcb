@@ -11,6 +11,7 @@ class HomeView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -71,9 +72,16 @@ class HomeView extends GetView<HomeController> {
                       });
                     },
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Obx(
                         () => ItemGridviewWidget(
+                          gridDelegate:
+                              SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: size.width < 600 ? 120 : 200,
+                            childAspectRatio: 1.8,
+                            crossAxisSpacing: 8,
+                            mainAxisSpacing: 8,
+                          ),
                           itemCount: controller.tables.value.length,
                           itemBuilder: (context, index) {
                             final item = controller.tables.value[index];
