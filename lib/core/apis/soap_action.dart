@@ -18,4 +18,5 @@ class SoapAction {
   static const openTable = 'UpdateTableStatus';
   static const getRemarks  = 'GetRemarkByItem';
   static const moveTable  = 'MoveTable';
+  static const searchSubMenu  = 'SearchItemByName';
 }

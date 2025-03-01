@@ -65,6 +65,13 @@ void _$SubMenuFromDetailDtoBuildXmlChildren(
       builder.text(canDiscountSerialized);
     }
   });
+  final runOut = instance.runOut;
+  final runOutSerialized = runOut?.toString();
+  builder.element('RunOut', nest: () {
+    if (runOutSerialized != null) {
+      builder.text(runOutSerialized);
+    }
+  });
   final tax = instance.tax;
   final taxSerialized = tax?.toString();
   builder.element('Tax', nest: () {
@@ -91,6 +98,7 @@ SubMenuFromDetailDto _$SubMenuFromDetailDtoFromXmlElement(XmlElement element) {
   final isPromote = element.getElement('OnPromotion')?.getText();
   final promote = element.getElement('PromoPrice')?.getText();
   final canDiscount = element.getElement('Discountable')?.getText();
+  final runOut = element.getElement('RunOut')?.getText();
   final tax = element.getElement('Tax')?.getText();
   return SubMenuFromDetailDto(
       id: id,
@@ -101,6 +109,7 @@ SubMenuFromDetailDto _$SubMenuFromDetailDtoFromXmlElement(XmlElement element) {
       isPromote: isPromote,
       promote: promote != null ? double.parse(promote) : null,
       canDiscount: canDiscount,
+      runOut: runOut != null ? int.parse(runOut) : null,
       tax: tax != null ? double.parse(tax) : null);
 }
 
@@ -154,6 +163,11 @@ List<XmlNode> _$SubMenuFromDetailDtoToXmlChildren(SubMenuFromDetailDto instance,
   final canDiscountConstructed = XmlElement(XmlName('Discountable'), [],
       canDiscountSerialized != null ? [XmlText(canDiscountSerialized)] : []);
   children.add(canDiscountConstructed);
+  final runOut = instance.runOut;
+  final runOutSerialized = runOut?.toString();
+  final runOutConstructed = XmlElement(XmlName('RunOut'), [],
+      runOutSerialized != null ? [XmlText(runOutSerialized)] : []);
+  children.add(runOutConstructed);
   final tax = instance.tax;
   final taxSerialized = tax?.toString();
   final taxConstructed = XmlElement(XmlName('Tax'), [],

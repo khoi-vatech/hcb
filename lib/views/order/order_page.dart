@@ -14,6 +14,7 @@ import '../auth/widgets/custom_popup_menu_button_widget.dart';
 import '../auth/widgets/custom_popup_menu_item_widget.dart';
 import 'order_controller.dart';
 import 'widgets/action_button_widget.dart';
+import 'widgets/search_anchor_widget.dart';
 
 class OrderView extends GetView<OrderController> {
   const OrderView({super.key});
@@ -296,50 +297,11 @@ class OrderView extends GetView<OrderController> {
                             ),
                             if (size.width > 600)
                               Expanded(
-                                child: SizedBox(
-                                  height: 40,
-                                  child: SearchAnchor(
-                                    isFullScreen: false,
-                                    suggestionsBuilder: (context, controller) =>
-                                        [
-                                      const Text('AAA'),
-                                    ],
-                                    viewShape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16),
-                                    ),
-                                    headerHeight: 40,
-                                    builder: (context, controller) => SearchBar(
-                                      autoFocus: false,
-                                      controller: controller,
-                                      leading: const Icon(Icons.search_rounded),
-                                      onTapOutside: (event) =>
-                                          FocusScope.of(context).unfocus(),
-                                      elevation:
-                                          const WidgetStatePropertyAll(0),
-                                      onChanged: (_) {
-                                        controller.openView();
-                                      },
-                                      trailing: [
-                                        if (controller.text.isNotEmpty) ...[
-                                          IconButton(
-                                            icon:
-                                                const Icon(Icons.close_rounded),
-                                            onPressed: controller.clear,
-                                          )
-                                        ],
-                                      ],
-                                      onTap: () {
-                                        if (!controller.isOpen) {
-                                          controller.openView();
-                                        }
-                                      },
-                                    ),
-                                    viewConstraints: const BoxConstraints(
-                                      maxHeight: 300,
-                                    ),
-                                    searchController:
-                                        controller.searchController,
-                                  ),
+                                child: SearchAnchorWidget(
+                                  searchController: controller.searchController,
+                                  search: controller.onSearchSubMenu,
+                                  onSelectedSearchedSubMenu:
+                                      controller.selectSubMenu,
                                 ),
                               ),
                           ],

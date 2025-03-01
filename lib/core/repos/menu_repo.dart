@@ -25,4 +25,7 @@ abstract class MenuRepo {
   Future<Either<DataError, List<ModifierItemEntity>?>> getModifiers({
     required ComboEntity combo,
   });
+  Future<Either<DataError, List<SubMenuEntity>?>> searchSubMenu({
+    required String value,
+  });
 }

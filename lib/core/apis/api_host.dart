@@ -25,6 +25,7 @@ class ApiHost {
   String get sendOrders => 'op=SendOrder';
   String get openTable => 'op=UpdateTableStatus';
   String get getRemarks => 'op=GetRemarkByItem';
-  String get moveTable => 'MoveTable';
+  String get searchSubMenu => 'op=op=SearchItemByName';
+  String get moveTable => 'op=MoveTable';
 
 }

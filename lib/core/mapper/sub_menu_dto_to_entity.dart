@@ -35,4 +35,23 @@ class SubMenuDtoToEntity {
       remark: entity.remark,
     );
   }
+
+  static SubMenuEntity mapFromSearchDtoAndEntity({
+    required SubMenuFromDetailDto dto,
+  }) {
+    return SubMenuEntity(
+      id: dto.id?.trim(),
+      name: dto.name,
+      descName:
+          (dto.name?.trim().isEmpty ?? true) ? null : (dto.name ?? '').trim(),
+      price: dto.price,
+      type: dto.isComboPack,
+      weight: dto.weight?.fromYN,
+      isPromotion: dto.isPromote?.fromYN,
+      promotion: dto.promote,
+      canDiscount: dto.canDiscount?.fromYN,
+      tax: dto.tax,
+      runOut: dto.runOut,
+    );
+  }
 }

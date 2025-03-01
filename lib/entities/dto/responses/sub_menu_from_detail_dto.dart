@@ -30,6 +30,9 @@ class SubMenuFromDetailDto {
   @annotation.XmlElement(name: 'Discountable')
   final String? canDiscount;
 
+  @annotation.XmlElement(name: 'RunOut')
+  final int? runOut;
+
   @annotation.XmlElement(name: 'Tax')
   final double? tax;
 
@@ -42,6 +45,7 @@ class SubMenuFromDetailDto {
     this.isPromote,
     this.promote,
     this.canDiscount,
+    this.runOut,
     this.tax,
   });
 
@@ -94,6 +98,6 @@ class SubMenuFromDetailDto {
 
   @override
   String toString() {
-    return 'SubMenuFromDetailDto(id: $id, name: $name, price: $price, isComboPack: $isComboPack, weight: $weight, isPromote: $isPromote, promote: $promote, canDiscount: $canDiscount, tax: $tax)';
+    return 'SubMenuFromDetailDto(id: $id, name: $name, price: $price, isComboPack: $isComboPack, weight: $weight, isPromote: $isPromote, promote: $promote, canDiscount: $canDiscount, runOut: $runOut, tax: $tax)';
   }
 }

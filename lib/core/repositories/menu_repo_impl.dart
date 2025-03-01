@@ -362,4 +362,53 @@ class MenuRepoImpl implements MenuRepo {
       return left(DataError(false, 500));
     }
   }
+
+  @override
+  Future<Either<DataError, List<SubMenuEntity>?>> searchSubMenu({
+    required String value,
+  }) async {
+    try {
+      Map<String, String?> elements = {
+        SoapParameter.key: value,
+      };
+
+      final body = await XmlBuilderRequest.buildXMLRequestBody(
+        SoapAction.searchSubMenu,
+        elementsMap: elements,
+      );
+      logger.d(body);
+      final response = await http
+          .post(
+            Uri.parse(
+              '${api.fullPath}${api.searchSubMenu}',
+            ),
+            body: body,
+            headers: SoapHeader.getHeaderWithAction(SoapAction.searchSubMenu),
+          )
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw TimeoutException(
+              'The connection has timed out, please try again!',
+              const Duration(seconds: 30),
+            ),
+          );
+      if (response.statusCode == 200) {
+        XmlDocument document = XmlDocument.parse(response.body);
+        logger.f(document.toXmlString(pretty: true, indent: '  '));
+
+        final List<SubMenuFromDetailDto> subMenuFromDetailDtos = document
+            .findAllElements('Table')
+            .map((doc) => SubMenuFromDetailDto.fromXmlElement(doc))
+            .toList();
+
+        return right(subMenuFromDetailDtos
+            .map(
+                (dto) => SubMenuDtoToEntity.mapFromSearchDtoAndEntity(dto: dto))
+            .toList());
+      }
+      return left(DataError(false, 500));
+    } catch (e) {
+      return left(DataError(false, 500));
+    }
+  }
 }

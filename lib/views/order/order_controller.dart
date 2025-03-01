@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -21,6 +23,7 @@ import '../../entities/menu_entity.dart';
 import '../../entities/modifier_item_entity.dart';
 import '../../entities/order_entity.dart';
 import '../../entities/remark_entity.dart';
+import '../../entities/section_entity.dart';
 import '../../entities/sub_menu_entity.dart';
 import '../../entities/table_entity.dart';
 import '../../language/language.dart';
@@ -32,7 +35,7 @@ import '../../utils/app_state.dart';
 import 'dialogs/edit_modifiers_dialog.dart';
 import 'dialogs/total_price_dialog.dart';
 
-class OrderController extends GetxController {
+class OrderController extends GetxController with WidgetsBindingObserver {
   ExpansionTileController expansionTileController = ExpansionTileController();
   GlobalKey<AnimatedListState>? animatedListKey;
 
@@ -45,8 +48,10 @@ class OrderController extends GetxController {
   final AppState appState;
 
   Rxn<TableEntity> selectedTable = Rxn();
+  Rxn<SectionEntity> selectedSection = Rxn();
   Rx<List<MenuEntity>> menus = Rx<List<MenuEntity>>([]);
   Rx<List<SubMenuEntity>> subMenus = Rx<List<SubMenuEntity>>([]);
+  Rx<List<SubMenuEntity>> searchedSubMenus = Rx<List<SubMenuEntity>>([]);
   Rxn<MenuEntity> selectedMenu = Rxn();
   Rx<List<OrderEntity>> oldOrderItems = Rx<List<OrderEntity>>([]);
   Rx<List<OrderEntity>> orderItems = Rx<List<OrderEntity>>([]);
@@ -61,7 +66,9 @@ class OrderController extends GetxController {
       (dataModel) => DataModelWidget(dataModel: dataModel),
     ),
   ];
+  Timer? debounce;
   SearchController searchController = SearchController();
+  AppLifecycleState appLifecycleState = AppLifecycleState.resumed;
 
   ScrollController? verticalScrollController;
   ScrollController? horizontalScrollController;
@@ -71,9 +78,11 @@ class OrderController extends GetxController {
   bool get canBack {
     if (oldOrderItems.value.isNotEmpty) {
       if (selectedTable.value
-                  ?.seatQuantities![selectedTable.value!.billIndex ?? 0] !=
+                  ?.seatQuantities?[selectedTable.value!.billIndex ?? 0] !=
               persons.value ||
-          orderItems.value.isNotEmpty) return false;
+          orderItems.value.isNotEmpty) {
+        return false;
+      }
       return true;
     }
     if (orderItems.value.isEmpty) return true;
@@ -125,6 +134,56 @@ class OrderController extends GetxController {
     }
   }
 
+  @override
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    super.didChangeAppLifecycleState(state);
+    bool isOpened = false;
+    if (selectedSection.value == null) {
+      isOpened = false;
+    }
+    if (selectedSection.value != null) {
+      final response = await tableRepo.getTables(id: selectedSection.value?.id);
+      response.fold((l) {}, (r) {
+        if ((r?.isNotEmpty ?? false) &&
+            r!.firstWhereOrNull((table) {
+                  return (table.id == selectedTable.value?.id &&
+                      (table.openBy?.isNotEmpty ?? false));
+                }) !=
+                null) {
+          isOpened = true;
+        }
+      });
+    }
+    if (state == AppLifecycleState.resumed) {
+      if (isOpened) {
+        Get.back(result: true);
+        return;
+      } else {
+        await tableRepo.openTable(
+          table: selectedTable.value,
+          cashierId: appState.currentUser?.id,
+        );
+      }
+    } else if (state == AppLifecycleState.paused) {
+      if (isOpened) {
+        await tableRepo.openTable(
+          table: selectedTable.value,
+          cashierId: appState.currentUser?.id,
+          isOpen: false,
+        );
+      }
+    } else if (state == AppLifecycleState.inactive) {
+      if (isOpened && appLifecycleState != AppLifecycleState.hidden) {
+        await tableRepo.openTable(
+          table: selectedTable.value,
+          cashierId: appState.currentUser?.id,
+          isOpen: false,
+        );
+      }
+    }
+    appLifecycleState = state;
+  }
+
   void showOrderPriceDialog() {
     acturalTotalPrice;
     Get.dialog(
@@ -149,11 +208,14 @@ class OrderController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
+    WidgetsBinding.instance.addObserver(this);
     animatedListKey = GlobalKey<AnimatedListState>();
     verticalScrollController = ScrollController();
     horizontalScrollController = ScrollController();
     if (Get.arguments is! OrderArgumentEntity) return;
     selectedTable.value = (Get.arguments as OrderArgumentEntity).selectedTable;
+    selectedSection.value =
+        (Get.arguments as OrderArgumentEntity).selectedSection;
     persons.value = (selectedTable.value?.seatQuantities?.isEmpty ?? true) ||
             selectedTable.value?.billIndex == null
         ? 0
@@ -167,6 +229,12 @@ class OrderController extends GetxController {
       WidgetsBinding.instance.addPostFrameCallback((_) => onSelectedPersons());
     }
     fetchData();
+  }
+
+  @override
+  void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
   }
 
   @override
@@ -328,6 +396,11 @@ class OrderController extends GetxController {
       return const SizedBox();
     });
     orderItems.refresh();
+    remarks.value.clear();
+    remarks.refresh();
+    selectedOrderIndex.value = -1;
+    maxSeqNo.value = 1;
+    maxOldOrderSeqNo.value = 1;
   }
 
   List<int> findOrderIndex(SubMenuEntity item) {
@@ -822,9 +895,13 @@ class OrderController extends GetxController {
   Future<void> getOrder() async {
     if (selectedTable.value == null ||
         (selectedTable.value?.orderId?.isEmpty ?? true)) return;
+    final posOrder = selectedTable.value!.posOrder ??
+        (await localStorageRepo.getConfig())?.posId ??
+        '';
     EasyLoading.show();
     final response = await orderRepo.getOrders(
-      table: selectedTable.value!,
+      table: selectedTable.value!
+          .copyWith(posOrder: posOrder, extensions: [getExtNo]),
     );
     EasyLoading.dismiss();
     response.fold((l) {
@@ -845,7 +922,9 @@ class OrderController extends GetxController {
 
   Future<void> sendOrder() async {
     if (selectedTable.value == null ||
-        (selectedTable.value?.orderId?.isEmpty ?? true)) return;
+        (selectedTable.value?.orderId?.isEmpty ?? true)) {
+      return;
+    }
     final isResend = oldOrderItems.value.isNotEmpty && orderItems.value.isEmpty;
     if (isResend) {
       final res = await AppHelpers.showConfirmDialog(
@@ -886,12 +965,18 @@ class OrderController extends GetxController {
         title: LanguageKey.error.tr,
         message: LanguageKey.messageCantSendOrders.tr,
       );
-    }, (r) {
-      Future.value(
-        deleteAllOrder,
-      ).then((_) {
-        Get.back(result: true);
-      });
+    }, (r) async {
+      deleteAllOrder();
+      if (selectedTable.value?.seatQuantities == null ||
+          selectedTable.value?.seatQuantities?.length == 1) {
+        selectedTable.value = selectedTable.value?.copyWith(
+          seatQuantities: [persons.value],
+        );
+      }
+      await getOrder();
+      remapOldOrdersSeqNo();
+      Future.delayed(const Duration(milliseconds: 100))
+          .then((_) => scrollToBottom());
     });
   }
 
@@ -921,6 +1006,17 @@ class OrderController extends GetxController {
     response.fold((l) {}, (r) {
       remarks.value = r ?? [];
       remarks.refresh();
+    });
+  }
+
+  Future<Iterable<SubMenuEntity>?> onSearchSubMenu(String value) async {
+    if (value.isEmpty) return [];
+    final response = await menuRepo.searchSubMenu(value: value);
+    return response.fold((l) {
+      return [];
+    }, (r) {
+      logger.f(r);
+      return r ?? [];
     });
   }
 }
