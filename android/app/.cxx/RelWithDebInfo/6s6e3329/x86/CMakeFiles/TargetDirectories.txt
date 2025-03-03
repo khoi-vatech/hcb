@@ -1,0 +1,2 @@
+C:/Project/order/android/app/.cxx/RelWithDebInfo/6s6e3329/x86/CMakeFiles/edit_cache.dir
+C:/Project/order/android/app/.cxx/RelWithDebInfo/6s6e3329/x86/CMakeFiles/rebuild_cache.dir
