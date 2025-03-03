@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import '../../../utils/app_helpers.dart';
-import '../../../common_widgets/dialogs/table_selection_dialog.dart';
 import '../../../common_widgets/dialogs/extension_table_selection_dialog.dart';
 import '../../../core/repos/order_repo.dart';
 import '../../../core/repos/section_repo.dart';
@@ -66,7 +65,6 @@ class HomeController extends GetxController {
   Future<void> selectTable(int index) async {
     await getTables();
     TableEntity table = tables.value[index];
-    TableEntity? tableGrouped;
     String? tableExtension;
     final hasExtensionOverOne =
         table.extensions != null && table.extensions!.length > 1;
@@ -81,18 +79,6 @@ class HomeController extends GetxController {
       return;
     }
     timer?.cancel();
-    if (table.orderId == null) {
-      tableGrouped = await Get.dialog(
-        barrierDismissible: false,
-        PopScope(
-          canPop: false,
-          child: TableSelectionDialog(
-            title: LanguageKey.selectGroupedTable.tr,
-            tables: getAvailableTables(table),
-          ),
-        ),
-      );
-    }
     if (hasExtensionOverOne) {
       tableExtension = await Get.dialog(
         barrierDismissible: false,
@@ -105,16 +91,6 @@ class HomeController extends GetxController {
           ),
         ),
       );
-    }
-    if (tableGrouped == null && table.orderId == null) {
-      timer = autoRefresh;
-      await openTable(table: table, isOpen: false);
-      return;
-    }
-    if (table.description != null || (tableGrouped?.id?.isNotEmpty ?? false)) {
-      table = tableGrouped != null
-          ? table.copyWith(description: tableGrouped.id)
-          : table;
     }
     if (tableExtension == null &&
         hasExtensionOverOne &&
