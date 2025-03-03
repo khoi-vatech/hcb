@@ -36,9 +36,9 @@ class QuantityPriceSelectionDialog extends StatelessWidget {
         children: [
           TextField(
             controller: quantityController,
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: 'Quantity',
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              labelText: LanguageKey.quantity.tr,
             ),
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -46,9 +46,9 @@ class QuantityPriceSelectionDialog extends StatelessWidget {
           const Gap(8),
           TextField(
             controller: priceController,
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: 'Price',
+            decoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              labelText: LanguageKey.price.tr,
             ),
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],

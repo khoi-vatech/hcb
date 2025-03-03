@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:order/views/order/dialogs/quantity_price_selection_dialog.dart';
 import 'package:order/views/order/dialogs/summary_order_dialog.dart';
 import '../../common_widgets/data_model_widget.dart';
-import '../../common_widgets/dialogs/number_picker_dialog.dart';
 import '../../common_widgets/dialogs/section_table_selection_dialog.dart';
 import '../../core/log.dart';
 import '../../core/repos/local_storage_repo.dart';
@@ -33,6 +32,7 @@ import '../../utils/app_extensions.dart';
 import '../../utils/app_helpers.dart';
 import '../../utils/app_state.dart';
 import 'dialogs/edit_modifiers_dialog.dart';
+import 'dialogs/person_input_dialog.dart';
 import 'dialogs/total_price_dialog.dart';
 
 class OrderController extends GetxController with WidgetsBindingObserver {
@@ -444,17 +444,15 @@ class OrderController extends GetxController with WidgetsBindingObserver {
   }
 
   Future<void> onSelectedPersons() async {
-    final res = await Get.bottomSheet(
-      PopScope(
-        canPop: false,
-        child: NumberPickerDialog(
-          maxNumber: 10,
-          minNumber: 1,
-          initialNumber: persons.value,
+    final int? res = await Get.dialog(
+      barrierDismissible: false,
+      GestureDetector(
+        onTap: FocusScope.of(Get.context!).unfocus,
+        child: PopScope(
+          canPop: false,
+          child: PersonInputDialog(quantity: persons.value),
         ),
       ),
-      isDismissible: false,
-      enableDrag: false,
     );
     if (res != persons.value && res != null) {
       persons.value = res;
@@ -601,6 +599,9 @@ class OrderController extends GetxController with WidgetsBindingObserver {
       );
       return;
     }
+    final posOrder = selectedTable.value!.posOrder ??
+        (await localStorageRepo.getConfig())?.posId ??
+        '';
     EasyLoading.show();
     final response = await tableRepo.moveTable(
       request: MovedTableRequestDto(
@@ -610,7 +611,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         moveTable: movedTable.id,
         extNo: getExtNo,
         orderNo: selectedTable.value?.orderId,
-        posNo: selectedTable.value?.posOrder,
+        posNo: posOrder,
         splited: oldOrderItems.value.isNotEmpty
             ? oldOrderItems.value.first.splited ?? '0'
             : '0',

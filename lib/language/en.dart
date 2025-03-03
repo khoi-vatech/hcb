@@ -21,6 +21,7 @@ class EnglishLanguage {
       LanguageKey.password: 'Password',
       LanguageKey.table: 'Table',
       LanguageKey.section: 'Section',
+      LanguageKey.quantity: 'Quantity:',
       LanguageKey.maxTotalQuantity: 'Max Total Quantity:',
       LanguageKey.maxTotalQuantityExceeded: 'Please select in allowed quantity',
       LanguageKey.equalTotalQuantity: 'Please select quantity equal to @quantity',

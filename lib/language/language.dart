@@ -22,6 +22,7 @@ class LanguageKey {
   static const String password = 'password';
   static const String table = 'table';
   static const String section = 'section';
+  static const String quantity = 'quantity';
   static const String maxTotalQuantity = 'max_total_quantity';
   static const String maxTotalQuantityExceeded = 'max_quantity_error';
   static const String equalTotalQuantity = 'equal_quantity_error';
