@@ -199,6 +199,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     acturalTotalPrice;
     Get.dialog(
       SummaryOrderDialog(
+        taxAmount: totalTaxAmount,
         totalPriceWithTax: acturalTotalPriceOldOrder,
         orders: oldOrderItems.value,
       ),

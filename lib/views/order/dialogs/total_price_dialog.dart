@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:order/language/language.dart';
 import '../../../../../utils/app_extensions.dart';
 
 class TotalPriceDialog extends StatelessWidget {
@@ -62,7 +64,7 @@ class TotalPriceDialog extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Total Price:'),
+                Text('${LanguageKey.total.tr}:'),
                 Text(totalPriceWithTax.toCurrency),
               ],
             ),

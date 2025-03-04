@@ -11,9 +11,11 @@ class SummaryOrderDialog extends StatefulWidget {
   const SummaryOrderDialog({
     super.key,
     required this.totalPriceWithTax,
+    required this.taxAmount,
     required this.orders,
   });
   final int totalPriceWithTax;
+  final int taxAmount;
   final List<OrderEntity> orders;
 
   @override
@@ -157,6 +159,14 @@ class _SummaryOrderDialogState extends State<SummaryOrderDialog> {
                   ),
                 );
               }),
+            ),
+            const Gap(8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('VAT:'),
+                Text(widget.taxAmount.toCurrency),
+              ],
             ),
             const Gap(8),
             Row(
