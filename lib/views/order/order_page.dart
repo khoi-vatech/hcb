@@ -62,33 +62,39 @@ class OrderView extends GetView<OrderController> {
               onPressed: controller.oldOrderItems.value.isEmpty
                   ? null
                   : controller.showSummaryOrdersDialog,
-              icon: const Icon(Icons.functions_rounded),
+              icon: Icon(
+                Icons.functions_rounded,
+                color: Theme.of(context).primaryColor,
+              ),
             ),
           ),
           if (size.width > 450) const Gap(8),
           Obx(
-            () => TextButton.icon(
-              onPressed: controller.orderItems.value.isEmpty &&
-                      controller.oldOrderItems.value.isEmpty
-                  ? null
-                  : controller.sendOrder,
-              label: Text(
-                controller.oldOrderItems.value.isNotEmpty
-                    ? controller.orderItems.value.isEmpty
-                        ? LanguageKey.resend.tr
-                        : LanguageKey.send.tr
-                    : LanguageKey.send.tr,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              icon: const Icon(Icons.send_rounded),
-              iconAlignment: IconAlignment.end,
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              ),
-            ).paddingOnly(right: 8),
+            () => controller.orderItems.value.isNotEmpty
+                ? TextButton.icon(
+                    onPressed: controller.orderItems.value.isEmpty &&
+                            controller.oldOrderItems.value.isEmpty
+                        ? null
+                        : controller.sendOrder,
+                    label: Text(
+                      controller.oldOrderItems.value.isNotEmpty
+                          ? controller.orderItems.value.isEmpty
+                              ? LanguageKey.resend.tr
+                              : LanguageKey.send.tr
+                          : LanguageKey.send.tr,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    icon: const Icon(Icons.send_rounded),
+                    iconAlignment: IconAlignment.end,
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                    ),
+                  ).paddingOnly(right: 8)
+                : const SizedBox.shrink(),
           ),
         ],
       ),

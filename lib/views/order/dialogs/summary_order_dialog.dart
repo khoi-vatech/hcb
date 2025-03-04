@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 
 import 'package:order/entities/order_entity.dart';
+import 'package:order/language/language.dart';
 
 import '../../../../../utils/app_extensions.dart';
 
@@ -93,6 +95,53 @@ class _SummaryOrderDialogState extends State<SummaryOrderDialog> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: 4,
+              children: [
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                          width: 32,
+                          child: Text(
+                            LanguageKey.quantityAbbr.tr,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )),
+                      Expanded(
+                        child: Text(
+                          LanguageKey.name.tr,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  width: 80,
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: Wrap(
+                      children: [
+                        Text(
+                          LanguageKey.price.tr,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const Gap(4),
             ...orderRows,
             const Gap(8),
             Flex(
@@ -113,7 +162,7 @@ class _SummaryOrderDialogState extends State<SummaryOrderDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Total Price:'),
+                Text('${LanguageKey.total.tr}:'),
                 Text(widget.totalPriceWithTax.toCurrency),
               ],
             ),

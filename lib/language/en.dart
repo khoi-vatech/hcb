@@ -21,10 +21,12 @@ class EnglishLanguage {
       LanguageKey.password: 'Password',
       LanguageKey.table: 'Table',
       LanguageKey.section: 'Section',
-      LanguageKey.quantity: 'Quantity:',
+      LanguageKey.quantity: 'Quantity',
+      LanguageKey.quantityAbbr: 'Qty',
       LanguageKey.maxTotalQuantity: 'Max Total Quantity:',
       LanguageKey.maxTotalQuantityExceeded: 'Please select in allowed quantity',
-      LanguageKey.equalTotalQuantity: 'Please select quantity equal to @quantity',
+      LanguageKey.equalTotalQuantity:
+          'Please select quantity equal to @quantity',
       LanguageKey.messageNewOrderNotSave:
           'New orders have not been sent.\nAre you sure to go back without sending?',
       LanguageKey.titleResendOrder: 'Resend Order',
@@ -57,7 +59,8 @@ class EnglishLanguage {
       LanguageKey.sampleRemark: 'Sample Remark',
       LanguageKey.passwordIncorrect: 'Password is incorrect',
       LanguageKey.passwordConfirm: 'Password Confirmation',
-      
+      LanguageKey.orderTime: 'Order Time',
+      LanguageKey.userOrder: 'User order',
 
       // Error
       LanguageKey.error: 'Error',

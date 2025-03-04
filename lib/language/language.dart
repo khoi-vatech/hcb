@@ -23,6 +23,7 @@ class LanguageKey {
   static const String table = 'table';
   static const String section = 'section';
   static const String quantity = 'quantity';
+  static const String quantityAbbr = 'quantity_abbr';
   static const String maxTotalQuantity = 'max_total_quantity';
   static const String maxTotalQuantityExceeded = 'max_quantity_error';
   static const String equalTotalQuantity = 'equal_quantity_error';
@@ -57,6 +58,8 @@ class LanguageKey {
   static const String sampleRemark = 'sample_remark';
   static const String passwordIncorrect = 'password_incorrect';
   static const String passwordConfirm = 'password_confirm';
+  static const String orderTime = 'order_time';
+  static const String userOrder = 'user_order';
 
   // Error
   static const String error = 'error';
@@ -85,8 +88,7 @@ class LanguageKey {
   static const String messageCantSendOrders = 'message_cant_send_orders';
   static const String messageCantGetNewOrderId =
       'message_cant_get_new_order_id';
-  static const String messageCantMoveTable =
-      'message_cant_move_table';
+  static const String messageCantMoveTable = 'message_cant_move_table';
 }
 
 class Language extends Translations {

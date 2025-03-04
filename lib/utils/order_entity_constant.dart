@@ -450,12 +450,12 @@ extension OrderEntityX on OrderEntity {
       ];
 
   List<DataModel> toRowData(bool isOldOrder) => [
-        // Order quantity
+        // Order seqNo
         DataModel(
-          width: 40,
-          name: getOrderWithCombosAndModifiersQuantity,
+          width: 70,
+          name: getOrderWithCombosAndModifiersSeqNo,
           textStyle: _style,
-          alignment: Alignment.center,
+          alignment: Alignment.centerLeft,
         ),
         // Order space
         DataModel(
@@ -472,8 +472,15 @@ extension OrderEntityX on OrderEntity {
         ),
         // Order name with combo list
         DataModel(
-          width: 200,
+          width: 250,
           name: getOrderWithCombosAndModifiersName,
+          textStyle: _style,
+          alignment: Alignment.centerLeft,
+        ),
+        // Order quantity
+        DataModel(
+          width: 70,
+          name: getOrderWithCombosAndModifiersQuantity,
           textStyle: _style,
           alignment: Alignment.centerLeft,
         ),
@@ -484,76 +491,91 @@ extension OrderEntityX on OrderEntity {
           textStyle: _style,
           alignment: Alignment.centerLeft,
         ),
-        DataModel(
-          width: 100,
-          name: getOrderWithCombosAndModifiersDisc,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        DataModel(
-          width: 120,
-          name: getOrderWithCombosTotalPrice,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        DataModel(
-          width: 50,
-          name: getOrderWithCombosAndModifiersType,
-          alignment: Alignment.center,
-          textStyle: _style,
-        ),
+        // Order time
         DataModel(
           width: 150,
-          name: getOrderWithCombosAndModifiersId,
-          alignment: Alignment.centerLeft,
+          name: '',
           textStyle: _style,
+          alignment: Alignment.centerLeft,
         ),
+        // Order instruction
         DataModel(
           width: 250,
           name: subMenuEntity?.remark ?? '',
           textStyle: _style,
           alignment: Alignment.centerLeft,
         ),
+        // Order name
         DataModel(
-          width: 100,
-          name: getOrderWithCombosAndModifiersModId,
-          alignment: Alignment.center,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 120,
-          name: getOrderWithCombosAndModifiersMasterCode,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 80,
-          name: getOrderWithCombosAndModifiersComboId,
-          textStyle: _style,
-          alignment: Alignment.center,
-        ),
-        DataModel(
-          width: 70,
+          width: 200,
           name: '',
           textStyle: _style,
-        ),
-        DataModel(
-          width: 70,
-          name: getOrderWithCombosAndModifiersSeqNo,
-          alignment: Alignment.centerLeft,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 70,
-          name: getOrderWithCombosAndModifiersTax,
-          textStyle: _style,
-          alignment: Alignment.center,
-        ),
-        DataModel(
-          width: 100,
-          name: getOrderWithCombosAndModifiersTaxAmount,
-          textStyle: _style,
           alignment: Alignment.centerLeft,
         ),
+        // DataModel(
+        //   width: 100,
+        //   name: getOrderWithCombosAndModifiersDisc,
+        //   textStyle: _style,
+        //   alignment: Alignment.centerLeft,
+        // ),
+        // DataModel(
+        //   width: 120,
+        //   name: getOrderWithCombosTotalPrice,
+        //   textStyle: _style,
+        //   alignment: Alignment.centerLeft,
+        // ),
+        // DataModel(
+        //   width: 50,
+        //   name: getOrderWithCombosAndModifiersType,
+        //   alignment: Alignment.center,
+        //   textStyle: _style,
+        // ),
+        // DataModel(
+        //   width: 150,
+        //   name: getOrderWithCombosAndModifiersId,
+        //   alignment: Alignment.centerLeft,
+        //   textStyle: _style,
+        // ),
+        // DataModel(
+        //   width: 100,
+        //   name: getOrderWithCombosAndModifiersModId,
+        //   alignment: Alignment.center,
+        //   textStyle: _style,
+        // ),
+        // DataModel(
+        //   width: 120,
+        //   name: getOrderWithCombosAndModifiersMasterCode,
+        //   textStyle: _style,
+        // ),
+        // DataModel(
+        //   width: 80,
+        //   name: getOrderWithCombosAndModifiersComboId,
+        //   textStyle: _style,
+        //   alignment: Alignment.center,
+        // ),
+        // DataModel(
+        //   width: 70,
+        //   name: '',
+        //   textStyle: _style,
+        // ),
+        // DataModel(
+        //   width: 70,
+        //   name: getOrderWithCombosAndModifiersSeqNo,
+        //   alignment: Alignment.centerLeft,
+        //   textStyle: _style,
+        // ),
+        // DataModel(
+        //   width: 70,
+        //   name: getOrderWithCombosAndModifiersTax,
+        //   textStyle: _style,
+        //   alignment: Alignment.center,
+        // ),
+        // DataModel(
+        //   width: 100,
+        //   name: getOrderWithCombosAndModifiersTaxAmount,
+        //   textStyle: _style,
+        //   alignment: Alignment.centerLeft,
+        // ),
       ];
 
   List<Map<String, String>> toListStringOrder() {

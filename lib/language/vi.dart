@@ -22,6 +22,7 @@ class ViLanguage {
       LanguageKey.table: 'Bàn',
       LanguageKey.section: 'Tầng',
       LanguageKey.quantity: 'Số lượng',
+      LanguageKey.quantityAbbr: 'Slg',
       LanguageKey.maxTotalQuantity: 'Số lượng tối đa:',
       LanguageKey.maxTotalQuantityExceeded:
           'Vui lòng chọn trong số lượng cho phép',
@@ -58,6 +59,8 @@ class ViLanguage {
       LanguageKey.sampleRemark: 'Ghi chú mẫu',
       LanguageKey.passwordIncorrect: 'Mật khẩu không đúng',
       LanguageKey.passwordConfirm: 'Xác nhận mật khẩu',
+      LanguageKey.orderTime: 'Tg gọi món',
+      LanguageKey.userOrder: 'User order',
 
       // Error
       LanguageKey.error: 'Lỗi',
