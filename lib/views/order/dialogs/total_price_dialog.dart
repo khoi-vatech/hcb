@@ -33,7 +33,7 @@ class TotalPriceDialog extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Price:'),
+                Text('${LanguageKey.price.tr}:'),
                 Text(totalPriceWithoutTax.toCurrency),
               ],
             ),

@@ -13,6 +13,8 @@ class OrderDtoToEntity {
       status: dto.status != null ? dto.status.toString() : '',
       isLocal: false,
       splited: dto.splited != null ? '${dto.splited}' : null,
+      orderTime: dto.timeConfirmed,
+      userOrder: dto.userOrder,
       subMenuEntity: SubMenuEntity(
         id: dto.itemCode?.trim(),
         name: dto.description,

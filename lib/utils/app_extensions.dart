@@ -47,6 +47,13 @@ extension DateTimeX on DateTime {
   }
 }
 
+extension DateTimeMayBeNullX on DateTime? {
+  String? get toOrderString {
+    if (this == null) return null;
+    return '${this!.hour.toString().padLeft(2, '0')}:${this!.minute.toString().padLeft(2, '0')}';
+  }
+}
+
 extension Mapx on Map<String, dynamic>? {
   String? get toStringOrder {
     String? result;

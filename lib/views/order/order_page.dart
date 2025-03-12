@@ -111,133 +111,152 @@ class OrderView extends GetView<OrderController> {
             behavior: HitTestBehavior.translucent,
             onTap: FocusScope.of(context).unfocus,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: () => {
-                    FocusScope.of(context).unfocus(),
-                    controller.selectOrder(),
-                  },
-                  child: SizedBox(
-                    height: ordersHeight,
-                    child: SingleChildScrollView(
-                      controller: controller.horizontalScrollController,
-                      scrollDirection: Axis.horizontal,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SizedBox(
-                            height: 1,
-                            width: width,
-                            child: ColoredBox(
-                              color: Theme.of(context).disabledColor,
-                            ),
-                          ),
-                          RowDataModelWidget(
-                            color: Theme.of(context).splashColor,
-                            dataModelWidgets: controller.headerDataModelWidgets,
-                          ),
-                          SizedBox(
-                            height: 1,
-                            width: width,
-                            child: ColoredBox(
-                              color: Theme.of(context).disabledColor,
-                            ),
-                          ),
-                          Expanded(
-                            child: SingleChildScrollView(
-                              controller: controller.verticalScrollController,
-                              child: Column(
-                                children: [
-                                  Obx(() {
-                                    return Column(
-                                      children: [
-                                        ...controller.oldOrderItems.value
-                                            .asMap()
-                                            .map(
-                                              (index, value) => MapEntry(
-                                                index,
-                                                RowDataModelWidget(
-                                                  dataModelWidgets: value
-                                                      .toRowDataWidget(true),
-                                                  isDiveder: false,
-                                                  color: index % 2 != 0
-                                                      ? Theme.of(context)
-                                                          .splashColor
-                                                          .withOpacity(.3)
-                                                      : null,
-                                                ),
-                                              ),
-                                            )
-                                            .values,
-                                        if (controller
-                                            .oldOrderItems.value.isNotEmpty)
-                                          SizedBox(
-                                            height: 1,
-                                            width: width,
-                                            child: ColoredBox(
-                                              color: Theme.of(context)
-                                                  .disabledColor,
-                                            ),
-                                          ),
-                                      ],
-                                    );
-                                  }),
-                                  SizedBox(
-                                    width: width,
-                                    child: Obx(
-                                      () => AnimatedList(
-                                        shrinkWrap: true,
-                                        key: controller.animatedListKey,
-                                        physics: const ClampingScrollPhysics(),
-                                        itemBuilder:
-                                            (context, index, animation) {
-                                          return SlideTransition(
-                                            position: Tween<Offset>(
-                                              begin: const Offset(.3, 0),
-                                              end: Offset.zero,
-                                            ).animate(animation),
-                                            child: RowDataModelWidget(
-                                              onTap: () =>
-                                                  controller.selectOrder(
-                                                index: index,
-                                              ),
-                                              color: controller
-                                                      .highlightedIndexes.value
-                                                      .contains(index)
-                                                  ? Colors.greenAccent
-                                                  : controller.selectedOrderIndex
-                                                              .value ==
-                                                          index
-                                                      ? Theme.of(context)
-                                                          .colorScheme
-                                                          .primaryContainer
-                                                      : index % 2 != 0
-                                                          ? Theme.of(context)
-                                                              .splashColor
-                                                              .withOpacity(.3)
-                                                          : null,
-                                              dataModelWidgets: controller
-                                                  .orderItems.value[index]
-                                                  .toRowDataWidget(false),
-                                              isDiveder: false,
-                                            ),
-                                          );
-                                        },
-                                        initialItemCount:
-                                            controller.orderItems.value.length,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                Transform.scale(
+                  scale: size.width > width ? size.width / width : 1,
+                  alignment: Alignment.topLeft,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () => {
+                      FocusScope.of(context).unfocus(),
+                      controller.selectOrder(),
+                    },
+                    child: SizedBox(
+                      height: ordersHeight,
+                      child: SingleChildScrollView(
+                        controller: controller.horizontalScrollController,
+                        scrollDirection: Axis.horizontal,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(
+                              height: 1,
+                              width: width,
+                              child: ColoredBox(
+                                color: Theme.of(context).disabledColor,
                               ),
                             ),
-                          ),
-                        ],
+                            RowDataModelWidget(
+                              color: Theme.of(context).splashColor,
+                              dataModelWidgets:
+                                  controller.headerDataModelWidgets,
+                            ),
+                            SizedBox(
+                              height: 1,
+                              width: width,
+                              child: ColoredBox(
+                                color: Theme.of(context).disabledColor,
+                              ),
+                            ),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                controller: controller.verticalScrollController,
+                                child: Column(
+                                  children: [
+                                    Obx(() {
+                                      return Column(
+                                        children: [
+                                          ...controller.oldOrderItems.value
+                                              .asMap()
+                                              .map(
+                                                (index, value) => MapEntry(
+                                                  index,
+                                                  RowDataModelWidget(
+                                                    dataModelWidgets: value
+                                                        .toRowDataWidget(true),
+                                                    isDiveder: false,
+                                                    color: index % 2 != 0
+                                                        ? Theme.of(context)
+                                                            .splashColor
+                                                            .withOpacity(.3)
+                                                        : null,
+                                                  ),
+                                                ),
+                                              )
+                                              .values,
+                                          if (controller
+                                              .oldOrderItems.value.isNotEmpty)
+                                            SizedBox(
+                                              height: 1,
+                                              width: width,
+                                              child: ColoredBox(
+                                                color: Theme.of(context)
+                                                    .disabledColor,
+                                              ),
+                                            ),
+                                        ],
+                                      );
+                                    }),
+                                    SizedBox(
+                                      width: width,
+                                      child: Obx(
+                                        () => AnimatedList(
+                                          shrinkWrap: true,
+                                          key: controller.animatedListKey,
+                                          physics:
+                                              const ClampingScrollPhysics(),
+                                          itemBuilder:
+                                              (context, index, animation) {
+                                            final item = controller
+                                                .orderItems.value[index];
+                                            final key =
+                                                GlobalObjectKey(item.hashCode);
+                                            return SlideTransition(
+                                              key: key,
+                                              position: Tween<Offset>(
+                                                begin: const Offset(.3, 0),
+                                                end: Offset.zero,
+                                              ).animate(animation),
+                                              child: RowDataModelWidget(
+                                                onTap: () =>
+                                                    controller.selectOrder(
+                                                  index: index,
+                                                ),
+                                                onLongPress: () => controller
+                                                    .onLongPressedOrder(index),
+                                                color: controller
+                                                        .highlightedIndexes
+                                                        .value
+                                                        .contains(index)
+                                                    ? Colors.greenAccent
+                                                    : controller.selectedOrderIndex
+                                                                .value ==
+                                                            index
+                                                        ? Theme.of(context)
+                                                            .colorScheme
+                                                            .primaryContainer
+                                                        : index % 2 != 0
+                                                            ? Theme.of(context)
+                                                                .splashColor
+                                                                .withOpacity(.3)
+                                                            : null,
+                                                dataModelWidgets: controller
+                                                    .orderItems.value[index]
+                                                    .toRowDataWidget(false),
+                                                isDiveder: false,
+                                              ),
+                                            );
+                                          },
+                                          initialItemCount: controller
+                                              .orderItems.value.length,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                ).paddingOnly(
+                  bottom: size.width > width
+                      ? ordersHeight * (size.width / width) - ordersHeight
+                      : 0,
                 ),
                 const Divider(height: 1, thickness: 1),
                 Padding(
@@ -459,7 +478,7 @@ class OrderView extends GetView<OrderController> {
                               itemBuilder: (context, index) {
                                 final item = controller.menus.value[index];
                                 return ItemButtonWidget(
-                                  key: GlobalObjectKey(item.id ?? ''),
+                                  key: GlobalObjectKey(item.hashCode),
                                   bgColor: item.bgColor,
                                   fgColor: item.fgColor,
                                   border: controller.selectedMenu.value == item
@@ -541,6 +560,13 @@ class OrderView extends GetView<OrderController> {
                                               onPressed: item.runOut == 0
                                                   ? () => controller
                                                       .selectSubMenu(item)
+                                                  : null,
+                                              onLongPressed: item.runOut == 0 &&
+                                                      !item.isOpen &&
+                                                      !item.isCombo
+                                                  ? () => controller
+                                                      .onLongPressedSubMenu(
+                                                          item)
                                                   : null,
                                               fontSize: 13,
                                               fontWeight: FontWeight.w500,

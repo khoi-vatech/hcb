@@ -450,6 +450,13 @@ extension OrderEntityX on OrderEntity {
       ];
 
   List<DataModel> toRowData(bool isOldOrder) => [
+        // Order time
+        DataModel(
+          width: 100,
+          name: orderTime.toOrderString,
+          textStyle: _style,
+          alignment: Alignment.centerLeft,
+        ),
         // Order seqNo
         DataModel(
           width: 70,
@@ -491,13 +498,6 @@ extension OrderEntityX on OrderEntity {
           textStyle: _style,
           alignment: Alignment.centerLeft,
         ),
-        // Order time
-        DataModel(
-          width: 150,
-          name: '',
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
         // Order instruction
         DataModel(
           width: 250,
@@ -508,7 +508,7 @@ extension OrderEntityX on OrderEntity {
         // Order name
         DataModel(
           width: 200,
-          name: '',
+          name: userOrder ?? '',
           textStyle: _style,
           alignment: Alignment.centerLeft,
         ),

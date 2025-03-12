@@ -31,6 +31,11 @@ class HeaderOrderTable {
 
   static List<DataModel> dataModels = [
     DataModel(
+      width: 100,
+      name: LanguageKey.orderTime.tr,
+      alignment: Alignment.center,
+    ),
+    DataModel(
       width: 70,
       name: LanguageKey.segNo.tr,
       alignment: Alignment.center,
@@ -49,11 +54,6 @@ class HeaderOrderTable {
     DataModel(
       width: 100,
       name: LanguageKey.price.tr,
-      alignment: Alignment.center,
-    ),
-    DataModel(
-      width: 150,
-      name: LanguageKey.orderTime.tr,
       alignment: Alignment.center,
     ),
     DataModel(

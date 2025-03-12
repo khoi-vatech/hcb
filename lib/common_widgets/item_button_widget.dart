@@ -4,6 +4,7 @@ class ItemButtonWidget extends StatelessWidget {
   const ItemButtonWidget({
     super.key,
     this.onPressed,
+    this.onLongPressed,
     this.bgColor,
     this.fgColor,
     this.border,
@@ -18,6 +19,7 @@ class ItemButtonWidget extends StatelessWidget {
   });
 
   final Function()? onPressed;
+  final Function()? onLongPressed;
   final Color? bgColor;
   final Color? fgColor;
   final BorderSide? border;
@@ -42,6 +44,7 @@ class ItemButtonWidget extends StatelessWidget {
         padding: padding,
       ),
       onPressed: onPressed,
+      onLongPress: onLongPressed,
       child: Text(
         text,
         textAlign: TextAlign.center,

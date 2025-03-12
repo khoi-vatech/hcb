@@ -92,24 +92,34 @@ class LoginView extends GetView<LoginController> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Gap(16),
-                    Obx(
-                      () =>
-                          (controller.config.value?.imgUrl?.isNotEmpty ?? false)
-                              ? CachedNetworkImage(
-                                  fit: BoxFit.fitWidth,
-                                  imageUrl: controller.config.value!.imgUrl!,
-                                  progressIndicatorBuilder:
-                                      (context, url, progress) => Center(
-                                    child: CircularProgressIndicator(
-                                      value: progress.progress,
-                                    ),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: size.height * 0.3,
+                      ),
+                      child: Obx(
+                        () => (controller.config.value?.imgUrl?.isNotEmpty ??
+                                false)
+                            ? CachedNetworkImage(
+                                fit: BoxFit.contain,
+                                imageUrl: controller.config.value!.imgUrl!,
+                                progressIndicatorBuilder:
+                                    (context, url, progress) => Center(
+                                  child: CircularProgressIndicator(
+                                    value: progress.progress,
                                   ),
-                                )
-                              : SvgPicture.asset(
-                                  AppAssests.logo,
-                                  fit: BoxFit.fitWidth,
-                                  width: size.width,
                                 ),
+                                errorWidget: (context, url, error) =>
+                                    const Icon(
+                                  Icons.image_not_supported_rounded,
+                                  size: 100,
+                                ),
+                              )
+                            : SvgPicture.asset(
+                                fit: BoxFit.contain,
+                                AppAssests.logo,
+                                width: size.width,
+                              ),
+                      ),
                     ),
                     const Gap(16),
                     TextField(

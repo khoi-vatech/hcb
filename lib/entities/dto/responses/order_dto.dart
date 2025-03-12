@@ -177,12 +177,14 @@ class OrderDto {
   @annotation.XmlElement(name: 'Instruction')
   final String? instruction;
 
+  @annotation.XmlElement(name: 'SalesRepName')
+  final String? userOrder;
+
   @annotation.XmlElement(name: 'Tax')
   final int? tax;
 
   @annotation.XmlElement(name: 'TaxAmt')
   final double? taxAmt;
-  
 
   OrderDto({
     this.posNo,
@@ -242,6 +244,7 @@ class OrderDto {
     this.hidden,
     this.comboClass,
     this.instruction,
+    this.userOrder,
     this.tax,
     this.taxAmt,
   });
@@ -293,12 +296,8 @@ class OrderDto {
         namespaces: namespaces,
       );
 
- 
-
-  
-
   @override
   String toString() {
-    return 'OrderDto(posNo: $posNo, orderNo: $orderNo, extNo: $extNo, splited: $splited, seatNo: $seatNo, seqNo: $seqNo, modifier: $modifier, recNo: $recNo, trxVoidType: $trxVoidType, billNo: $billNo, posBizDate: $posBizDate, status: $status, salesRepId: $salesRepId, itemType: $itemType, itemCode: $itemCode, qty: $qty, weight: $weight, orgPrice: $orgPrice, discountAmt: $discountAmt, totAmt: $totAmt, timeConfirmed: $timeConfirmed, orderRef: $orderRef, recptDesc: $recptDesc, salesCode: $salesCode, subCatg: $subCatg, brand: $brand, unitCost: $unitCost, weightItem: $weightItem, empDiscount: $empDiscount, discountable: $discountable, preparation: $preparation, concessCode: $concessCode, printer: $printer, size: $size, description: $description, promoClass: $promoClass, promoCode: $promoCode, promoQty: $promoQty, promoAmt: $promoAmt, catgCode: $catgCode, promoPrice: $promoPrice, minTrxAmt: $minTrxAmt, minQty: $minQty, maxQty: $maxQty, pkgPrice: $pkgPrice, pkgQty: $pkgQty, pkgItems: $pkgItems, blanket: $blanket, blanketFld: $blanketFld, taxInd: $taxInd, authId: $authId, reason: $reason, barcode: $barcode, masterCode: $masterCode, hidden: $hidden, comboClass: $comboClass, instruction: $instruction, tax: $tax, taxAmt: $taxAmt)';
+    return 'OrderDto(posNo: $posNo, orderNo: $orderNo, extNo: $extNo, splited: $splited, seatNo: $seatNo, seqNo: $seqNo, modifier: $modifier, recNo: $recNo, trxVoidType: $trxVoidType, billNo: $billNo, posBizDate: $posBizDate, status: $status, salesRepId: $salesRepId, itemType: $itemType, itemCode: $itemCode, qty: $qty, weight: $weight, orgPrice: $orgPrice, discountAmt: $discountAmt, totAmt: $totAmt, timeConfirmed: $timeConfirmed, orderRef: $orderRef, recptDesc: $recptDesc, salesCode: $salesCode, subCatg: $subCatg, brand: $brand, unitCost: $unitCost, weightItem: $weightItem, empDiscount: $empDiscount, discountable: $discountable, preparation: $preparation, concessCode: $concessCode, printer: $printer, size: $size, description: $description, promoClass: $promoClass, promoCode: $promoCode, promoQty: $promoQty, promoAmt: $promoAmt, catgCode: $catgCode, promoPrice: $promoPrice, minTrxAmt: $minTrxAmt, minQty: $minQty, maxQty: $maxQty, pkgPrice: $pkgPrice, pkgQty: $pkgQty, pkgItems: $pkgItems, blanket: $blanket, blanketFld: $blanketFld, taxInd: $taxInd, authId: $authId, reason: $reason, barcode: $barcode, masterCode: $masterCode, hidden: $hidden, comboClass: $comboClass, instruction: $instruction, userOrder: $userOrder, tax: $tax, taxAmt: $taxAmt)';
   }
 }

@@ -33,6 +33,7 @@ import '../../utils/app_helpers.dart';
 import '../../utils/app_state.dart';
 import 'dialogs/edit_modifiers_dialog.dart';
 import 'dialogs/person_input_dialog.dart';
+import 'dialogs/quantity_input_dialog.dart';
 import 'dialogs/total_price_dialog.dart';
 
 class OrderController extends GetxController with WidgetsBindingObserver {
@@ -270,12 +271,27 @@ class OrderController extends GetxController with WidgetsBindingObserver {
   }
 
   Future<void> scrollToIndex({required int index}) async {
-    double offset = calculateOffsetOfIndex(index: index);
-    await verticalScrollController?.animateTo(
-      offset,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOutBack,
-    );
+    // double offset = calculateOffsetOfIndex(index: index);
+    // await verticalScrollController?.animateTo(
+    //   offset,
+    //   duration: const Duration(milliseconds: 300),
+    //   curve: Curves.easeOutBack,
+    // );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (GlobalObjectKey(orderItems.value[index].hashCode).currentContext !=
+          null) {
+        final context =
+            GlobalObjectKey(orderItems.value[index].hashCode).currentContext!;
+        if (context.mounted) {
+          Scrollable.ensureVisible(
+            context,
+            alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOutBack,
+          );
+        }
+      }
+    });
   }
 
   void highlightIndex(int index) {
@@ -339,15 +355,15 @@ class OrderController extends GetxController with WidgetsBindingObserver {
   }
 
   Future<void> increaseOrderQuantity(
-      {bool isHighlightAndScroll = true, int? i}) async {
+      {bool isHighlightAndScroll = true, int? i, int? quantity}) async {
     if (selectedOrderIndex.value == -1 && i == null) return;
     final index = i ?? selectedOrderIndex.value;
     if (isHighlightAndScroll) await scrollToIndex(index: index);
     if (isHighlightAndScroll) highlightIndex(index);
     orderItems.value[index] = orderItems.value[index].copyWith(
       quantity: orderItems.value[index].quantity == null
-          ? 1
-          : orderItems.value[index].quantity! + 1,
+          ? quantity ?? 1
+          : orderItems.value[index].quantity! + (quantity ?? 1),
     );
     orderItems.refresh();
   }
@@ -356,8 +372,14 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     if (selectedOrderIndex.value == -1) return;
     final index = selectedOrderIndex.value;
     if (orderItems.value[index].quantity == 1) {
+      if (orderItems.value.isEmpty) {
+        selectedOrderIndex.value = -1;
+      }
+      if (orderItems.value.length <= selectedOrderIndex.value) {
+        selectedOrderIndex.value = orderItems.value.length - 1;
+      }
       orderItems.value.removeAt(index);
-      selectedOrderIndex.value = -1;
+      remapOrdersSeqNo();
       orderItems.refresh();
       animatedListKey?.currentState
           ?.removeItem(index, (context, animation) => const SizedBox());
@@ -526,9 +548,10 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     if (indexes.isNotEmpty) {
       for (int index in indexes) {
         final subItemInOrder = orderItems.value[index].subMenuEntity;
-        if (!(subItemInOrder?.isCombo ?? false) ||
-            !(subItemInOrder?.isOpen ?? false)) {
-          increaseOrderQuantity(i: index);
+        final isCombo = (subItemInOrder?.isCombo ?? false);
+        final isOpen = (subItemInOrder?.isOpen ?? false);
+        if (!isCombo && !isOpen) {
+          increaseOrderQuantity(i: index, quantity: quantity);
           return;
         }
       }
@@ -737,14 +760,50 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         subMenus.value = r ?? [];
         subMenus.refresh();
         Scrollable.ensureVisible(
-          GlobalObjectKey(selectedMenu.value!.id!).currentContext!,
-          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          GlobalObjectKey(selectedMenu.value!.hashCode).currentContext!,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
         );
       },
     );
   }
 
-  Future<void> selectSubMenu(SubMenuEntity subMenuItem) async {
+  Future<void> onLongPressedSubMenu(SubMenuEntity item) async {
+    int? quantity = 1;
+    quantity = await Get.dialog(
+      PopScope(
+        canPop: false,
+        child: QuantityInputDialog(
+          quantity: quantity,
+          subMenuEntity: item,
+        ),
+      ),
+      barrierDismissible: false,
+    );
+    if (quantity == null) return;
+    await selectSubMenu(item, quantity: quantity);
+  }
+
+  Future<void> onLongPressedOrder(int index) async {
+    int? quantity = orderItems.value[index].quantity;
+    quantity = await Get.dialog(
+      PopScope(
+        canPop: false,
+        child: QuantityInputDialog(
+          quantity: quantity ?? 1,
+          subMenuEntity:
+              orderItems.value[index].subMenuEntity ?? SubMenuEntity(),
+        ),
+      ),
+      barrierDismissible: false,
+    );
+    if (quantity == null) return;
+    orderItems.value[index] =
+        orderItems.value[index].copyWith(quantity: quantity);
+    orderItems.refresh();
+  }
+
+  Future<void> selectSubMenu(SubMenuEntity subMenuItem,
+      {int quantity = 1}) async {
     SubMenuEntity newItem =
         (await getSubMenuDetail(subMenuItem)) ?? subMenuItem;
     List<ComboEntity>? combos = await getCombos(newItem);
@@ -769,7 +828,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     addOrder(
       newItem: newItem,
       indexes: findOrderIndex(newItem),
-      quantity: quantityPrice?.quantity ?? 1,
+      quantity: quantityPrice?.quantity ?? quantity,
     );
   }
 
