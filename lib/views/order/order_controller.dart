@@ -1018,6 +1018,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         noOfPerson: persons.value.toString(),
         salesCode: selectedTable.value?.salesCode ?? '',
         cashierId: appState.currentUser?.id ?? '',
+        cashierName: appState.currentUser?.name ?? '',
       ),
     );
     EasyLoading.dismiss();

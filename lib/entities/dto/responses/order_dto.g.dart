@@ -407,6 +407,13 @@ void _$OrderDtoBuildXmlChildren(OrderDto instance, XmlBuilder builder,
       builder.text(instructionSerialized);
     }
   });
+  final userOrder = instance.userOrder;
+  final userOrderSerialized = userOrder;
+  builder.element('SalesRepName', nest: () {
+    if (userOrderSerialized != null) {
+      builder.text(userOrderSerialized);
+    }
+  });
   final tax = instance.tax;
   final taxSerialized = tax?.toString();
   builder.element('Tax', nest: () {
@@ -488,6 +495,7 @@ OrderDto _$OrderDtoFromXmlElement(XmlElement element) {
   final hidden = element.getElement('Hidden')?.getText();
   final comboClass = element.getElement('ComboClass')?.getText();
   final instruction = element.getElement('Instruction')?.getText();
+  final userOrder = element.getElement('SalesRepName')?.getText();
   final tax = element.getElement('Tax')?.getText();
   final taxAmt = element.getElement('TaxAmt')?.getText();
   return OrderDto(
@@ -549,6 +557,7 @@ OrderDto _$OrderDtoFromXmlElement(XmlElement element) {
       hidden: hidden,
       comboClass: comboClass,
       instruction: instruction,
+      userOrder: userOrder,
       tax: tax != null ? int.parse(tax) : null,
       taxAmt: taxAmt != null ? double.parse(taxAmt) : null);
 }
@@ -851,6 +860,11 @@ List<XmlNode> _$OrderDtoToXmlChildren(OrderDto instance,
   final instructionConstructed = XmlElement(XmlName('Instruction'), [],
       instructionSerialized != null ? [XmlText(instructionSerialized)] : []);
   children.add(instructionConstructed);
+  final userOrder = instance.userOrder;
+  final userOrderSerialized = userOrder;
+  final userOrderConstructed = XmlElement(XmlName('SalesRepName'), [],
+      userOrderSerialized != null ? [XmlText(userOrderSerialized)] : []);
+  children.add(userOrderConstructed);
   final tax = instance.tax;
   final taxSerialized = tax?.toString();
   final taxConstructed = XmlElement(XmlName('Tax'), [],

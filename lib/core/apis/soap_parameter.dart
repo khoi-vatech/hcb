@@ -15,6 +15,7 @@ class SoapParameter {
   static const String extNo = 'extNo';
   static const String tableStatus = 'tableStatus';
   static const String cashierID = 'cashierID';
+  static const String cashierName = 'cashierName';
   static const String dataTableString = 'dataTableString';
   static const String sendNewOrder = 'SendNewOrder';
   static const String reSendOrder = 'ReSendOrder';
