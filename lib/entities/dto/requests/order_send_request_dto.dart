@@ -13,6 +13,7 @@ class OrderSendRequestDto {
   final String noOfPerson;
   final String salesCode;
   final String cashierId;
+  final String cashierName;
 
   OrderSendRequestDto({
     required this.dataTableString,
@@ -29,10 +30,11 @@ class OrderSendRequestDto {
     required this.noOfPerson,
     required this.salesCode,
     required this.cashierId,
+    required this.cashierName,
   });
 
   @override
   String toString() {
-    return 'OrderSendRequestDto(dataTableString: $dataTableString, sendNewOrder: $sendNewOrder, reSendOrder: $reSendOrder, typeLoad: $typeLoad, posNo: $posNo, orderNo: $orderNo, extNo: $extNo, splited: $splited, currTable: $currTable, posBizDate: $posBizDate, currTableGroup: $currTableGroup, noOfPerson: $noOfPerson, salesCode: $salesCode, cashierId: $cashierId)';
+    return 'OrderSendRequestDto(dataTableString: $dataTableString, sendNewOrder: $sendNewOrder, reSendOrder: $reSendOrder, typeLoad: $typeLoad, posNo: $posNo, orderNo: $orderNo, extNo: $extNo, splited: $splited, currTable: $currTable, posBizDate: $posBizDate, currTableGroup: $currTableGroup, noOfPerson: $noOfPerson, salesCode: $salesCode, cashierId: $cashierId, cashierName: $cashierName)';
   }
 }

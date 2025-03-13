@@ -135,6 +135,7 @@ class OrderRepoImpl implements OrderRepo {
         SoapParameter.noOfPerson: orderSendRequestDto.noOfPerson,
         SoapParameter.salesCode: orderSendRequestDto.salesCode,
         SoapParameter.cashierID: orderSendRequestDto.cashierId,
+        SoapParameter.cashierName: orderSendRequestDto.cashierName,
       };
       final body = await XmlBuilderRequest.buildXMLRequestBody(
         SoapAction.sendOrders,
