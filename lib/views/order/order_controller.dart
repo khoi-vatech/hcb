@@ -372,13 +372,13 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     if (selectedOrderIndex.value == -1) return;
     final index = selectedOrderIndex.value;
     if (orderItems.value[index].quantity == 1) {
+      orderItems.value.removeAt(index);
       if (orderItems.value.isEmpty) {
         selectedOrderIndex.value = -1;
       }
       if (orderItems.value.length <= selectedOrderIndex.value) {
         selectedOrderIndex.value = orderItems.value.length - 1;
       }
-      orderItems.value.removeAt(index);
       remapOrdersSeqNo();
       orderItems.refresh();
       animatedListKey?.currentState
