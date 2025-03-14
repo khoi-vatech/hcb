@@ -271,7 +271,8 @@ class OrderView extends GetView<OrderController> {
                             Obx(
                               () => ActionButtonWidget(
                                 disabled:
-                                    controller.selectedOrderIndex.value == -1
+                                    controller.selectedOrderIndex.value == -1 ||
+                                            controller.orderItems.value.isEmpty
                                         ? List.filled(3, true, growable: false)
                                         : controller
                                                     .orderItems
