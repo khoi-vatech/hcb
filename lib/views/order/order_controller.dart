@@ -556,6 +556,9 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         }
       }
     }
+    if (newItem.isCombo) {
+      newItem.combos?.forEach((combo) {});
+    }
     final res = remapOrderSeqNo(
       OrderEntity(subMenuEntity: newItem, quantity: quantity),
       maxSeqNo.value,
@@ -573,6 +576,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
   Future<SubMenuEntity?> editModifiers({
     required List<ComboEntity> combos,
     required SubMenuEntity newItem,
+    int quantity = 1,
   }) async {
     if (combos.isEmpty) return newItem;
     bool hasModifiers = false;
@@ -583,13 +587,19 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         break;
       }
     }
-    newItem = newItem.copyWith(combos: combos);
+    newItem = newItem.copyWith(
+      combos: combos
+          .map((combo) =>
+              combo.copyWith(quantity: (combo.quantity ?? 0) * quantity))
+          .toList(),
+    );
     if (hasModifiers) {
       final result = await Get.dialog(
         barrierDismissible: false,
         EditModifiersDialog(
           orderName: newItem.name ?? '',
           combos: newItem.combos!,
+          quantity: quantity,
           onEditModifiers: (List<ComboEntity> newCombos) {
             newItem = newItem.copyWith(combos: newCombos);
           },
@@ -797,8 +807,29 @@ class OrderController extends GetxController with WidgetsBindingObserver {
       barrierDismissible: false,
     );
     if (quantity == null) return;
-    orderItems.value[index] =
-        orderItems.value[index].copyWith(quantity: quantity);
+    SubMenuEntity newSubMenu =
+        orderItems.value[index].subMenuEntity ?? SubMenuEntity();
+    if (newSubMenu.isCombo) {
+      final newCombos = newSubMenu.combos?.map((combo) {
+        if (combo.modifiers?.isEmpty ?? true) {
+          return combo.copyWith(
+              quantity: ((combo.quantity ?? 0) == 0 ? 0 : 1) * quantity!);
+        }
+        final modifiers = combo.modifiers?.map((modifier) {
+          return modifier.copyWith(
+            quantity: (((modifier.quantity ?? 0) == 0 ? 0 : 1) * quantity!)
+                .toDouble(),
+          );
+        }).toList();
+        return combo.copyWith(modifiers: modifiers);
+      }).toList();
+      newSubMenu = newSubMenu.copyWith(combos: newCombos);
+    }
+
+    orderItems.value[index] = orderItems.value[index].copyWith(
+      quantity: quantity,
+      subMenuEntity: newSubMenu,
+    );
     orderItems.refresh();
   }
 
@@ -809,7 +840,8 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     List<ComboEntity>? combos = await getCombos(newItem);
     final item = (combos?.isEmpty ?? true)
         ? null
-        : await editModifiers(combos: combos!, newItem: newItem);
+        : await editModifiers(
+            combos: combos!, newItem: newItem, quantity: quantity);
     if (item == null && (combos?.isNotEmpty ?? false)) return;
     if (item != null) {
       newItem = item;

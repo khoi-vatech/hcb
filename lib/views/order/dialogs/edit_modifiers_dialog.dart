@@ -12,9 +12,11 @@ class EditModifiersDialog extends StatefulWidget {
     required this.orderName,
     required this.combos,
     required this.onEditModifiers,
+   this. quantity = 1,
   });
   final String orderName;
   final List<ComboEntity> combos;
+  final int quantity;
   final Function(List<ComboEntity> combos) onEditModifiers;
 
   @override
@@ -87,7 +89,7 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                 (index, modifier) => MapEntry(
                   index,
                   modifier.copyWith(
-                    quantity: modifiersQuantity[combo]![index].toDouble(),
+                    quantity: modifiersQuantity[combo]![index].toDouble() * widget.quantity,
                   ),
                 ),
               )
