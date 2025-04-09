@@ -44,6 +44,7 @@ class OrderDtoToEntity {
         descName: dto.recptDesc,
         quantity: dto.qty,
         hidden: dto.hidden.fromYN,
+        remark: dto.instruction,
         seqNo: dto.seqNo,
       );
     }).toList();

@@ -433,6 +433,45 @@ extension OrderEntityX on OrderEntity {
     return '$subMenuSeqNo\n${comboListSeqNoString.join('\n')}';
   }
 
+  String get getOrderWithCombosAndModifiersRemark {
+    if (subMenuEntity?.combos?.isEmpty ?? true) {
+      return subMenuEntity?.remark ?? '';
+    }
+    final subMenuRemark = subMenuEntity?.remark ?? '';
+    List<String> comboListRemarkString = [];
+    subMenuEntity?.combos?.forEach((combo) {
+      // If combo has no modifiers
+      if ((combo.modifiers?.isEmpty ?? true) &&
+          (combo.modifierId?.isEmpty ?? true)) {
+        final name = (combo.remark?.isEmpty ?? true)
+            ? ''
+            : '${isLocal ? '*' : ''}${combo.descName}: ';
+        if (combo.remark?.isNotEmpty ?? false) {
+          comboListRemarkString.add('$name${combo.remark}');
+        }
+      }
+      // If combo has modifiers empty
+      else if (combo.isModifiersEmpty) {
+      }
+      // If combo has modifiers
+      else {
+        List<String> modifiersSeqNoString = [];
+        combo.modifiers?.forEach((modifier) {
+          if (modifier.quantity != 0 && modifier.quantity != null) {
+            final name = (modifier.remark?.isEmpty ?? true)
+                ? ''
+                : '${isLocal ? '*' : ''}${modifier.descName}: ';
+            if (modifier.remark?.isNotEmpty ?? false) {
+              modifiersSeqNoString.add('$name${modifier.remark}');
+            }
+          }
+        });
+        comboListRemarkString.add(modifiersSeqNoString.join('\n'));
+      }
+    });
+    return '$subMenuRemark${subMenuRemark.isEmpty ? '' : '\n'}${comboListRemarkString.join('\n')}';
+  }
+
   TextStyle get _style => TextStyle(
         fontFamily: 'Roboto',
         textBaseline: TextBaseline.alphabetic,
@@ -501,7 +540,7 @@ extension OrderEntityX on OrderEntity {
         // Order instruction
         DataModel(
           width: 250,
-          name: subMenuEntity?.remark ?? '',
+          name: getOrderWithCombosAndModifiersRemark,
           textStyle: _style,
           alignment: Alignment.centerLeft,
         ),
@@ -652,7 +691,7 @@ extension OrderEntityX on OrderEntity {
           masterCode: subMenuEntity?.id ?? '',
           comboClass: '',
           hidden: (combo.hidden ?? false) ? 'Y' : 'N',
-          instruction: '',
+          instruction: combo.remark ?? '',
           seqNo: (combo.seqNo ?? 0).toString(),
           promoCode: '',
           promoClass: '0',
@@ -690,7 +729,7 @@ extension OrderEntityX on OrderEntity {
               masterCode: subMenuEntity?.id ?? '',
               comboClass: modifier.modifierCode ?? '',
               hidden: (combo.hidden ?? false) ? 'Y' : 'N',
-              instruction: '',
+              instruction: modifier.remark ?? '',
               seqNo: (modifier.seqNo ?? 0).toString(),
               promoCode: '',
               promoClass: '0',

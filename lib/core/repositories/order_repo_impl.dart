@@ -156,6 +156,7 @@ class OrderRepoImpl implements OrderRepo {
               const Duration(seconds: 30),
             ),
           );
+      logger.f(response.body);
       if (response.statusCode == 200) {
         XmlDocument document = XmlDocument.parse(response.body);
         logger.f(document.toXmlString(pretty: true, indent: '  '));

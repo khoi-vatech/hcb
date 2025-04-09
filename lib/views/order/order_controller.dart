@@ -779,36 +779,41 @@ class OrderController extends GetxController with WidgetsBindingObserver {
 
   Future<void> onLongPressedSubMenu(SubMenuEntity item) async {
     int? quantity = 1;
-    quantity = await Get.dialog(
+    ({int quantity, SubMenuEntity subMenu})? result = await Get.dialog(
       PopScope(
         canPop: false,
         child: QuantityInputDialog(
           quantity: quantity,
           subMenuEntity: item,
+          remarks: (_) async => [],
         ),
       ),
       barrierDismissible: false,
     );
+    quantity = result?.quantity;
     if (quantity == null) return;
     await selectSubMenu(item, quantity: quantity);
   }
 
   Future<void> onLongPressedOrder(int index) async {
     int? quantity = orderItems.value[index].quantity;
-    quantity = await Get.dialog(
+    ({int quantity, SubMenuEntity subMenu})? result = await Get.dialog(
       PopScope(
         canPop: false,
         child: QuantityInputDialog(
           quantity: quantity ?? 1,
           subMenuEntity:
               orderItems.value[index].subMenuEntity ?? SubMenuEntity(),
+          remarks: (id) async {
+            return await getRemarksForModifier(id);
+          },
         ),
       ),
       barrierDismissible: false,
     );
+    quantity = result?.quantity;
     if (quantity == null) return;
-    SubMenuEntity newSubMenu =
-        orderItems.value[index].subMenuEntity ?? SubMenuEntity();
+    SubMenuEntity newSubMenu = result?.subMenu ?? SubMenuEntity();
     if (newSubMenu.isCombo) {
       final newCombos = newSubMenu.combos?.map((combo) {
         if (combo.modifiers?.isEmpty ?? true) {
@@ -1092,7 +1097,9 @@ class OrderController extends GetxController with WidgetsBindingObserver {
 
   Future<void> getRemarks() async {
     if (orderItems.value[selectedOrderIndex.value].subMenuEntity?.id?.isEmpty ??
-        true) return;
+        true) {
+      return;
+    }
     final response = await remarkRepo.getRemarks(
       subMenuId:
           orderItems.value[selectedOrderIndex.value].subMenuEntity?.id ?? '',
@@ -1100,6 +1107,17 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     response.fold((l) {}, (r) {
       remarks.value = r ?? [];
       remarks.refresh();
+    });
+  }
+
+  Future<List<RemarkEntity>?> getRemarksForModifier(String id) async {
+    final response = await remarkRepo.getRemarks(
+      subMenuId: id,
+    );
+    return response.fold((l) {
+      return null;
+    }, (r) {
+      return r ?? [];
     });
   }
 

@@ -7,6 +7,7 @@ class ModifierItemEntity extends Equatable {
   final String? name;
   final String? descName;
   final double? price;
+  final String? remark;
   final int? seqNo;
 
   const ModifierItemEntity({
@@ -16,6 +17,7 @@ class ModifierItemEntity extends Equatable {
     this.name,
     this.descName,
     this.price,
+    this.remark,
     this.seqNo,
   });
 
@@ -26,6 +28,7 @@ class ModifierItemEntity extends Equatable {
     String? name,
     String? descName,
     double? price,
+    String? remark,
     int? seqNo,
   }) {
     return ModifierItemEntity(
@@ -35,11 +38,12 @@ class ModifierItemEntity extends Equatable {
       name: name ?? this.name,
       descName: descName ?? this.descName,
       price: price ?? this.price,
+      remark: remark ?? this.remark,
       seqNo: seqNo ?? this.seqNo,
     );
   }
 
   @override
   List<Object?> get props =>
-      [id, quantity, modifierCode, name, descName, price];
+      [id, quantity, modifierCode, name, descName, price, remark];
 }

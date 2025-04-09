@@ -65,6 +65,10 @@ class HomeController extends GetxController {
   Future<void> selectTable(int index) async {
     await getTables();
     TableEntity table = tables.value[index];
+    if (getColorByStatus(table.status ?? '') ==
+        Colors.black54.withOpacity(.5)) {
+      return;
+    }
     String? tableExtension;
     final hasExtensionOverOne =
         table.extensions != null && table.extensions!.length > 1;
@@ -137,7 +141,7 @@ class HomeController extends GetxController {
       'O': Colors.redAccent,
       'B': Colors.amber,
     };
-    return statusColorMap[status]!.withOpacity(.5);
+    return (statusColorMap[status] ?? Colors.black54).withOpacity(.5);
   }
 
   @override
