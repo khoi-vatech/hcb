@@ -587,12 +587,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         break;
       }
     }
-    newItem = newItem.copyWith(
-      combos: combos
-          .map((combo) =>
-              combo.copyWith(quantity: (combo.quantity ?? 0) * quantity))
-          .toList(),
-    );
+    newItem = newItem.copyWith(combos: combos);
     if (hasModifiers) {
       final result = await Get.dialog(
         barrierDismissible: false,
@@ -601,7 +596,12 @@ class OrderController extends GetxController with WidgetsBindingObserver {
           combos: newItem.combos!,
           quantity: quantity,
           onEditModifiers: (List<ComboEntity> newCombos) {
-            newItem = newItem.copyWith(combos: newCombos);
+            newItem = newItem.copyWith(
+              combos: newCombos
+                  .map((combo) => combo.copyWith(
+                      quantity: (combo.quantity ?? 0) * quantity))
+                  .toList(),
+            );
           },
         ),
       );

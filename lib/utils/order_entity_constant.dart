@@ -48,6 +48,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        if (combo.id != null) comboListIdString.add(combo.id!);
       }
       // If combo has modifiers
       else {
@@ -79,6 +80,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        if (combo.descName != null) comboListNameString.add(combo.descName!);
       }
       // If combo has modifiers
       else {
@@ -113,6 +115,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListNameString.add(combo.quantity!.round().toString());
       }
       // If combo has modifiers
       else {
@@ -142,6 +145,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListPriceString.add('0');
       }
       // If combo has modifiers
       else {
@@ -173,6 +177,9 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListTotalPriceString.add(
+          ((combo.quantity ?? 1) * 0).ceil().toCurrency,
+        );
       }
       // If combo has modifiers
       else {
@@ -206,6 +213,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListTypeString.add('M');
       }
       // If combo has modifiers
       else {
@@ -351,6 +359,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListTaxString.add('${(subMenuEntity?.tax ?? 0).ceil()}');
       }
       // If combo has modifiers
       else {
@@ -383,6 +392,10 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListTaxAmountString.add(
+            ((subMenuEntity?.tax ?? 0) * ((combo.quantity ?? 1) * 0) / 100)
+                .ceil()
+                .toCurrency);
       }
       // If combo has modifiers
       else {
@@ -418,6 +431,7 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        comboListSeqNoString.add((combo.seqNo ?? 0).toString());
       }
       // If combo has modifiers
       else {
@@ -452,6 +466,12 @@ extension OrderEntityX on OrderEntity {
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
+        final name = (combo.remark?.isEmpty ?? true)
+            ? ''
+            : '${isLocal ? '*' : ''}${combo.descName}: ';
+        if (combo.remark?.isNotEmpty ?? false) {
+          comboListRemarkString.add('$name${combo.remark}');
+        }
       }
       // If combo has modifiers
       else {
