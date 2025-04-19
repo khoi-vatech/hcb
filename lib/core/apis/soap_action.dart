@@ -19,4 +19,6 @@ class SoapAction {
   static const getRemarks  = 'GetRemarkByItem';
   static const moveTable  = 'MoveTable';
   static const searchSubMenu  = 'SearchItemByName';
+  static const getLoggedUser  = 'GetPosRegUser';
+  static const setLoggedUser  = 'SetPosRegUser';
 }

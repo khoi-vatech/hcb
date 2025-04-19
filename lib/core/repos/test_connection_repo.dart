@@ -8,4 +8,10 @@ abstract class TestConnectionRepo {
     String? newPath,
   });
   Future<Either<DataError, bool>> checkValidDate();
+  Future<Either<DataError, List<String>?>> getLoggedUser({
+    required String username,
+  });
+  Future<Either<DataError, bool?>> setLoggedUser({
+    String username = '',
+  });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:order/core/log.dart';
 import '../../core/apis/api_host.dart';
 import '../../core/local_storage/local_storage_services.dart';
 import '../../core/repos/auth_repo.dart';
@@ -102,6 +103,7 @@ class LoginController extends GetxController {
     if (!res) {
       return;
     }
+    if (!(await getLoggedUser())) return;
     EasyLoading.show();
     final response = await authRepo.login(
       username: cashierId.value,
@@ -112,7 +114,7 @@ class LoginController extends GetxController {
         (l) => AppHelpers.showErrorSnackBar(
               title: LanguageKey.error.tr,
               message: LanguageKey.messageLoginFail.tr,
-            ), (r) {
+            ), (r) async {
       if (r == null) {
         AppHelpers.showErrorSnackBar(
           title: LanguageKey.error.tr,
@@ -120,6 +122,7 @@ class LoginController extends GetxController {
         );
         return;
       }
+      if (!(await setLoggedUser())) return;
       appState.currentUser = r;
       Get.offNamed(RoutesName.home);
     });
@@ -145,6 +148,46 @@ class LoginController extends GetxController {
           );
         }
         return r;
+      },
+    );
+  }
+
+  Future<bool> getLoggedUser() async {
+    EasyLoading.show();
+    final response = await testConnectionRepo.getLoggedUser(
+      username: cashierId.value,
+    );
+    EasyLoading.dismiss();
+    return response.fold(
+      (l) {
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: l.message,
+        );
+        return false;
+      },
+      (r) {
+        return true;
+      },
+    );
+  }
+
+  Future<bool> setLoggedUser() async {
+    EasyLoading.show();
+    final response = await testConnectionRepo.setLoggedUser(
+      username: cashierId.value,
+    );
+    EasyLoading.dismiss();
+    return response.fold(
+      (l) {
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: l.message.toString(),
+        );
+        return false;
+      },
+      (r) {
+        return r ?? false;
       },
     );
   }

@@ -116,7 +116,7 @@ class OrderRepoImpl implements OrderRepo {
   }
 
   @override
-  Future<Either<DataError, bool>> sendOrder({
+  Future<Either<DataError, List<String>?>> sendOrder({
     required OrderSendRequestDto orderSendRequestDto,
   }) async {
     try {
@@ -160,8 +160,17 @@ class OrderRepoImpl implements OrderRepo {
       if (response.statusCode == 200) {
         XmlDocument document = XmlDocument.parse(response.body);
         logger.f(document.toXmlString(pretty: true, indent: '  '));
-
-        return right(true);
+        List<String> data = [];
+        document.findAllElements('string').forEach((element) {
+          data.add(element.innerText);
+        });
+        if (data.length < 2 || data.first != '0') {
+          if (data.length > 1) {
+            return left(DataError(data[1], int.tryParse(data.first) ?? 500));
+          }
+          return left(DataError(false, 500));
+        }
+        return right(data);
       }
     } catch (e) {
       return left(DataError(false, 500));

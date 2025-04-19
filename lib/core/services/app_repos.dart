@@ -22,21 +22,22 @@ import '../repositories/test_connection_repo_impl.dart';
 class AppRepos {
   static Future<void> init() async {
     log('Starting AppRepos...', name: 'AppRepos');
+        Get.lazyPut<LocalStorageRepo>(
+      () => LocalStorageRepoImpl(
+        localStorage: Get.find<LocalStorageServices>(),
+      ),
+      fenix: true,
+    );
     Get.lazyPut<TestConnectionRepo>(
       () => TestConnectionRepoImpl(
         api: Get.find<ApiHost>(),
+        localStorageRepo: Get.find<LocalStorageRepo>(),
       ),
       fenix: true,
     );
     Get.lazyPut<AuthRepo>(
       () => AuthRepoImpl(
         api: Get.find<ApiHost>(),
-      ),
-      fenix: true,
-    );
-    Get.lazyPut<LocalStorageRepo>(
-      () => LocalStorageRepoImpl(
-        localStorage: Get.find<LocalStorageServices>(),
       ),
       fenix: true,
     );

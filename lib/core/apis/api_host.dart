@@ -27,5 +27,6 @@ class ApiHost {
   String get getRemarks => 'op=GetRemarkByItem';
   String get searchSubMenu => 'op=op=SearchItemByName';
   String get moveTable => 'op=MoveTable';
-
+  String get getLoggedUser => 'op=GetPosRegUser';
+  String get setLoggedUser => 'op=SetPosRegUser';
 }

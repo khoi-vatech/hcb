@@ -46,7 +46,7 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
           if (widget.combos[index].quantity == 0) return true;
           return false;
         }
-        return true;
+        return false;
       },
     );
     for (ComboEntity combo in widget.combos) {
@@ -72,9 +72,10 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
       if (combo.canEditQuantity == true) {
         modifierQuantityValidation[widget.combos.indexOf(combo)] =
             totalQuantity.reduce((a, b) => a + b) == combo.quantity!;
+      } else {
+        modifierQuantityValidation[widget.combos.indexOf(combo)] =
+            totalQuantity.reduce((a, b) => a + b) == combo.quantity!;
       }
-      modifierQuantityValidation[widget.combos.indexOf(combo)] =
-          totalQuantity.reduce((a, b) => a + b) <= combo.quantity!;
     });
   }
 
@@ -89,8 +90,7 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                 (index, modifier) => MapEntry(
                   index,
                   modifier.copyWith(
-                    quantity: modifiersQuantity[combo]![index].toDouble() *
-                        widget.quantity,
+                    quantity: modifiersQuantity[combo]![index].toDouble(),
                   ),
                 ),
               )
@@ -167,7 +167,8 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                                   ),
                                 ],
                               ),
-                            if (!modifierQuantityValidation[index]) ...[
+                            if (!modifierQuantityValidation[index] &&
+                                totalQuantity[index] != 0) ...[
                               Text(
                                 combo.canEditQuantity == true
                                     ? LanguageKey.equalTotalQuantity.trParams({

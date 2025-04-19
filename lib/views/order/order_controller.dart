@@ -587,7 +587,12 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         break;
       }
     }
-    newItem = newItem.copyWith(combos: combos);
+    newItem = newItem.copyWith(
+      combos: combos
+          .map((combo) =>
+              combo.copyWith(quantity: (combo.quantity ?? 0) * quantity))
+          .toList(),
+    );
     if (hasModifiers) {
       final result = await Get.dialog(
         barrierDismissible: false,
@@ -596,12 +601,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
           combos: newItem.combos!,
           quantity: quantity,
           onEditModifiers: (List<ComboEntity> newCombos) {
-            newItem = newItem.copyWith(
-              combos: newCombos
-                  .map((combo) => combo.copyWith(
-                      quantity: (combo.quantity ?? 0) * quantity))
-                  .toList(),
-            );
+            newItem = newItem.copyWith(combos: newCombos);
           },
         ),
       );
@@ -712,17 +712,19 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     subMenuEntity?.combos?.forEach((combo) {
       ComboEntity newCombo = combo.copyWith(seqNo: seqNo);
       seqNo++;
+      bool emptyModifiers = true;
       // If combo has modifiers
       if (combo.modifiers?.isNotEmpty ?? false) {
         List<ModifierItemEntity>? modifiers = [];
         combo.modifiers?.forEach((modifier) {
           if (modifier.quantity != 0 && modifier.quantity != null) {
-            if (newCombo.seqNo != null) {
+            if (newCombo.seqNo != null && emptyModifiers) {
               newCombo = newCombo.copyWith(seqNo: null);
               seqNo--;
+              emptyModifiers = false;
             }
             final newModifier = modifier.copyWith(seqNo: seqNo);
-            seqNo++;
+            ++seqNo;
             modifiers.add(newModifier);
           }
         });
@@ -1060,11 +1062,26 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     );
     EasyLoading.dismiss();
     response.fold((l) {
+      if (l.code != 0 && (l.code != 1 || l.code != 2)) {
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: l.message.toString(),
+        );
+        return;
+      }
       AppHelpers.showErrorSnackBar(
         title: LanguageKey.error.tr,
         message: LanguageKey.messageCantSendOrders.tr,
       );
     }, (r) async {
+      if ((r?.length ?? 0) < 2) return;
+      if (r?.first != '0') {
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: r?[1],
+        );
+        return;
+      }
       deleteAllOrder();
       if (selectedTable.value?.seatQuantities == null ||
           selectedTable.value?.seatQuantities?.length == 1) {

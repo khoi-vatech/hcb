@@ -14,11 +14,13 @@ import '../../../entities/table_entity.dart';
 import '../../../language/language.dart';
 import '../../../utils/app_route.dart';
 import '../../../utils/app_state.dart';
+import '../../core/repos/test_connection_repo.dart';
 
 class HomeController extends GetxController {
   final SectionRepo sectionRepo;
   final TableRepo tableRepo;
   final OrderRepo orderRepo;
+  final TestConnectionRepo testConnectionRepo;
   final AppState appState;
 
   Rx<List<TableEntity>> tables = Rx<List<TableEntity>>([]);
@@ -28,6 +30,7 @@ class HomeController extends GetxController {
     required this.sectionRepo,
     required this.tableRepo,
     required this.orderRepo,
+    required this.testConnectionRepo,
     required this.appState,
   });
   Rxn<SectionEntity> selectedSection = Rxn();
@@ -219,9 +222,29 @@ class HomeController extends GetxController {
     );
   }
 
-  void logout() {
+  Future<void> logout() async {
     timer?.cancel();
     Get.offNamed(RoutesName.login);
+    appState.currentUser = null;
+    await setLoggedUser();
+  }
+
+  Future<bool> setLoggedUser() async {
+    EasyLoading.show();
+    final response = await testConnectionRepo.setLoggedUser();
+    EasyLoading.dismiss();
+    return response.fold(
+      (l) {
+        AppHelpers.showErrorSnackBar(
+          title: LanguageKey.error.tr,
+          message: l.message.toString(),
+        );
+        return false;
+      },
+      (r) {
+        return r ?? false;
+      },
+    );
   }
 
   Future<void> onResetUser() async {
