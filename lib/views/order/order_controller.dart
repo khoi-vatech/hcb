@@ -845,12 +845,19 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     SubMenuEntity newItem =
         (await getSubMenuDetail(subMenuItem)) ?? subMenuItem;
     List<ComboEntity>? combos = await getCombos(newItem);
-    final item = (combos?.isEmpty ?? true)
+    SubMenuEntity? item = (combos?.isEmpty ?? true)
         ? null
         : await editModifiers(
             combos: combos!, newItem: newItem, quantity: quantity);
     if (item == null && (combos?.isNotEmpty ?? false)) return;
     if (item != null) {
+      List<ComboEntity> newCombos = [];
+      for (int i = 0; i < (item.combos?.length ?? 0); ++i) {
+        if (item.combos?[i] != null && !(item.combos![i].isModifiersEmpty)) {
+          newCombos.add(item.combos![i]);
+        }
+      }
+      item = item.copyWith(combos: newCombos);
       newItem = item;
     }
     ({int quantity, int price})? quantityPrice;

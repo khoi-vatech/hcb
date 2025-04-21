@@ -73,6 +73,10 @@ class OrderDtoToEntity {
             combineCombos(dtos.sublist(comboIndex, index));
         orders.last = orders.last.copyWith(
           subMenuEntity: orders.last.subMenuEntity?.copyWith(combos: combos),
+          status: orders.last.status,
+          splited: orders.last.splited,
+          orderTime: orders.last.orderTime,
+          userOrder: orders.last.userOrder,
         );
         continue;
       } else {
