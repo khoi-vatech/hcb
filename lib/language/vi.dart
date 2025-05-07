@@ -87,6 +87,7 @@ class ViLanguage {
       LanguageKey.messageCantSendOrders: 'Không thể gửi các đơn hàng',
       LanguageKey.messageCantGetNewOrderId: 'Không thể tải ID đơn hàng mới',
       LanguageKey.messageCantMoveTable: 'Bàn muốn chuyển không trống',
+      LanguageKey.messageCheckOrder: 'Không thể kiểm tra đơn hàng',
     };
   }
 }

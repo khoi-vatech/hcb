@@ -29,4 +29,5 @@ class SoapParameter {
   static const String itemcode = 'itemcode';
   static const String moveTable = 'moveTable';
   static const String key = 'key';
+  static const String itemList = 'itemList';
 }

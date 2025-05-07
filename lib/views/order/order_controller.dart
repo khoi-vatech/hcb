@@ -674,7 +674,18 @@ class OrderController extends GetxController with WidgetsBindingObserver {
 
   String toStringData() {
     List<Map<String, String>> orderItemsList = [];
-    orderItems.value.map((order) => order.toListStringOrder()).forEach((e) {
+    orderItems.value.map((order) => order.toListStringOrder).forEach((e) {
+      orderItemsList.addAll(e);
+    });
+    logger.d(orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*'));
+    return orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*');
+  }
+
+  String toStringDataChecking() {
+    List<Map<String, String>> orderItemsList = [];
+    orderItems.value
+        .map((order) => order.toListStringOrderChecking)
+        .forEach((e) {
       orderItemsList.addAll(e);
     });
     logger.d(orderItemsList.map((e) => e.values.join('_|_')).join('*V#A*'));
@@ -1027,6 +1038,27 @@ class OrderController extends GetxController with WidgetsBindingObserver {
       ? OrderLoadType.newOrder.getName
       : OrderLoadType.editOrder.getName;
 
+  Future<bool> checkOrder() async {
+    EasyLoading.show();
+    final response =
+        await orderRepo.checkOrder(orderString: toStringDataChecking());
+    EasyLoading.dismiss();
+    return response.fold((l) {
+      AppHelpers.showErrorSnackBar(
+        title: LanguageKey.error.tr,
+        message: LanguageKey.messageCheckOrder.tr,
+      );
+      return false;
+    }, (r) {
+      if (r.isEmpty) return true;
+      AppHelpers.showErrorSnackBar(
+        title: LanguageKey.error.tr,
+        message: r,
+      );
+      return false;
+    });
+  }
+
   Future<void> sendOrder() async {
     if (selectedTable.value == null ||
         (selectedTable.value?.orderId?.isEmpty ?? true)) {
@@ -1043,6 +1075,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
       );
       if (res == false) return;
     }
+    if (await checkOrder() == false) return;
     EasyLoading.show();
     final response = await orderRepo.sendOrder(
       orderSendRequestDto: OrderSendRequestDto(
@@ -1069,7 +1102,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     );
     EasyLoading.dismiss();
     response.fold((l) {
-      if (l.code != 0 && (l.code != 1 || l.code != 2)) {
+      if (l.code != 0 && (l.code != 1 || l.code != 2 || l.code != 9)) {
         AppHelpers.showErrorSnackBar(
           title: LanguageKey.error.tr,
           message: l.message.toString(),
@@ -1098,8 +1131,9 @@ class OrderController extends GetxController with WidgetsBindingObserver {
       }
       await getOrder();
       remapOldOrdersSeqNo();
-      Future.delayed(const Duration(milliseconds: 100))
+      await Future.delayed(const Duration(milliseconds: 100))
           .then((_) => scrollToBottom());
+      await getSubMenus();
     });
   }
 

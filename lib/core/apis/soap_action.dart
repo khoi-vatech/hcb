@@ -21,4 +21,5 @@ class SoapAction {
   static const searchSubMenu  = 'SearchItemByName';
   static const getLoggedUser  = 'GetPosRegUser';
   static const setLoggedUser  = 'SetPosRegUser';
+  static const checkOrder  = 'CheckBeforeSendOrder';
 }

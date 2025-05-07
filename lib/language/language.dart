@@ -89,6 +89,7 @@ class LanguageKey {
   static const String messageCantGetNewOrderId =
       'message_cant_get_new_order_id';
   static const String messageCantMoveTable = 'message_cant_move_table';
+  static const String messageCheckOrder = 'message_check_order';
 }
 
 class Language extends Translations {

@@ -16,4 +16,8 @@ abstract class OrderRepo {
   Future<Either<DataError, List<String>?>> sendOrder({
     required OrderSendRequestDto orderSendRequestDto,
   });
+
+  Future<Either<DataError, String>> checkOrder({
+    required String orderString,
+  });
 }

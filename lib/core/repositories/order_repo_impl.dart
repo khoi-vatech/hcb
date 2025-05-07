@@ -179,6 +179,50 @@ class OrderRepoImpl implements OrderRepo {
   }
 
   @override
+  Future<Either<DataError, String>> checkOrder({
+    required String orderString,
+  }) async {
+    try {
+      Map<String, String?> elements = {SoapParameter.itemList: orderString};
+      final body = await XmlBuilderRequest.buildXMLRequestBody(
+        SoapAction.checkOrder,
+        elementsMap: elements,
+      );
+      final response = await http
+          .post(
+            Uri.parse(
+              '${api.fullPath}${api.checkOrder}',
+            ),
+            body: body,
+            headers: SoapHeader.getHeaderWithAction(SoapAction.checkOrder),
+          )
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw TimeoutException(
+              'The connection has timed out, please try again!',
+              const Duration(seconds: 30),
+            ),
+          );
+      logger.f(response.body);
+      if (response.statusCode == 200) {
+        XmlDocument document = XmlDocument.parse(response.body);
+        logger.f(document.toXmlString(pretty: true, indent: '  '));
+        List<String> data = [];
+        document
+            .findAllElements('CheckBeforeSendOrderResult')
+            .forEach((element) {
+          data.add(element.innerText);
+        });
+
+        return right(data.join(' '));
+      }
+    } catch (e) {
+      return left(DataError(false, 500));
+    }
+    return left(DataError(false, 500));
+  }
+
+  @override
   Future<Either<DataError, String?>> getNewOrderId({String? posId}) async {
     try {
       Map<String, String?> elements = {

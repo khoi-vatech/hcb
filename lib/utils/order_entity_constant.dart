@@ -637,7 +637,7 @@ extension OrderEntityX on OrderEntity {
         // ),
       ];
 
-  List<Map<String, String>> toListStringOrder() {
+  List<Map<String, String>> get toListStringOrder {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
       return [
         toMapProps(
@@ -768,6 +768,55 @@ extension OrderEntityX on OrderEntity {
     return [subMenu, ...comboListTypeString];
   }
 
+  List<Map<String, String>> get toListStringOrderChecking {
+    if (subMenuEntity?.combos?.isEmpty ?? true) {
+      return [
+        toMapPropsChecking(
+          quantity: (quantity ?? 1).toString(),
+          name: subMenuEntity?.descName ?? '',
+          itemCode: subMenuEntity?.id ?? '',
+        )
+      ];
+    }
+    final subMenu = toMapPropsChecking(
+      quantity: (quantity ?? 1).toString(),
+      name: subMenuEntity?.descName ?? '',
+      itemCode: subMenuEntity?.id ?? '',
+    );
+    List<Map<String, String>> comboListTypeString = [];
+    subMenuEntity?.combos?.forEach((combo) {
+      // If combo has no modifiers
+      if ((combo.modifiers?.isEmpty ?? true) &&
+          (combo.modifierId?.isEmpty ?? true)) {
+        comboListTypeString.add(toMapPropsChecking(
+          quantity: (combo.quantity ?? 1).toString(),
+          name:
+              '${(combo.descName ?? '').startsWith('*') ? '' : '*'}${combo.descName ?? ''}',
+          itemCode: combo.id ?? '',
+        ));
+      }
+      // If combo has modifiers empty
+      else if (combo.isModifiersEmpty) {
+      }
+      // If combo has modifiers
+      else {
+        List<Map<String, String>> modifiersTypeString = [];
+        combo.modifiers?.forEach((modifier) {
+          if (modifier.quantity != 0 && modifier.quantity != null) {
+            modifiersTypeString.add(toMapPropsChecking(
+              quantity: ((modifier.quantity ?? 1).toInt()).toString(),
+              name:
+                  '${(modifier.descName ?? '').startsWith('*') ? '' : '*'}${modifier.descName ?? ''}',
+              itemCode: modifier.id ?? '',
+            ));
+          }
+        });
+        comboListTypeString.addAll(modifiersTypeString);
+      }
+    });
+    return [subMenu, ...comboListTypeString];
+  }
+
   Map<String, String> toMapProps({
     required String quantity,
     required String print,
@@ -815,6 +864,18 @@ extension OrderEntityX on OrderEntity {
       'blanket': blanket,
       'tax': tax,
       'taxAmt': taxAmt,
+    };
+  }
+
+  Map<String, String> toMapPropsChecking({
+    required String itemCode,
+    required String name,
+    required String quantity,
+  }) {
+    return {
+      'itemCode': itemCode,
+      'name': name,
+      'quantity': quantity,
     };
   }
 }

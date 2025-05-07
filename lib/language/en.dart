@@ -84,6 +84,9 @@ class EnglishLanguage {
       LanguageKey.messageCantSendOrders: 'Can\'t send orders',
       LanguageKey.messageCantGetNewOrderId: 'Can\'t get new order id',
       LanguageKey.messageCantMoveTable: 'Table for moving is not available',
+      LanguageKey.messageCheckOrder: 'Can\'t check order',
+      
+
     };
   }
 }

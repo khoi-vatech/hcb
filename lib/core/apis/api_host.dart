@@ -29,4 +29,5 @@ class ApiHost {
   String get moveTable => 'op=MoveTable';
   String get getLoggedUser => 'op=GetPosRegUser';
   String get setLoggedUser => 'op=SetPosRegUser';
+  String get checkOrder => 'op=CheckBeforeSendOrder';
 }
