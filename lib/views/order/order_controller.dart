@@ -37,7 +37,7 @@ import 'dialogs/quantity_input_dialog.dart';
 import 'dialogs/total_price_dialog.dart';
 
 class OrderController extends GetxController with WidgetsBindingObserver {
-  ExpansionTileController expansionTileController = ExpansionTileController();
+  ExpansibleController expansionTileController = ExpansibleController();
   GlobalKey<AnimatedListState>? animatedListKey;
 
   final MenuRepo menuRepo;
@@ -599,7 +599,6 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         EditModifiersDialog(
           orderName: newItem.name ?? '',
           combos: newItem.combos!,
-          quantity: quantity,
           onEditModifiers: (List<ComboEntity> newCombos) {
             newItem = newItem.copyWith(combos: newCombos);
           },

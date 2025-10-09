@@ -12,11 +12,9 @@ class EditModifiersDialog extends StatefulWidget {
     required this.orderName,
     required this.combos,
     required this.onEditModifiers,
-    this.quantity = 1,
   });
   final String orderName;
   final List<ComboEntity> combos;
-  final int quantity;
   final Function(List<ComboEntity> combos) onEditModifiers;
 
   @override
@@ -42,16 +40,15 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
     modifierQuantityValidation = List.generate(
       widget.combos.length,
       (index) {
+        if ((widget.combos[index].modifierId?.isEmpty ?? true) &&
+            (widget.combos[index].modifiers?.isEmpty ?? true)) {
+          return true;
+        }
         return widget.combos[index].canEditQuantity == true;
       },
     );
     for (ComboEntity combo in widget.combos) {
-      modifiersQuantity[combo] = combo.modifiers
-              ?.map(
-                (e) => 0,
-              )
-              .toList() ??
-          [];
+      modifiersQuantity[combo] = combo.modifiers?.map((e) => 0).toList() ?? [];
     }
   }
 
@@ -67,10 +64,10 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
     setState(() {
       if (combo.canEditQuantity == true) {
         modifierQuantityValidation[widget.combos.indexOf(combo)] =
-            totalQuantity.reduce((a, b) => a + b) <= combo.quantity!;
+            totalQuantity[widget.combos.indexOf(combo)] <= combo.quantity!;
       } else {
         modifierQuantityValidation[widget.combos.indexOf(combo)] =
-            totalQuantity.reduce((a, b) => a + b) == combo.quantity!;
+            totalQuantity[widget.combos.indexOf(combo)] == combo.quantity!;
       }
     });
   }
