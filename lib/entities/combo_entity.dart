@@ -12,6 +12,7 @@ class ComboEntity extends Equatable {
   final List<ModifierItemEntity>? modifiers;
   final int? seqNo;
   final String? remark;
+  final double price;
   const ComboEntity({
     this.id,
     this.name,
@@ -23,6 +24,7 @@ class ComboEntity extends Equatable {
     this.modifiers,
     this.seqNo,
     this.remark,
+    this.price = 0,
   });
 
   @override
@@ -36,11 +38,12 @@ class ComboEntity extends Equatable {
         canEditQuantity,
         modifiers,
         remark,
+        price,
       ];
 
   @override
   String toString() {
-    return 'ComboEntity(id: $id, name: $name, descName: $descName, seqNo: $seqNo, quantity: $quantity, modifierId: $modifierId, hidden: $hidden, canEditQuantity: $canEditQuantity, modifiers: $modifiers, remark: $remark)';
+    return 'ComboEntity(id: $id, name: $name, descName: $descName, seqNo: $seqNo, quantity: $quantity, price: $price, modifierId: $modifierId, hidden: $hidden, canEditQuantity: $canEditQuantity, modifiers: $modifiers, remark: $remark)';
   }
 
   ComboEntity copyWith({
@@ -53,6 +56,7 @@ class ComboEntity extends Equatable {
     bool? canEditQuantity,
     List<ModifierItemEntity>? modifiers,
     String? remark,
+    double? price,
     int? seqNo,
   }) {
     return ComboEntity(
@@ -65,6 +69,7 @@ class ComboEntity extends Equatable {
       canEditQuantity: canEditQuantity ?? this.canEditQuantity,
       modifiers: modifiers ?? this.modifiers,
       remark: remark ?? this.remark,
+      price: price ?? this.price,
       seqNo: seqNo ?? this.seqNo,
     );
   }

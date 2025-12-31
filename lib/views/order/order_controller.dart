@@ -499,7 +499,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     double totalPrice = 0;
     for (OrderEntity order in oldOrderItems.value) {
       if (order.isCanceled) continue;
-      totalPrice += order.acturalTotal;
+      totalPrice += order.actualTotalPrice;
     }
     return totalPrice.ceil();
   }
@@ -508,10 +508,10 @@ class OrderController extends GetxController with WidgetsBindingObserver {
     double totalPrice = 0;
     for (OrderEntity order in oldOrderItems.value) {
       if (order.isCanceled) continue;
-      totalPrice += order.acturalTotal;
+      totalPrice += order.actualTotalPrice;
     }
     for (OrderEntity order in orderItems.value) {
-      totalPrice += order.acturalTotal;
+      totalPrice += order.actualTotalPrice;
     }
     return totalPrice.ceil();
   }
@@ -1121,18 +1121,7 @@ class OrderController extends GetxController with WidgetsBindingObserver {
         );
         return;
       }
-      deleteAllOrder();
-      if (selectedTable.value?.seatQuantities == null ||
-          selectedTable.value?.seatQuantities?.length == 1) {
-        selectedTable.value = selectedTable.value?.copyWith(
-          seatQuantities: [persons.value],
-        );
-      }
-      await getOrder();
-      remapOldOrdersSeqNo();
-      await Future.delayed(const Duration(milliseconds: 100))
-          .then((_) => scrollToBottom());
-      await getSubMenus();
+      Get.back(result: false);
     });
   }
 

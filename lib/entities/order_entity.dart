@@ -28,8 +28,10 @@ class OrderEntity extends Equatable {
     double totalTaxAmount = taxAmount;
     subMenuEntity?.combos?.forEach((combo) {
       if (combo.modifiers?.isEmpty ?? true) {
-        totalTaxAmount +=
-            ((combo.quantity ?? 1) * 0 * (subMenuEntity?.tax ?? 0) / 100);
+        totalTaxAmount += ((combo.quantity ?? 1) *
+            combo.price *
+            (subMenuEntity?.tax ?? 0) /
+            100);
       } else {
         combo.modifiers?.forEach((modifier) {
           totalTaxAmount += ((modifier.quantity ?? 1) *
@@ -46,7 +48,7 @@ class OrderEntity extends Equatable {
     double totalPrice = total;
     subMenuEntity?.combos?.forEach((combo) {
       if (combo.modifiers?.isEmpty ?? true) {
-        totalPrice += (combo.quantity ?? 1) * 0;
+        totalPrice += (combo.quantity ?? 1) * combo.price;
       } else {
         combo.modifiers?.forEach((modifier) {
           totalPrice += (modifier.quantity ?? 1) * (modifier.price ?? 0);
@@ -54,6 +56,24 @@ class OrderEntity extends Equatable {
       }
     });
     return totalPrice.ceil();
+  }
+
+  int get actualTotalPrice {
+    double actualTotalPrice = acturalTotal;
+    subMenuEntity?.combos?.forEach((combo) {
+      if (combo.modifiers?.isEmpty ?? true) {
+        actualTotalPrice += (combo.quantity ?? 1) *
+            combo.price *
+            (1 + (subMenuEntity?.tax ?? 0) / 100);
+      } else {
+        combo.modifiers?.forEach((modifier) {
+          actualTotalPrice += ((modifier.quantity ?? 1) *
+              (modifier.price ?? 0) *
+              (1 + (subMenuEntity?.tax ?? 0) / 100));
+        });
+      }
+    });
+    return actualTotalPrice.ceil();
   }
 
   OrderEntity copyWith({

@@ -141,11 +141,11 @@ extension OrderEntityX on OrderEntity {
       // If combo has no modifiers
       if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
-        comboListPriceString.add('0');
+        comboListPriceString.add((combo.price).ceil().toCurrency);
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
-        comboListPriceString.add('0');
+        comboListPriceString.add((combo.price).ceil().toCurrency);
       }
       // If combo has modifiers
       else {
@@ -702,9 +702,9 @@ extension OrderEntityX on OrderEntity {
           print: '',
           name:
               '${(combo.descName ?? '').startsWith('*') ? '' : '*'}${combo.descName ?? ''}',
-          price: '0',
+          price: combo.price.toInt().toString(),
           discountAm: '0',
-          total: '0',
+          total: ((combo.quantity ?? 1) * combo.price.toInt()).toString(),
           itemType: 'M',
           itemCode: combo.id ?? '',
           modifierInt: '0',
@@ -733,16 +733,19 @@ extension OrderEntityX on OrderEntity {
           if (modifier.quantity != 0 && modifier.quantity != null) {
             int modifierTaxAmount = ((modifier.quantity ?? 1) *
                     (modifier.price ?? 0) *
-                    (subMenuEntity?.tax?.toInt() ?? 0))
+                    (subMenuEntity?.tax?.toInt() ?? 0) /
+                    100)
                 .toInt();
             modifiersTypeString.add(toMapProps(
               quantity: ((modifier.quantity ?? 1).toInt()).toString(),
               print: '',
               name:
                   '${(modifier.descName ?? '').startsWith('*') ? '' : '*'}${modifier.descName ?? ''}',
-              price: '0',
+              price: modifier.price?.toInt().toString() ?? '0',
               discountAm: '0',
-              total: '0',
+              total: ((modifier.price ?? 0) * (modifier.quantity ?? 1))
+                  .toInt()
+                  .toString(),
               itemType: 'M',
               itemCode: modifier.id ?? '',
               modifierInt: '0',

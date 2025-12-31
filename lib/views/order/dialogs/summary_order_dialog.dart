@@ -48,36 +48,130 @@ class _SummaryOrderDialogState extends State<SummaryOrderDialog> {
         uniqueOrders.add(order);
       }
     }
-    orderRows = uniqueOrders.map((order) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: 4,
-        children: [
-          Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(width: 32, child: Text('${order.quantity ?? ''}')),
-                Expanded(
-                  child: Text(order.subMenuEntity?.descName ?? ''),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            width: 80,
-            child: Align(
-              alignment: Alignment.topRight,
-              child: Wrap(
+    orderRows = uniqueOrders.expand((order) {
+      return [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 4,
+          children: [
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(order.totalPrice.toCurrency),
+                  SizedBox(width: 32, child: Text('${order.quantity ?? ''}')),
+                  Expanded(
+                    child: Text(order.subMenuEntity?.descName ?? ''),
+                  ),
                 ],
               ),
             ),
-          ),
+            SizedBox(
+              width: 80,
+              child: Align(
+                alignment: Alignment.topRight,
+                child: Wrap(
+                  children: [
+                    Text(order.totalPrice.toCurrency),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        if ((order.subMenuEntity?.isCombo ?? false) &&
+            (order.subMenuEntity?.combos?.isNotEmpty ?? false)) ...[
+          const Gap(2),
+          ...order.subMenuEntity!.combos!.expand((combo) {
+            return [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                spacing: 4,
+                children: [
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                            width: 32, child: Text('${combo.quantity ?? ''}')),
+                        Expanded(
+                          child: Text(
+                            combo.descName ?? '',
+                            style: const TextStyle(fontStyle: FontStyle.italic),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: 80,
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: Wrap(
+                        children: [
+                          Text(((combo.quantity ?? 1) * (combo.price))
+                              .ceil()
+                              .toCurrency),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (!(combo.modifiers?.isEmpty ?? true) &&
+                  (combo.modifierId?.isNotEmpty ?? false)) ...[
+                const Gap(2),
+                ...combo.modifiers!.map((modifier) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      spacing: 4,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                  width: 32,
+                                  child: Text('${modifier.quantity ?? ''}')),
+                              Expanded(
+                                child: Text(
+                                  modifier.descName ?? '',
+                                  style: const TextStyle(
+                                      fontStyle: FontStyle.italic),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          width: 80,
+                          child: Align(
+                            alignment: Alignment.topRight,
+                            child: Wrap(
+                              children: [
+                                Text(((modifier.quantity ?? 1) *
+                                        (modifier.price ?? 0))
+                                    .ceil()
+                                    .toCurrency),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+                const Gap(4),
+              ]
+            ];
+          }),
+          const Gap(8),
         ],
-      );
+      ];
     }).toList();
   }
 
