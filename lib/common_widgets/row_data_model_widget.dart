@@ -9,12 +9,14 @@ class RowDataModelWidget extends StatelessWidget {
     this.isDiveder = true,
     this.color,
     this.onTap,
+    this.onLongPress,
   });
 
   final List<DataModelWidget> dataModelWidgets;
   final bool isDiveder;
   final Color? color;
   final Function()? onTap;
+  final Function()? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class RowDataModelWidget extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Container(
           color: color,
           child: Row(

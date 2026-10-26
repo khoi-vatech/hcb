@@ -5,17 +5,12 @@ extension OrderEntityX on OrderEntity {
     if (subMenuEntity?.remark?.isEmpty ?? true) {
       return 20;
     }
-    final textSpan = TextSpan(
-      text: subMenuEntity?.remark,
-      style: _style,
-    );
+    final textSpan = TextSpan(text: subMenuEntity?.remark, style: _style);
     final textPainter = TextPainter(
       text: textSpan,
       textScaler: TextScaler.noScaling,
       textDirection: TextDirection.ltr,
-    )..layout(
-        maxWidth: 230,
-      );
+    )..layout(maxWidth: 230);
     return textPainter.height;
   }
 
@@ -28,9 +23,7 @@ extension OrderEntityX on OrderEntity {
       text: textSpan,
       textScaler: TextScaler.noScaling,
       textDirection: TextDirection.ltr,
-    )..layout(
-        maxWidth: 180,
-      );
+    )..layout(maxWidth: 180);
     return max(textPainter.height, remarkHeight);
   }
 
@@ -52,13 +45,11 @@ extension OrderEntityX on OrderEntity {
       // If combo has modifiers
       else {
         List<String> modifiersIdString = [];
-        combo.modifiers?.forEach(
-          (modifier) {
-            if (modifier.quantity != 0 && modifier.quantity != null) {
-              modifiersIdString.add(modifier.id ?? '');
-            }
-          },
-        );
+        combo.modifiers?.forEach((modifier) {
+          if (modifier.quantity != 0 && modifier.quantity != null) {
+            modifiersIdString.add(modifier.id ?? '');
+          }
+        });
         comboListIdString.add(modifiersIdString.join('\n'));
       }
     });
@@ -83,15 +74,14 @@ extension OrderEntityX on OrderEntity {
       // If combo has modifiers
       else {
         List<String> modifiersNameString = [];
-        combo.modifiers?.forEach(
-          (modifier) {
-            if (modifier.quantity != 0 && modifier.quantity != null) {
-              modifiersNameString.add(modifier.descName ?? '');
-            }
-          },
+        combo.modifiers?.forEach((modifier) {
+          if (modifier.quantity != 0 && modifier.quantity != null) {
+            modifiersNameString.add(modifier.descName ?? '');
+          }
+        });
+        comboListNameString.add(
+          modifiersNameString.join(isLocal ? '\n * ' : '\n'),
         );
-        comboListNameString
-            .add(modifiersNameString.join(isLocal ? '\n * ' : '\n'));
       }
     });
     return '$subMenuName${isLocal ? '\n * ' : '\n'}${comboListNameString.join(isLocal ? '\n * ' : '\n').trim()}';
@@ -308,6 +298,51 @@ extension OrderEntityX on OrderEntity {
     return '$subMenuDisc\n${comboListDiscString.join('\n')}';
   }
 
+  String get getOrderWithCombosAndModifiersRemark {
+    if (subMenuEntity?.combos?.isEmpty ?? true) {
+      return subMenuEntity?.remark ?? '';
+    }
+    final subMenuRemark = subMenuEntity?.remark ?? '';
+    List<String> comboListRemarkString = [];
+    subMenuEntity?.combos?.forEach((combo) {
+      // If combo has no modifiers
+      if ((combo.modifiers?.isEmpty ?? true) &&
+          (combo.modifierId?.isEmpty ?? true)) {
+        final name = (combo.remark?.isEmpty ?? true)
+            ? ''
+            : '${isLocal ? '*' : ''}${combo.descName}: ';
+        if (combo.remark?.isNotEmpty ?? false) {
+          comboListRemarkString.add('$name${combo.remark}');
+        }
+      }
+      // If combo has modifiers empty
+      else if (combo.isModifiersEmpty) {
+        final name = (combo.remark?.isEmpty ?? true)
+            ? ''
+            : '${isLocal ? '*' : ''}${combo.descName}: ';
+        if (combo.remark?.isNotEmpty ?? false) {
+          comboListRemarkString.add('$name${combo.remark}');
+        }
+      }
+      // If combo has modifiers
+      else {
+        List<String> modifiersSeqNoString = [];
+        combo.modifiers?.forEach((modifier) {
+          if (modifier.quantity != 0 && modifier.quantity != null) {
+            final name = (modifier.remark?.isEmpty ?? true)
+                ? ''
+                : '${isLocal ? '*' : ''}${modifier.descName}: ';
+            if (modifier.remark?.isNotEmpty ?? false) {
+              modifiersSeqNoString.add('$name${modifier.remark}');
+            }
+          }
+        });
+        comboListRemarkString.add(modifiersSeqNoString.join('\n'));
+      }
+    });
+    return '$subMenuRemark${subMenuRemark.isEmpty ? '' : '\n'}${comboListRemarkString.join('\n')}';
+  }
+
   String get getOrderWithCombosAndModifiersMasterCode {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
       return '';
@@ -377,9 +412,10 @@ extension OrderEntityX on OrderEntity {
       if ((combo.modifiers?.isEmpty ?? true) &&
           (combo.modifierId?.isEmpty ?? true)) {
         comboListTaxAmountString.add(
-            ((subMenuEntity?.tax ?? 0) * ((combo.quantity ?? 1) * 0) / 100)
-                .ceil()
-                .toCurrency);
+          ((subMenuEntity?.tax ?? 0) * ((combo.quantity ?? 1) * 0) / 100)
+              .ceil()
+              .toCurrency,
+        );
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
@@ -434,127 +470,122 @@ extension OrderEntityX on OrderEntity {
   }
 
   TextStyle get _style => TextStyle(
-        fontFamily: 'Roboto',
-        textBaseline: TextBaseline.alphabetic,
-        height: 1.4,
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        decoration:
-            isCanceled ? TextDecoration.lineThrough : TextDecoration.none,
-      );
+    fontFamily: 'Roboto',
+    textBaseline: TextBaseline.alphabetic,
+    height: 1.4,
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    decoration: isCanceled ? TextDecoration.lineThrough : TextDecoration.none,
+  );
 
   List<DataModelWidget> toRowDataWidget(bool isOldOrder) => [
-        ...toRowData(isOldOrder).map(
-          (dataModel) => DataModelWidget(dataModel: dataModel),
-        ),
-      ];
+    ...toRowData(
+      isOldOrder,
+    ).map((dataModel) => DataModelWidget(dataModel: dataModel)),
+  ];
 
   List<DataModel> toRowData(bool isOldOrder) => [
-        // Order quantity
-        DataModel(
-          width: 40,
-          name: getOrderWithCombosAndModifiersQuantity,
-          textStyle: _style,
-          alignment: Alignment.center,
-        ),
-        // Order space
-        DataModel(
-          width: 30,
-          textStyle: _style,
-          alignment: Alignment.topCenter,
-          child: isOldOrder
-              ? const Icon(
-                  Icons.local_fire_department_rounded,
-                  size: 24,
-                  color: Colors.red,
-                )
-              : null,
-        ),
-        // Order name with combo list
-        DataModel(
-          width: 200,
-          name: getOrderWithCombosAndModifiersName,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        // Order price
-        DataModel(
-          width: 100,
-          name: getOrderWithCombosPrice,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        DataModel(
-          width: 80,
-          name: getOrderWithCombosAndModifiersDisc,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        DataModel(
-          width: 120,
-          name: getOrderWithCombosTotalPrice,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        DataModel(
-          width: 50,
-          name: getOrderWithCombosAndModifiersType,
-          alignment: Alignment.center,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 100,
-          name: getOrderWithCombosAndModifiersId,
-          alignment: Alignment.centerLeft,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 250,
-          name: subMenuEntity?.remark ?? '',
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-        DataModel(
-          width: 100,
-          name: getOrderWithCombosAndModifiersModId,
-          alignment: Alignment.center,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 120,
-          name: getOrderWithCombosAndModifiersMasterCode,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 80,
-          name: getOrderWithCombosAndModifiersComboId,
-          textStyle: _style,
-          alignment: Alignment.center,
-        ),
-        DataModel(
-          width: 70,
-          name: '',
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 70,
-          name: getOrderWithCombosAndModifiersSeqNo,
-          alignment: Alignment.centerLeft,
-          textStyle: _style,
-        ),
-        DataModel(
-          width: 50,
-          name: getOrderWithCombosAndModifiersTax,
-          textStyle: _style,
-          alignment: Alignment.center,
-        ),
-        DataModel(
-          width: 100,
-          name: getOrderWithCombosAndModifiersTaxAmount,
-          textStyle: _style,
-          alignment: Alignment.centerLeft,
-        ),
-      ];
+    // Order quantity
+    DataModel(
+      width: 40,
+      name: getOrderWithCombosAndModifiersQuantity,
+      textStyle: _style,
+      alignment: Alignment.center,
+    ),
+    // Order space
+    DataModel(
+      width: 30,
+      textStyle: _style,
+      alignment: Alignment.topCenter,
+      child: isOldOrder
+          ? const Icon(
+              Icons.local_fire_department_rounded,
+              size: 24,
+              color: Colors.red,
+            )
+          : null,
+    ),
+    // Order name with combo list
+    DataModel(
+      width: 200,
+      name: getOrderWithCombosAndModifiersName,
+      textStyle: _style,
+      alignment: Alignment.centerLeft,
+    ),
+    // Order price
+    DataModel(
+      width: 100,
+      name: getOrderWithCombosPrice,
+      textStyle: _style,
+      alignment: Alignment.centerLeft,
+    ),
+    DataModel(
+      width: 80,
+      name: getOrderWithCombosAndModifiersDisc,
+      textStyle: _style,
+      alignment: Alignment.centerLeft,
+    ),
+    DataModel(
+      width: 120,
+      name: getOrderWithCombosTotalPrice,
+      textStyle: _style,
+      alignment: Alignment.centerLeft,
+    ),
+    DataModel(
+      width: 50,
+      name: getOrderWithCombosAndModifiersType,
+      alignment: Alignment.center,
+      textStyle: _style,
+    ),
+    DataModel(
+      width: 100,
+      name: getOrderWithCombosAndModifiersId,
+      alignment: Alignment.centerLeft,
+      textStyle: _style,
+    ),
+    DataModel(
+      width: 250,
+      name: getOrderWithCombosAndModifiersRemark,
+      textStyle: _style,
+      alignment: Alignment.centerLeft,
+    ),
+    DataModel(
+      width: 100,
+      name: getOrderWithCombosAndModifiersModId,
+      alignment: Alignment.center,
+      textStyle: _style,
+    ),
+    DataModel(
+      width: 120,
+      name: getOrderWithCombosAndModifiersMasterCode,
+      textStyle: _style,
+    ),
+    DataModel(
+      width: 80,
+      name: getOrderWithCombosAndModifiersComboId,
+      textStyle: _style,
+      alignment: Alignment.center,
+    ),
+    DataModel(width: 70, name: '', textStyle: _style),
+    DataModel(
+      width: 70,
+      name: getOrderWithCombosAndModifiersSeqNo,
+      alignment: Alignment.centerLeft,
+      textStyle: _style,
+    ),
+    DataModel(
+      width: 50,
+      name: getOrderWithCombosAndModifiersTax,
+      textStyle: _style,
+      alignment: Alignment.center,
+    ),
+    DataModel(
+      width: 100,
+      name: getOrderWithCombosAndModifiersTaxAmount,
+      textStyle: _style,
+      alignment: Alignment.centerLeft,
+    ),
+  ];
 
   List<Map<String, String>> toListStringOrder() {
     if (subMenuEntity?.combos?.isEmpty ?? true) {
@@ -582,7 +613,7 @@ extension OrderEntityX on OrderEntity {
           blanket: '',
           tax: subMenuEntity?.tax?.toInt().toString() ?? '0',
           taxAmt: taxAmount.toInt().toString(),
-        )
+        ),
       ];
     }
     final subMenu = toMapProps(
@@ -616,31 +647,33 @@ extension OrderEntityX on OrderEntity {
           (combo.modifierId?.isEmpty ?? true)) {
         int comboTaxAmount =
             (combo.quantity ?? 1) * 0 * (subMenuEntity?.tax?.toInt() ?? 0);
-        comboListTypeString.add(toMapProps(
-          quantity: (combo.quantity ?? 1).toString(),
-          print: '',
-          name:
-              '${(combo.descName ?? '').startsWith('*') ? '' : '*'}${combo.descName ?? ''}',
-          price: '0',
-          discountAm: '0',
-          total: '0',
-          itemType: 'M',
-          itemCode: combo.id ?? '',
-          modifierInt: '0',
-          masterCode: subMenuEntity?.id ?? '',
-          comboClass: '',
-          hidden: (combo.hidden ?? false) ? 'Y' : 'N',
-          instruction: '',
-          seqNo: (combo.seqNo ?? 0).toString(),
-          promoCode: '',
-          promoClass: '0',
-          pkgPrice: '0',
-          pkgQty: '0',
-          pkgItems: '0',
-          blanket: '',
-          tax: subMenuEntity?.tax?.toInt().toString() ?? '0',
-          taxAmt: comboTaxAmount.toString(),
-        ));
+        comboListTypeString.add(
+          toMapProps(
+            quantity: (combo.quantity ?? 1).toString(),
+            print: '',
+            name:
+                '${(combo.descName ?? '').startsWith('*') ? '' : '*'}${combo.descName ?? ''}',
+            price: '0',
+            discountAm: '0',
+            total: '0',
+            itemType: 'M',
+            itemCode: combo.id ?? '',
+            modifierInt: '0',
+            masterCode: subMenuEntity?.id ?? '',
+            comboClass: '',
+            hidden: (combo.hidden ?? false) ? 'Y' : 'N',
+            instruction: combo.remark ?? '',
+            seqNo: (combo.seqNo ?? 0).toString(),
+            promoCode: '',
+            promoClass: '0',
+            pkgPrice: '0',
+            pkgQty: '0',
+            pkgItems: '0',
+            blanket: '',
+            tax: subMenuEntity?.tax?.toInt().toString() ?? '0',
+            taxAmt: comboTaxAmount.toString(),
+          ),
+        );
       }
       // If combo has modifiers empty
       else if (combo.isModifiersEmpty) {
@@ -650,35 +683,38 @@ extension OrderEntityX on OrderEntity {
         List<Map<String, String>> modifiersTypeString = [];
         combo.modifiers?.forEach((modifier) {
           if (modifier.quantity != 0 && modifier.quantity != null) {
-            int modifierTaxAmount = ((modifier.quantity ?? 1) *
-                    (modifier.price ?? 0) *
-                    (subMenuEntity?.tax?.toInt() ?? 0))
-                .toInt();
-            modifiersTypeString.add(toMapProps(
-              quantity: ((modifier.quantity ?? 1).toInt()).toString(),
-              print: '',
-              name:
-                  '${(modifier.descName ?? '').startsWith('*') ? '' : '*'}${modifier.descName ?? ''}',
-              price: '0',
-              discountAm: '0',
-              total: '0',
-              itemType: 'M',
-              itemCode: modifier.id ?? '',
-              modifierInt: '0',
-              masterCode: subMenuEntity?.id ?? '',
-              comboClass: modifier.modifierCode ?? '',
-              hidden: (combo.hidden ?? false) ? 'Y' : 'N',
-              instruction: '',
-              seqNo: (modifier.seqNo ?? 0).toString(),
-              promoCode: '',
-              promoClass: '0',
-              pkgPrice: '0',
-              pkgQty: '0',
-              pkgItems: '0',
-              blanket: '',
-              tax: subMenuEntity?.tax?.toInt().toString() ?? '0',
-              taxAmt: modifierTaxAmount.toString(),
-            ));
+            int modifierTaxAmount =
+                ((modifier.quantity ?? 1) *
+                        (modifier.price ?? 0) *
+                        (subMenuEntity?.tax?.toInt() ?? 0))
+                    .toInt();
+            modifiersTypeString.add(
+              toMapProps(
+                quantity: ((modifier.quantity ?? 1).toInt()).toString(),
+                print: '',
+                name:
+                    '${(modifier.descName ?? '').startsWith('*') ? '' : '*'}${modifier.descName ?? ''}',
+                price: '0',
+                discountAm: '0',
+                total: '0',
+                itemType: 'M',
+                itemCode: modifier.id ?? '',
+                modifierInt: '0',
+                masterCode: subMenuEntity?.id ?? '',
+                comboClass: modifier.modifierCode ?? '',
+                hidden: (combo.hidden ?? false) ? 'Y' : 'N',
+                instruction: modifier.remark ?? '',
+                seqNo: (modifier.seqNo ?? 0).toString(),
+                promoCode: '',
+                promoClass: '0',
+                pkgPrice: '0',
+                pkgQty: '0',
+                pkgItems: '0',
+                blanket: '',
+                tax: subMenuEntity?.tax?.toInt().toString() ?? '0',
+                taxAmt: modifierTaxAmount.toString(),
+              ),
+            );
           }
         });
         comboListTypeString.addAll(modifiersTypeString);

@@ -29,6 +29,7 @@ class LanguageKey {
   static const String titleResendOrder = 'title_resend_order';
   static const String messageResendOrder = 'message_resend_order';
   static const String persons = 'persons';
+  static const String quantity = 'quantity';
   static const String total = 'total';
   static const String remark = 'remark';
   static const String send = 'send';
@@ -84,14 +85,13 @@ class LanguageKey {
   static const String messageCantSendOrders = 'message_cant_send_orders';
   static const String messageCantGetNewOrderId =
       'message_cant_get_new_order_id';
-  static const String messageCantMoveTable =
-      'message_cant_move_table';
+  static const String messageCantMoveTable = 'message_cant_move_table';
 }
 
 class Language extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
-        'en': EnglishLanguage().generateLanguage(),
-        'vi': ViLanguage().generateLanguage(),
-      };
+    'en': EnglishLanguage().generateLanguage(),
+    'vi': ViLanguage().generateLanguage(),
+  };
 }

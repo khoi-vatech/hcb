@@ -8,6 +8,7 @@ import '../../entities/dto/requests/moved_table_request_dto.dart';
 import '../../entities/dto/responses/table_dto.dart';
 import '../../entities/table_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../../utils/xml_utils.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
@@ -24,26 +25,26 @@ class TableRepoImpl implements TableRepo {
   @override
   Future<Either<DataError, List<TableEntity>?>> getTables({String? id}) async {
     try {
-      Map<String, String?> elements = {
-        SoapParameter.section: id,
-      };
+      Map<String, String?> elements = {SoapParameter.section: id};
       XmlBuilder bodyBuilder = XmlBuilder();
-      bodyBuilder.element(SoapAction.getTableBySection, nest: () {
-        bodyBuilder.attribute(SoapAction.xmlns, SoapAction.domain);
-        bodyBuilder.element(SoapParameter.section, nest: id);
-      });
+      bodyBuilder.element(
+        SoapAction.getTableBySection,
+        nest: () {
+          bodyBuilder.attribute(SoapAction.xmlns, SoapAction.domain);
+          bodyBuilder.element(SoapParameter.section, nest: id);
+        },
+      );
       final body = await XmlBuilderRequest.buildXMLRequestBody(
         SoapAction.getTableBySection,
         elementsMap: elements,
       );
       final response = await http
           .post(
-            Uri.parse(
-              '${api.fullPath}${api.getTablesBySection}',
-            ),
+            Uri.parse('${api.fullPath}${api.getTablesBySection}'),
             body: body,
-            headers:
-                SoapHeader.getHeaderWithAction(SoapAction.getTableBySection),
+            headers: SoapHeader.getHeaderWithAction(
+              SoapAction.getTableBySection,
+            ),
           )
           .timeout(
             const Duration(seconds: 30),
@@ -53,7 +54,9 @@ class TableRepoImpl implements TableRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(
+          XmlUtils.sanitizeXml(response.body),
+        );
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         final List<TableDto> tables = document
             .findAllElements('Table')
@@ -87,9 +90,7 @@ class TableRepoImpl implements TableRepo {
       );
       final response = await http
           .post(
-            Uri.parse(
-              '${api.fullPath}${api.openTable}',
-            ),
+            Uri.parse('${api.fullPath}${api.openTable}'),
             body: body,
             headers: SoapHeader.getHeaderWithAction(SoapAction.openTable),
           )
@@ -101,7 +102,9 @@ class TableRepoImpl implements TableRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(
+          XmlUtils.sanitizeXml(response.body),
+        );
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         return right(true);
@@ -133,9 +136,7 @@ class TableRepoImpl implements TableRepo {
       );
       final response = await http
           .post(
-            Uri.parse(
-              '${api.fullPath}${api.moveTable}',
-            ),
+            Uri.parse('${api.fullPath}${api.moveTable}'),
             body: body,
             headers: SoapHeader.getHeaderWithAction(SoapAction.moveTable),
           )
@@ -147,7 +148,9 @@ class TableRepoImpl implements TableRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(
+          XmlUtils.sanitizeXml(response.body),
+        );
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         if (document.childElements.first.innerText.toLowerCase() == 'ok') {
           return right(true);

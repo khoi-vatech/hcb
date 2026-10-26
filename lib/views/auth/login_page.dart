@@ -171,6 +171,9 @@ class LoginView extends GetView<LoginController> {
                       ),
                       child: Text(LanguageKey.exit.tr),
                     ),
+                    const Gap(16),
+                    Obx(() => Text(
+                        'Version: ${controller.packageInfo.value?.version ?? ''}')),
                     const Gap(36),
                   ],
                 ).paddingSymmetric(horizontal: 16),

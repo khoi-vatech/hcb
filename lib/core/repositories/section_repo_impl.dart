@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../entities/data_error.dart';
 import '../../entities/section_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../../utils/xml_utils.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
@@ -38,7 +39,7 @@ class SectionRepoImpl implements SectionRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         final List<SectionEntity> sections = document
             .findAllElements('Table')

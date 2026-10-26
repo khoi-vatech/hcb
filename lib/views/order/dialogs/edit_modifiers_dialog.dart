@@ -40,11 +40,11 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
     modifierQuantityValidation = List.generate(
       widget.combos.length,
       (index) {
-        if (widget.combos[index].canEditQuantity == true) {
-          if (widget.combos[index].quantity == 0) return true;
-          return false;
+        if ((widget.combos[index].modifierId?.isEmpty ?? true) &&
+            (widget.combos[index].modifiers?.isEmpty ?? true)) {
+          return true;
         }
-        return true;
+        return widget.combos[index].canEditQuantity == true;
       },
     );
     for (ComboEntity combo in widget.combos) {
@@ -69,10 +69,11 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
     setState(() {
       if (combo.canEditQuantity == true) {
         modifierQuantityValidation[widget.combos.indexOf(combo)] =
-            totalQuantity.reduce((a, b) => a + b) == combo.quantity!;
+            totalQuantity[widget.combos.indexOf(combo)] <= combo.quantity!;
+      } else {
+        modifierQuantityValidation[widget.combos.indexOf(combo)] =
+            totalQuantity[widget.combos.indexOf(combo)] == combo.quantity!;
       }
-      modifierQuantityValidation[widget.combos.indexOf(combo)] =
-          totalQuantity.reduce((a, b) => a + b) <= combo.quantity!;
     });
   }
 
@@ -106,7 +107,7 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
       clipBehavior: Clip.antiAliasWithSaveLayer,
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
       child: SizedBox(
-        height: size.height * .5,
+        height: size.height > 1000 ? size.height * .5 : size.height * .6,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -164,7 +165,8 @@ class _EditModifiersDialogState extends State<EditModifiersDialog> {
                                   ),
                                 ],
                               ),
-                            if (!modifierQuantityValidation[index]) ...[
+                            if (!modifierQuantityValidation[index] &&
+                                totalQuantity[index] != 0) ...[
                               Text(
                                 combo.canEditQuantity == true
                                     ? LanguageKey.equalTotalQuantity.trParams({

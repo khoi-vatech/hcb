@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import '../../core/apis/api_host.dart';
 import '../../core/local_storage/local_storage_services.dart';
 import '../../core/repos/auth_repo.dart';
@@ -25,7 +26,7 @@ class LoginController extends GetxController {
   Rx<String> cashierId = ''.obs;
   Rx<String> password = ''.obs;
   Rxn<ConfigEntity> config = Rxn<ConfigEntity>();
-
+  Rxn<PackageInfo> packageInfo = Rxn<PackageInfo>();
   RxBool isShowPassword = false.obs;
 
   LoginController({
@@ -160,6 +161,7 @@ class LoginController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
+    packageInfo.value = await PackageInfo.fromPlatform();
     config.value = await localStorage.getConfig();
   }
 }

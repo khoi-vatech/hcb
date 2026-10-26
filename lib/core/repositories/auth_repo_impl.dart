@@ -5,6 +5,7 @@ import 'package:xml/xml.dart';
 import '../../entities/data_error.dart';
 import '../../entities/user_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../../utils/xml_utils.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
@@ -50,7 +51,7 @@ class AuthRepoImpl implements AuthRepo {
           );
 
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         final user = UserEntity.fromXmlElement(
           document.findAllElements('Table').first,

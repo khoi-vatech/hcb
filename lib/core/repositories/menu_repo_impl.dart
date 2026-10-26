@@ -13,6 +13,7 @@ import '../../entities/menu_entity.dart';
 import '../../entities/modifier_item_entity.dart';
 import '../../entities/sub_menu_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../../utils/xml_utils.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
@@ -60,7 +61,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         final List<MenuEntity> menus = document
             .findAllElements('Table')
@@ -105,7 +106,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         final List<SubMenuFromListDto> subMenusDto = document
             .findAllElements('Table')
@@ -153,7 +154,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         final SubMenuFromDetailDto subMenuDto =
@@ -202,7 +203,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         final SubMenuFromDetailDto subMenuDto =
@@ -251,7 +252,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         final SubMenuFromDetailDto subMenuDto =
@@ -298,7 +299,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         final List<ComboDto> comboDto = document
@@ -345,7 +346,7 @@ class MenuRepoImpl implements MenuRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         final List<ModifierItemDto> modifierItemsDto = document

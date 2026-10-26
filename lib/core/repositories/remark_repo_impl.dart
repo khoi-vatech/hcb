@@ -7,6 +7,7 @@ import '../../entities/dto/responses/remark_dto.dart';
 import '../../entities/data_error.dart';
 import '../../entities/remark_entity.dart';
 import '../../entities/xml_builder_request.dart';
+import '../../utils/xml_utils.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
@@ -48,7 +49,7 @@ class RemarkRepoImpl implements RemarkRepo {
             ),
           );
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         final List<RemarkEntity> remarks = document
             .findAllElements('Table')

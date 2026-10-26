@@ -43,6 +43,7 @@ class OrderDtoToEntity {
         quantity: dto.qty,
         hidden: dto.hidden.fromYN,
         seqNo: dto.seqNo,
+        remark: dto.instruction,
       );
     }).toList();
   }
@@ -65,8 +66,9 @@ class OrderDtoToEntity {
           if (comboIndex == -1) comboIndex = index;
           ++index;
         }
-        List<ComboEntity> combos =
-            combineCombos(dtos.sublist(comboIndex, index));
+        List<ComboEntity> combos = combineCombos(
+          dtos.sublist(comboIndex, index),
+        );
         orders.last = orders.last.copyWith(
           subMenuEntity: orders.last.subMenuEntity?.copyWith(combos: combos),
         );

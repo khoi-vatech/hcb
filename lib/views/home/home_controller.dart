@@ -129,14 +129,15 @@ class HomeController extends GetxController {
     );
     final res = await openTable(table: table);
     if (res) {
-      await Get.toNamed(
+      final isOtherLoggedIn = await Get.toNamed(
         RoutesName.order,
         arguments: OrderArgumentEntity(
           selectedTable: table,
+          selectedSection: selectedSection.value,
         ),
       );
       await getTables();
-      await openTable(table: table, isOpen: false);
+      if (isOtherLoggedIn != true) await openTable(table: table, isOpen: false);
       timer = autoRefresh;
     }
   }

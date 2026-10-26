@@ -13,7 +13,7 @@ abstract class OrderRepo {
   Future<Either<DataError, String?>> getNewOrderId({
     String? posId,
   });
-  Future<Either<DataError, bool>> sendOrder({
+  Future<Either<DataError, List<String>?>> sendOrder({
     required OrderSendRequestDto orderSendRequestDto,
   });
 }

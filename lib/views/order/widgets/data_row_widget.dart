@@ -49,7 +49,8 @@ class _DataRowWidgetState extends State<DataRowWidget> {
                     const Gap(16),
                     GestureDetector(
                       onTap: () async {
-                        final selectedQuantity = await showCupertinoModalPopup(
+                        final selectedQuantity =
+                            await showCupertinoModalPopup<int?>(
                           context: context,
                           builder: (context) => NumberPickerDialog(
                             maxNumber: widget.maxQuantity,

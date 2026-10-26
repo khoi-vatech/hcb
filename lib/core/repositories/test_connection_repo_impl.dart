@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 import 'package:xml/xml.dart';
 import '../../entities/data_error.dart';
 import '../../entities/xml_builder_request.dart';
+import '../../utils/xml_utils.dart';
 import '../apis/api_host.dart';
 import '../apis/soap_action.dart';
 import '../apis/soap_header.dart';
@@ -42,7 +43,7 @@ class TestConnectionRepoImpl implements TestConnectionRepo {
           );
 
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
         bool isSQLConnected = false;
         document.findAllElements('IsSQLConnectedResult').forEach((element) {
@@ -84,7 +85,7 @@ class TestConnectionRepoImpl implements TestConnectionRepo {
           );
 
       if (response.statusCode == 200) {
-        XmlDocument document = XmlDocument.parse(response.body);
+        XmlDocument document = XmlDocument.parse(XmlUtils.sanitizeXml(response.body));
         logger.f(document.toXmlString(pretty: true, indent: '  '));
 
         return right(document.rootElement.innerText == '1');

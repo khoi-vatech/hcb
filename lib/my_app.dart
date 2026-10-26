@@ -10,7 +10,6 @@ import 'core/services/app_services.dart';
 import 'language/language.dart';
 import 'utils/app_route.dart';
 
-
 Future<void> runMyApp() async {
   EasyLoading.instance
     ..maskType = EasyLoadingMaskType.custom

@@ -23,12 +23,14 @@ class EnglishLanguage {
       LanguageKey.section: 'Section',
       LanguageKey.maxTotalQuantity: 'Max Total Quantity:',
       LanguageKey.maxTotalQuantityExceeded: 'Please select in allowed quantity',
-      LanguageKey.equalTotalQuantity: 'Please select quantity equal to @quantity',
+      LanguageKey.equalTotalQuantity:
+          'Please select quantity equal to @quantity',
       LanguageKey.messageNewOrderNotSave:
           'New orders have not been sent.\nAre you sure to go back without sending?',
       LanguageKey.titleResendOrder: 'Resend Order',
       LanguageKey.messageResendOrder: 'Do you want to resend the order?',
       LanguageKey.persons: 'Person',
+      LanguageKey.quantity: 'Quantity',
       LanguageKey.total: 'Total',
       LanguageKey.remark: 'Remark',
       LanguageKey.send: 'Send',
@@ -56,7 +58,6 @@ class EnglishLanguage {
       LanguageKey.sampleRemark: 'Sample Remark',
       LanguageKey.passwordIncorrect: 'Password is incorrect',
       LanguageKey.passwordConfirm: 'Password Confirmation',
-      
 
       // Error
       LanguageKey.error: 'Error',

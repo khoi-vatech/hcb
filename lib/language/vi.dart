@@ -24,12 +24,13 @@ class ViLanguage {
       LanguageKey.maxTotalQuantity: 'Số lượng tối đa:',
       LanguageKey.maxTotalQuantityExceeded:
           'Vui lòng chọn trong số lượng cho phép',
-          LanguageKey.equalTotalQuantity: 'Vui lòng chọn số lượng phải bằng với @quantity',
-      LanguageKey.messageNewOrderNotSave:
-          'Đơn chưa gửi, bạn có muốn thoát?',
+      LanguageKey.equalTotalQuantity:
+          'Vui lòng chọn số lượng phải bằng với @quantity',
+      LanguageKey.messageNewOrderNotSave: 'Đơn chưa gửi, bạn có muốn thoát?',
       LanguageKey.titleResendOrder: 'Gửi lại đơn hàng',
       LanguageKey.messageResendOrder: 'Bạn có muốn gửi lại đơn hàng?',
       LanguageKey.persons: 'Số Khách',
+      LanguageKey.quantity: 'Số lượng',
       LanguageKey.total: 'Tổng tiền',
       LanguageKey.remark: 'Ghi chú',
       LanguageKey.send: 'Gửi',

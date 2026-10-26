@@ -7,14 +7,21 @@ import '../core/apis/soap_action.dart';
 class XmlBuilderRequest {
   static XmlBuilder get buildXMLRequest {
     XmlBuilder builder = XmlBuilder();
-    builder.element('soap:Envelope', nest: () {
-      builder.attribute(
-          'xmlns:xsi', 'http://www.w3.org/2001/XMLSchema-instance');
-      builder.attribute('xmlns:xsd', 'http://www.w3.org/2001/XMLSchema');
-      builder.attribute(
-          'xmlns:soap', 'http://schemas.xmlsoap.org/soap/envelope/');
-      builder.element('soap:Body', nest: () {});
-    });
+    builder.element(
+      'soap:Envelope',
+      nest: () {
+        builder.attribute(
+          'xmlns:xsi',
+          'http://www.w3.org/2001/XMLSchema-instance',
+        );
+        builder.attribute('xmlns:xsd', 'http://www.w3.org/2001/XMLSchema');
+        builder.attribute(
+          'xmlns:soap',
+          'http://schemas.xmlsoap.org/soap/envelope/',
+        );
+        builder.element('soap:Body', nest: () {});
+      },
+    );
     return builder;
   }
 
@@ -22,18 +29,15 @@ class XmlBuilderRequest {
     String rootElement, {
     Map<String, String?>? elementsMap,
   }) async {
-    XmlBuilder bodyBuilder = XmlBuilder();
-    // Add the root element to the body with the namespace
-    bodyBuilder.element(rootElement, nest: () {
-      bodyBuilder.attribute(SoapAction.xmlns, SoapAction.domain);
-      // Add the elements to the body
-      elementsMap?.forEach(
-        (key, value) => bodyBuilder.element(key, nest: value),
-      );
+    // Build the body map directly without going through XmlBuilder + Xml2Map
+    // to avoid & being escaped to &amp; which breaks the ; separator in toStringOrder
+    final Map<String, dynamic> bodyElements = <String, dynamic>{
+      '@xmlns': SoapAction.domain,
+    };
+    elementsMap?.forEach((key, value) {
+      bodyElements[key] = value ?? '';
     });
-    // Transform the body into a map and replace the nested elements with the actual values
-    final bodyMap =
-        (await Xml2Map(bodyBuilder.buildDocument().toXmlString()).transform());
+    final Map<String, dynamic> bodyMap = {rootElement: bodyElements};
     final bodyString = bodyMap.toStringOrder;
     // Replace the nested elements with the actual values
     Xml2Map xml2map = Xml2Map(buildXMLRequest.buildDocument().toXmlString());
@@ -99,6 +103,7 @@ class XmlBuilderRequest {
     // Parse key-value pairs into a map
     for (var part in parts) {
       final keyValue = part.split(RegExp(r': (?!//)'));
+      if (keyValue.length < 2) continue;
       // Remove leading and trailing whitespace from the key and value
       final key = keyValue[0].trim();
       dynamic value = keyValue[1].trim();
@@ -115,42 +120,61 @@ class XmlBuilderRequest {
   }
 
   // Function to convert a map into an XML string
-  static String convertMapToXml(Map<String, dynamic> map,
-      {String? rootElement}) {
+  static String convertMapToXml(
+    Map<String, dynamic> map, {
+    String? rootElement,
+  }) {
     final builder = XmlBuilder();
 
     void buildXml(String key, dynamic value) {
       if (value is Map<String, dynamic>) {
         // Handle elements with attributes and nested elements
-        builder.element(key, nest: () {
-          value.forEach((nestedKey, nestedValue) {
-            if (nestedKey.startsWith('@')) {
-              // Handle attributes
-              builder.attribute(nestedKey.substring(1), nestedValue);
-            } else {
-              // Recursively handle nested elements or text
-              buildXml(nestedKey, nestedValue);
-            }
-          });
-        });
+        builder.element(
+          key,
+          nest: () {
+            value.forEach((nestedKey, nestedValue) {
+              if (nestedKey.startsWith('@')) {
+                // Handle attributes
+                builder.attribute(nestedKey.substring(1), nestedValue);
+              } else {
+                // Recursively handle nested elements or text
+                buildXml(nestedKey, nestedValue);
+              }
+            });
+          },
+        );
       } else {
         // Handle elements with simple text content
-        builder.element(key, nest: value);
+        // Use CDATA for values containing & to prevent auto-escaping to &amp;
+        final String textValue = value?.toString() ?? '';
+        if (textValue.contains('&')) {
+          builder.element(
+            key,
+            nest: () {
+              builder.cdata(textValue);
+            },
+          );
+        } else {
+          builder.element(key, nest: value);
+        }
       }
     }
 
     if (rootElement != null) {
-      builder.element(rootElement, nest: () {
-        map.forEach((key, value) {
-          if (key.startsWith('@')) {
-            // Add attributes to the root element
-            builder.attribute(key.substring(1), value);
-          } else {
-            // Handle nested elements
-            buildXml(key, value);
-          }
-        });
-      });
+      builder.element(
+        rootElement,
+        nest: () {
+          map.forEach((key, value) {
+            if (key.startsWith('@')) {
+              // Add attributes to the root element
+              builder.attribute(key.substring(1), value);
+            } else {
+              // Handle nested elements
+              buildXml(key, value);
+            }
+          });
+        },
+      );
     } else {
       // Start building the XML from the root of the map
       map.forEach((key, value) {
